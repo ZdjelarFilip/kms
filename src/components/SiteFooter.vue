@@ -1,0 +1,133 @@
+<script setup>
+import AppIcon from './AppIcon.vue'
+import KmsLogo from './KmsLogo.vue'
+import NewsletterForm from './NewsletterForm.vue'
+import { contact, hours, socials, partners } from '../data/site.js'
+
+const year = new Date().getFullYear()
+</script>
+
+<template>
+  <footer class="footer">
+    <div class="wrap">
+      <section class="newsletter" aria-labelledby="nl-title">
+        <div>
+          <h2 id="nl-title">Novice iz kluba v tvoj nabiralnik</h2>
+          <p>Napovedi dogodkov, razpisi in novice kluba. Odjava je možna kadarkoli.</p>
+        </div>
+        <NewsletterForm dark />
+      </section>
+
+      <div class="grid">
+        <div class="col brand-col">
+          <KmsLogo inverse />
+          <div class="socials">
+            <a v-for="s in socials" :key="s.id" :href="s.url" target="_blank" rel="noopener" class="social">
+              <AppIcon :name="s.id" />
+              <span class="sr-only">{{ s.label }}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="col">
+          <h3>Pisarna</h3>
+          <p>{{ contact.street }}<br />{{ contact.city }}</p>
+          <dl class="hours">
+            <template v-for="h in hours" :key="h.label">
+              <dt>{{ h.label }}</dt>
+              <dd class="num">{{ h.open }}–{{ h.close }}</dd>
+            </template>
+          </dl>
+        </div>
+
+        <div class="col">
+          <h3>Kontakt</h3>
+          <a :href="`mailto:${contact.email}`" class="flink">{{ contact.email }}</a>
+          <a :href="contact.phoneHref" class="flink num">{{ contact.phone }}</a>
+          <span class="small">{{ contact.phonePerson }}</span>
+        </div>
+
+        <div class="col">
+          <h3>Klub</h3>
+          <RouterLink to="/clanstvo" class="flink">Članstvo</RouterLink>
+          <RouterLink to="/o-nas" class="flink">Organi društva</RouterLink>
+          <RouterLink to="/sodeluj" class="flink">Predlagaj idejo</RouterLink>
+          <RouterLink :to="{ path: '/o-nas', hash: '#dokumenti' }" class="flink">Klubski dokumenti</RouterLink>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="partners">
+          <span>Partnerji</span>
+          <a v-for="p in partners" :key="p.label" :href="p.url" target="_blank" rel="noopener">{{ p.label }}</a>
+        </div>
+        <p class="small">© {{ year }} Klub mariborskih študentov · Prototip za natečaj CTRL+CREATE</p>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.footer { background: var(--night); color: var(--night-ink); padding-block: 64px 32px; }
+
+.newsletter {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(239, 233, 222, 0.1);
+}
+.newsletter h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.02em; }
+.newsletter p { color: var(--night-ink-2); margin-top: 8px; }
+@media (min-width: 900px) {
+  .newsletter { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+}
+
+.grid {
+  display: grid;
+  gap: 32px;
+  padding-block: 48px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.brand-col { grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  .brand-col { grid-column: auto; }
+}
+
+.col { display: grid; align-content: start; gap: 8px; font-size: 15px; color: var(--night-ink-2); }
+.col h3 { font-family: var(--font-ui); font-size: 14px; font-weight: 500; color: var(--night-ink); margin-bottom: 4px; }
+
+.flink { color: var(--night-ink-2); text-decoration: none; transition: color var(--t-fast) var(--ease); width: fit-content; }
+.flink:hover { color: var(--night-ink); }
+
+.hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 16px; margin: 8px 0 0; }
+.hours dd { margin: 0; color: var(--night-ink); }
+
+.socials { display: flex; gap: 8px; margin-top: 16px; }
+.social {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-ctl);
+  border: 1px solid rgba(239, 233, 222, 0.14);
+  color: var(--night-ink-2);
+  transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+.social:hover { color: var(--night-ink); background: rgba(239, 233, 222, 0.06); }
+
+.small { font-size: 13px; color: var(--night-ink-2); }
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(239, 233, 222, 0.1);
+}
+.partners { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--night-ink-2); }
+.partners span { color: var(--night-ink); font-weight: 500; }
+.partners a { color: var(--night-ink-2); text-decoration: none; }
+.partners a:hover { color: var(--night-ink); }
+</style>

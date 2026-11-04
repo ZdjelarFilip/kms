@@ -1,0 +1,75 @@
+<script setup>
+import { computed } from 'vue'
+import AppIcon from '../components/AppIcon.vue'
+import { findArticle, news } from '../data/news.js'
+import { formatDate } from '../data/events.js'
+
+const props = defineProps({ slug: { type: String, required: true } })
+const article = computed(() => findArticle(props.slug))
+const more = computed(() => news.filter((n) => n.slug !== props.slug).slice(0, 3))
+</script>
+
+<template>
+  <article v-if="article" class="section">
+    <div class="wrap narrow">
+      <RouterLink to="/novice" class="back"><AppIcon name="arrow-left" :size="16" /> Vse novice</RouterLink>
+      <p class="meta num">
+        {{ formatDate(article.date) }} · {{ article.category }}<template v-if="article.author"> · {{ article.author }}</template>
+      </p>
+      <h1>{{ article.title }}</h1>
+      <div class="prose body">
+        <p v-for="(para, i) in article.body" :key="i">{{ para }}</p>
+      </div>
+      <a v-if="article.source" :href="article.source" target="_blank" rel="noopener" class="btn btn-secondary source">
+        Celotna objava na klub-kms.si <AppIcon name="arrow-up-right" />
+      </a>
+
+      <aside class="more" aria-labelledby="more-title">
+        <h2 id="more-title">Več novic</h2>
+        <RouterLink v-for="n in more" :key="n.slug" :to="`/novice/${n.slug}`" class="more-row">
+          <span class="meta num">{{ formatDate(n.date) }}</span>
+          <span>{{ n.title }}</span>
+        </RouterLink>
+      </aside>
+    </div>
+  </article>
+
+  <section v-else class="section">
+    <div class="wrap narrow">
+      <h1>Te objave ni</h1>
+      <p class="lead missing">Morda je bila odstranjena ali pa je povezava napačna.</p>
+      <RouterLink to="/novice" class="btn btn-secondary">Vse novice</RouterLink>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.narrow { max-width: calc(760px + var(--gutter) * 2); }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+  margin-bottom: 32px;
+}
+.back:hover { color: var(--ink); }
+h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1.06; margin: 12px 0 32px; }
+.body { max-width: none; }
+.source { margin-top: 32px; }
+.missing { margin: 16px 0 24px; }
+
+.more { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.more h2 { font-size: 22px; margin-bottom: 12px; }
+.more-row {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+.more-row:hover span:last-child { color: var(--red); }
+</style>

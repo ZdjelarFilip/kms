@@ -1,0 +1,109 @@
+<script setup>
+import PageHeader from '../components/PageHeader.vue'
+import AppIcon from '../components/AppIcon.vue'
+import OpenStatus from '../components/OpenStatus.vue'
+import { contact, hours, socials, partners } from '../data/site.js'
+</script>
+
+<template>
+  <div>
+    <PageHeader eyebrow="Kontakt" title="Piši, pokliči ali pridi v Pisarno">
+      <OpenStatus />
+    </PageHeader>
+
+    <section class="section">
+      <div class="wrap grid">
+        <a :href="`mailto:${contact.email}`" class="card tile">
+          <AppIcon name="mail" />
+          <span class="label">E-pošta</span>
+          <span class="value">{{ contact.email }}</span>
+        </a>
+        <a :href="contact.phoneHref" class="card tile">
+          <AppIcon name="phone" />
+          <span class="label">Telefon · {{ contact.phonePerson }}</span>
+          <span class="value num">{{ contact.phone }}</span>
+        </a>
+        <a :href="contact.mapUrl" target="_blank" rel="noopener" class="card tile">
+          <AppIcon name="map-pin" />
+          <span class="label">Naslov</span>
+          <span class="value">{{ contact.street }}, {{ contact.city }}</span>
+        </a>
+      </div>
+
+      <div class="wrap lower">
+        <div>
+          <h2 class="h3">Uradne ure</h2>
+          <dl class="hours">
+            <template v-for="h in hours" :key="h.label">
+              <dt>{{ h.label }}</dt>
+              <dd class="num">{{ h.open }}–{{ h.close }}</dd>
+            </template>
+            <dt>Sobota in nedelja</dt>
+            <dd>zaprto</dd>
+          </dl>
+        </div>
+        <div>
+          <h2 class="h3">Družbena omrežja</h2>
+          <ul class="list">
+            <li v-for="s in socials" :key="s.id">
+              <a :href="s.url" target="_blank" rel="noopener" class="row">
+                <AppIcon :name="s.id" /> {{ s.label }}
+                <AppIcon name="arrow-up-right" :size="16" class="end" />
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="h3">Partnerji</h2>
+          <ul class="list">
+            <li v-for="p in partners" :key="p.label">
+              <a :href="p.url" target="_blank" rel="noopener" class="row">
+                <AppIcon name="globe" /> {{ p.label }}
+                <AppIcon name="arrow-up-right" :size="16" class="end" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.grid { display: grid; gap: 16px; }
+@media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.tile {
+  display: grid;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 24px;
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+.tile svg { color: var(--red); margin-bottom: 16px; }
+.tile:hover { border-color: var(--line-strong); background: #fff; }
+.label { font-size: 14px; color: var(--ink-3); }
+.value { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+
+.lower { display: grid; gap: 40px; margin-top: 64px; }
+@media (min-width: 900px) { .lower { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+.h3 { font-size: 22px; margin-bottom: 16px; }
+.hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 8px 24px; margin: 0; }
+.hours dt { color: var(--ink-2); }
+.hours dd { margin: 0; font-weight: 500; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.row {
+  display: grid;
+  grid-template-columns: 18px 1fr 16px;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+.row svg { color: var(--ink-3); }
+.row:hover { color: var(--red); }
+.end { justify-self: end; }
+</style>

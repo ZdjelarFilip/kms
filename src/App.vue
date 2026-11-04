@@ -1,0 +1,42 @@
+<script setup>
+import SiteHeader from './components/SiteHeader.vue'
+import SiteFooter from './components/SiteFooter.vue'
+
+// Hash routing: a plain href="#main" would be read as a route, so focus the element instead.
+function skipToMain() {
+  const main = document.getElementById('main')
+  main?.focus()
+  main?.scrollIntoView()
+}
+</script>
+
+<template>
+  <a class="skip" href="#/" @click.prevent="skipToMain">Preskoči na vsebino</a>
+  <SiteHeader />
+  <main id="main" tabindex="-1">
+    <RouterView v-slot="{ Component, route }">
+      <Transition name="page" mode="out-in">
+        <component :is="Component" :key="route.path" />
+      </Transition>
+    </RouterView>
+  </main>
+  <SiteFooter />
+</template>
+
+<style scoped>
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: var(--r-ctl);
+  background: var(--ink);
+  color: var(--card);
+  text-decoration: none;
+  transform: translateY(-64px);
+  transition: transform var(--t-fast) var(--ease);
+}
+.skip:focus { transform: none; }
+main { outline: none; min-height: 60vh; }
+</style>

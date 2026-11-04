@@ -1,0 +1,109 @@
+<script setup>
+// Signature: every event is a paper ticket with a perforated date stub.
+import { computed } from 'vue'
+import { dateParts } from '../data/events.js'
+
+const props = defineProps({
+  event: { type: Object, required: true },
+  compact: { type: Boolean, default: false },
+})
+
+const d = computed(() => dateParts(props.event.date))
+</script>
+
+<template>
+  <article class="ticket" :class="[`tone-${event.tone || 'paper'}`, { compact }]">
+    <div class="main">
+      <span class="cat">{{ event.category }}</span>
+      <h3 class="title">{{ event.title }}</h3>
+      <p v-if="event.text && !compact" class="text">{{ event.text }}</p>
+      <p class="where">
+        <span class="num">{{ event.time }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ event.place }}</span>
+      </p>
+    </div>
+    <div class="stub" :aria-label="`${d.weekday}, ${d.day}. ${d.month}`">
+      <span class="wd">{{ d.weekday }}</span>
+      <span class="day num">{{ d.day }}</span>
+      <span class="mo">{{ d.month }}</span>
+    </div>
+  </article>
+</template>
+
+<style scoped>
+.ticket {
+  --stub: 88px;
+  --notch: 9px;
+  --paper: var(--card);
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);
+  --perf: var(--line-strong);
+  --stub-fg: var(--red);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr var(--stub);
+  min-height: 144px;
+  background: var(--paper);
+  color: var(--fg);
+  border-radius: 14px;
+  /* Two half-height masks punch the notches at the perforation line. */
+  -webkit-mask:
+    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle at calc(100% - var(--stub)) 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+}
+
+.tone-paper { box-shadow: inset 0 0 0 1px var(--line); }
+.tone-red { --paper: var(--red); --fg: #fdfbf7; --fg-2: rgba(253, 251, 247, 0.78); --perf: rgba(253, 251, 247, 0.35); --stub-fg: #fdfbf7; }
+.tone-ink { --paper: var(--night); --fg: var(--night-ink); --fg-2: var(--night-ink-2); --perf: rgba(239, 233, 222, 0.25); --stub-fg: #e7b8ad; }
+
+.main { display: grid; align-content: start; gap: 8px; padding: 20px 20px 20px 24px; min-width: 0; }
+
+.cat { font-size: 13px; font-weight: 500; color: var(--fg-2); }
+
+.title {
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+
+.text { font-size: 15px; line-height: 1.5; color: var(--fg-2); max-width: 32rem; }
+
+.where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 14px;
+  color: var(--fg-2);
+}
+
+.stub {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  border-left: 2px dashed var(--perf);
+  color: var(--stub-fg);
+  padding: 16px 8px;
+}
+.wd, .mo { font-size: 13px; font-weight: 500; }
+.wd { color: var(--fg-2); }
+.day {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.compact { min-height: 120px; }
+.compact .title { font-size: 19px; }
+.compact .day { font-size: 34px; }
+</style>

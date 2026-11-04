@@ -1,0 +1,217 @@
+<script setup>
+import PageHeader from '../components/PageHeader.vue'
+import AppIcon from '../components/AppIcon.vue'
+import { values } from '../data/site.js'
+import { bodies, sections, documents, DOCUMENTS_URL, initials } from '../data/team.js'
+
+const anchors = [
+  { hash: '#kdo', label: 'Kdo smo' },
+  { hash: '#struktura', label: 'Organi društva' },
+  { hash: '#sekcije', label: 'Sekcije' },
+  { hash: '#dokumenti', label: 'Dokumenti' },
+]
+</script>
+
+<template>
+  <div>
+    <PageHeader
+      eyebrow="O nas"
+      title="Skupnost mladih, ki jo vodijo mladi"
+      lead="Smo skupnost mladih, katere glavna naloga je popestriti in izboljšati študentski vsakdan – z novimi pristopi, povezovanjem in obštudijskimi dejavnostmi, ki pomagajo pri osebni rasti."
+    >
+      <nav class="anchors" aria-label="Na tej strani">
+        <RouterLink v-for="a in anchors" :key="a.hash" :to="{ hash: a.hash }" class="chip anchor">{{ a.label }}</RouterLink>
+      </nav>
+    </PageHeader>
+
+    <section id="kdo" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Kaj nam je pomembno</h2>
+            <p>Pet vrednot, po katerih izbiramo projekte in dogodke.</p>
+          </div>
+        </div>
+        <ol class="values">
+          <li v-for="(v, i) in values" :key="v.title">
+            <span class="idx num">0{{ i + 1 }}</span>
+            <h3>{{ v.title }}</h3>
+            <p>{{ v.text }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="struktura" class="section tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Organi društva</h2>
+            <p>Najvišji organ kluba je skupščina, ki jo sestavljajo vsi redni člani. Skupščina voli upravni odbor, nadzorno komisijo in častno razsodišče.</p>
+          </div>
+        </div>
+
+        <div class="bodies">
+          <section v-for="b in bodies" :key="b.id" :id="b.id" class="body" :class="{ lead: b.id === 'upravni-odbor' }">
+            <header>
+              <h3>{{ b.title }}</h3>
+              <p>{{ b.text }}</p>
+            </header>
+            <ul class="people">
+              <li v-for="m in b.members" :key="m.name" class="person">
+                <span class="avatar" aria-hidden="true">{{ initials(m.name) }}</span>
+                <span class="who">
+                  <span class="name">{{ m.name }}</span>
+                  <span class="role">{{ m.role }}</span>
+                </span>
+                <a v-if="m.email" :href="`mailto:${m.email}`" class="mail" :aria-label="`Piši: ${m.name}`">
+                  <AppIcon name="mail" :size="16" />
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="sekcije" class="section">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2">Sekcije in vodje</h2>
+          <p class="sub">Program pripravljajo sekcije. Če te zanima eno od področij, piši vodji ali se oglasi v Pisarni.</p>
+        </div>
+        <ul class="sections">
+          <li v-for="s in sections" :key="s.role">
+            <span class="role-s">{{ s.role }}</span>
+            <span class="name-s">{{ s.name }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="dokumenti" class="section tinted">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2">Klubski dokumenti</h2>
+          <p class="sub">Statut, pravilniki in finančni načrt. Dokumenti so objavljeni na obstoječi spletni strani kluba.</p>
+          <a :href="DOCUMENTS_URL" target="_blank" rel="noopener" class="btn btn-secondary docs-btn">
+            Odpri dokumente <AppIcon name="arrow-up-right" />
+          </a>
+        </div>
+        <ul class="docs">
+          <li v-for="d in documents" :key="d">
+            <AppIcon name="file-text" />
+            <span>{{ d }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.anchors { display: flex; flex-wrap: wrap; gap: 8px; }
+.anchor { display: inline-flex; align-items: center; text-decoration: none; }
+
+.values {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 900px) { .values { grid-template-columns: repeat(5, 1fr); border-top: 0; } }
+.values li { padding: 24px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+@media (min-width: 900px) {
+  .values li { padding: 0 24px; border-bottom: 0; border-left: 1px solid var(--line); }
+  .values li:first-child { padding-left: 0; border-left: 0; }
+}
+.idx { font-size: 13px; color: var(--red); font-weight: 500; }
+.values h3 { font-size: 22px; letter-spacing: -0.01em; }
+.values p { color: var(--ink-2); font-size: 15px; }
+
+.tinted { background: var(--raised); }
+
+.bodies { display: grid; gap: 16px; }
+@media (min-width: 900px) {
+  .bodies { grid-template-columns: 1fr 1fr; }
+  .body.lead { grid-row: span 2; }
+}
+.body {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.body h3 { font-size: 24px; letter-spacing: -0.01em; }
+.body header p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+
+.people { list-style: none; margin: 0; padding: 0; display: grid; }
+.person {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.body.lead .person:first-child .avatar { background: var(--red); color: var(--card); }
+.who { display: grid; }
+.name { font-weight: 500; }
+.role { font-size: 14px; color: var(--ink-3); }
+.mail {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-ctl);
+  color: var(--ink-2);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.mail:hover { background: var(--raised); color: var(--red); }
+
+.split { display: grid; gap: 32px; }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1.6fr; gap: 64px; align-items: start; } }
+.h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
+.sub { color: var(--ink-2); margin-top: 12px; max-width: 30rem; }
+.docs-btn { margin-top: 24px; }
+
+.sections { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.sections li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.role-s { color: var(--ink-2); }
+.name-s { font-weight: 500; }
+
+.docs { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-strong); }
+@media (min-width: 700px) { .docs { grid-template-columns: 1fr 1fr; column-gap: 24px; } }
+.docs li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 15px;
+}
+.docs svg { color: var(--ink-3); margin-top: 3px; }
+</style>

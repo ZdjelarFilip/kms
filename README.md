@@ -1,0 +1,44 @@
+# KMŠ – nova spletna podoba
+
+Prototip prenove spletne strani [Kluba mariborskih študentov](https://www.klub-kms.si/) za natečaj **CTRL+CREATE** (rok 14. 12. 2026).
+Samo front-end: Vue 3 + Vite + Vue Router, objava na GitHub Pages.
+
+- `REQUIREMENTS.md` – zahteve iz natečajnega briefa in stanje izvedbe
+- `DESIGN.md` – audit obstoječe strani in vizualna smer (metoda [unslop](https://github.com/heydamir/unslop))
+- `SUBMISSION.md` – osnutek opisa ideje in seznam orodij za oddajo
+
+## Zagon
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # statična stran v dist/
+```
+
+Potrebuješ Node 20.19+ ali 22+.
+
+## Objava
+
+Vsak push na `main` sproži `.github/workflows/deploy.yml`, ki zgradi stran in jo objavi na GitHub Pages.
+Enkratna nastavitev: *Settings → Pages → Source: GitHub Actions*.
+Pozor: GitHub Pages na zasebnem repozitoriju deluje le z GitHub Pro/Team/Enterprise.
+
+## Struktura
+
+```
+src/
+  data/        vsebina (kontakti, ure, ekipa, dogodki, novice) – urejaj tukaj
+  components/  glava, noga, vstopnica (TicketCard), status Pisarne, obrazci
+  views/       podstrani: Domov, Dogodki, Novice, Članek, O nas, Članstvo, Sodeluj, Pisarna, Kontakt
+  styles/      tokeni in osnovni slogi
+```
+
+Usmerjanje uporablja hash (`/#/dogodki`), da povezave delujejo na GitHub Pages brez nastavitev strežnika.
+
+## Kaj še manjka za produkcijo
+
+- Obrazca (novice, ideje) trenutno samo preverita vnos in pokažeta potrditev – povezati ju je treba z Mailchimp/Brevo ali strežnikom KMŠ
+- Datume serij dogodkov in fotografije mora dodati KMŠ
+- Številke (člani, aktivisti, projekti) so z obstoječe strani; projekti so štetje za 2023
+
+Ikone: [Lucide](https://lucide.dev) (ISC). Smer oblikovanja: unslop, Damir Sokolovsky, CC BY 4.0.

@@ -1,0 +1,160 @@
+<script setup>
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute } from 'vue-router'
+import AppIcon from './AppIcon.vue'
+import KmsLogo from './KmsLogo.vue'
+
+const links = [
+  { to: '/dogodki', label: 'Dogodki' },
+  { to: '/novice', label: 'Novice' },
+  { to: '/o-nas', label: 'O nas' },
+  { to: '/sodeluj', label: 'Sodeluj' },
+  { to: '/pisarna', label: 'Pisarna' },
+  { to: '/kontakt', label: 'Kontakt' },
+]
+
+const open = ref(false)
+const scrolled = ref(false)
+const route = useRoute()
+
+watch(() => route.fullPath, () => { open.value = false })
+watch(open, (v) => { document.body.style.overflow = v ? 'hidden' : '' })
+
+function onKey(e) { if (e.key === 'Escape') open.value = false }
+function onScroll() { scrolled.value = window.scrollY > 8 }
+
+onMounted(() => {
+  window.addEventListener('keydown', onKey)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  window.removeEventListener('scroll', onScroll)
+})
+</script>
+
+<template>
+  <header class="header" :class="{ scrolled: scrolled || open }">
+    <div class="wrap bar">
+      <RouterLink to="/" class="brand" aria-label="KMŠ – domov">
+        <KmsLogo />
+      </RouterLink>
+
+      <nav class="nav" aria-label="Glavna navigacija">
+        <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link">{{ l.label }}</RouterLink>
+      </nav>
+
+      <div class="actions">
+        <RouterLink to="/clanstvo" class="btn btn-primary btn-sm">Postani član</RouterLink>
+        <button
+          class="menu-btn"
+          type="button"
+          :aria-expanded="open"
+          aria-controls="mobile-nav"
+          @click="open = !open"
+        >
+          <AppIcon :name="open ? 'x' : 'menu'" />
+          <span class="sr-only">{{ open ? 'Zapri meni' : 'Odpri meni' }}</span>
+        </button>
+      </div>
+    </div>
+
+    <Transition name="sheet">
+      <nav v-if="open" id="mobile-nav" class="sheet" aria-label="Mobilna navigacija">
+        <div class="wrap sheet-inner">
+          <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="sheet-link">
+            {{ l.label }}
+            <AppIcon name="arrow-right" />
+          </RouterLink>
+          <RouterLink to="/clanstvo" class="btn btn-primary sheet-cta">Postani član</RouterLink>
+        </div>
+      </nav>
+    </Transition>
+  </header>
+</template>
+
+<style scoped>
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-fast) var(--ease);
+}
+.header.scrolled { border-bottom-color: var(--line); }
+
+.bar {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand { text-decoration: none; display: flex; align-items: center; }
+
+.nav { display: none; gap: 4px; margin-left: auto; }
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-ctl);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.nav-link:hover { color: var(--ink); background: var(--raised); }
+.nav-link.router-link-active { color: var(--ink); background: var(--raised); }
+
+.actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+.menu-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  cursor: pointer;
+}
+
+@media (min-width: 1000px) {
+  .nav { display: flex; }
+  .actions { margin-left: 8px; }
+  .menu-btn { display: none; }
+}
+
+.sheet {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  background: var(--bg);
+  overflow-y: auto;
+}
+.sheet-inner { display: grid; padding-block: 16px 32px; }
+.sheet-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+}
+.sheet-link svg { color: var(--ink-3); }
+.sheet-link.router-link-active { color: var(--red); }
+.sheet-cta { margin-top: 24px; }
+
+.sheet-enter-active,
+.sheet-leave-active { transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
+.sheet-enter-from,
+.sheet-leave-to { opacity: 0; transform: translateY(-6px); }
+</style>
