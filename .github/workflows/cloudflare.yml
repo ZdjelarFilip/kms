@@ -2,9 +2,9 @@ name: Deploy to Cloudflare Pages
 
 # Builds on GitHub (free on private repos) and uploads dist/ to Cloudflare Pages.
 # Needs repo secrets CLOUDFLARE_API_TOKEN (Account › Cloudflare Pages › Edit) and CLOUDFLARE_ACCOUNT_ID.
+# Manual fallback only: production deploys run through Cloudflare's GitHub integration
+# (project kms-prenova, builds `npm run build` -> dist on every push to main).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
