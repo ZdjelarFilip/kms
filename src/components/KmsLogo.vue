@@ -26,6 +26,7 @@ defineProps({ inverse: { type: Boolean, default: false } })
   line-height: 1;
 }
 .name { font-size: 13px; line-height: 1.15; font-weight: 500; color: var(--ink-2); }
+@media (max-width: 479px) { .logo:not(.inverse) .name { display: none; } }
 .inverse { color: var(--night-ink); }
 .inverse .name { color: var(--night-ink-2); }
 </style>

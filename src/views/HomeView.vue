@@ -172,7 +172,7 @@ const offers = [
 .hero-copy h1 {
   font-size: clamp(40px, 6.2vw, 72px);
   line-height: 1.02;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   font-weight: 600;
   max-width: 14ch;
 }
@@ -181,13 +181,14 @@ const offers = [
 .hero-visual { position: relative; }
 .fan { display: grid; gap: 12px; max-width: 460px; margin-inline: auto; }
 @media (min-width: 960px) {
-  .fan { gap: 0; padding-block: 24px; }
+  .fan { gap: 16px; padding-block: 16px; }
   .fan-ticket {
+    position: relative;
     filter: drop-shadow(0 10px 24px rgba(31, 27, 22, 0.12)) drop-shadow(0 1px 2px rgba(31, 27, 22, 0.08));
   }
-  .fan-ticket:nth-child(1) { transform: rotate(-3deg) translateX(-8px); z-index: 1; }
-  .fan-ticket:nth-child(2) { transform: rotate(2deg) translate(28px, -12px); z-index: 2; }
-  .fan-ticket:nth-child(3) { transform: rotate(-1deg) translate(-4px, -24px); z-index: 3; }
+  .fan-ticket:nth-child(1) { transform: rotate(-2deg) translateX(-12px); z-index: 1; }
+  .fan-ticket:nth-child(2) { transform: rotate(1.5deg) translateX(28px); z-index: 2; }
+  .fan-ticket:nth-child(3) { transform: rotate(-1deg) translateX(-4px); z-index: 3; }
 }
 
 /* Stats */

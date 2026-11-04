@@ -76,7 +76,7 @@ function reset() {
           <h2 class="h2">Kaj manjka v Mariboru?</h2>
           <p class="sub">
             Koncert, izlet, delavnica, dobrodelna akcija ali nekaj, česar še nihče ni naredil. Ideje pregleda
-            upravni odbor in se ti oglasi v nekaj dneh.
+            upravni odbor in se ti oglasi po e-pošti.
           </p>
         </div>
 
