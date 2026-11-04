@@ -13,7 +13,7 @@ Vizualno smo se odmaknili od predloge: topla papirnata podlaga, rdeča barva KM�
 ## Orodja
 
 - Vue 3, Vue Router, Vite
-- GitHub, GitHub Actions, GitHub Pages
+- GitHub, GitHub Actions, Cloudflare Pages
 - Claude (Anthropic) – analiza briefa, zasnova strukture, koda
 - unslop (Claude skill, Damir Sokolovsky) – audit in vizualna smer
 - Lucide – ikone
@@ -21,4 +21,4 @@ Vizualno smo se odmaknili od predloge: topla papirnata podlaga, rdeča barva KM�
 
 ## Dostop
 
-Povezava: *(dodaj URL GitHub Pages)* – prijava ni potrebna.
+Povezava: https://kms-prenova.pages.dev – prijava ni potrebna.
