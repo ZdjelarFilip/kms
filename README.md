@@ -17,11 +17,16 @@ npm run build    # statična stran v dist/
 
 Potrebuješ Node 20.19+ ali 22+.
 
-## Objava
+## Objava (repozitorij ostane zaseben)
 
-Vsak push na `main` sproži `.github/workflows/deploy.yml`, ki zgradi stran in jo objavi na GitHub Pages.
-Enkratna nastavitev: *Settings → Pages → Source: GitHub Actions*.
-Pozor: GitHub Pages na zasebnem repozitoriju deluje le z GitHub Pro/Team/Enterprise.
+Priporočeno: **Cloudflare Pages** (brezplačno, podpira zasebne repozitorije).
+*Workers & Pages → Create → Pages → Connect to Git →* izberi `kms`.
+Framework preset: Vue/Vite · Build command: `npm run build` · Output: `dist`.
+Vsak push na `main` se objavi samodejno na `<ime>.pages.dev`.
+
+Alternativa: GitHub Pages (`.github/workflows/deploy.yml`, zdaj samo ročno) – na zasebnem repozitoriju zahteva GitHub Pro.
+
+`Preview screenshots` (ročni workflow) posname vse strani in jih shrani v vejo `previews`.
 
 ## Struktura
 

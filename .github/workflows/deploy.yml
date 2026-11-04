@@ -1,8 +1,8 @@
 name: Build and deploy to GitHub Pages
 
+# Manual for now: GitHub Pages on a private repo needs a paid plan.
+# Hosting runs on Cloudflare Pages instead (see README). Restore `push` if Pages gets enabled.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
