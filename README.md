@@ -19,7 +19,10 @@ Potrebuješ Node 20.19+ ali 22+.
 
 ## Objava (repozitorij ostane zaseben)
 
-Priporočeno: **Cloudflare Pages** (brezplačno, podpira zasebne repozitorije).
+Objava teče prek **Cloudflare Pages** (brezplačno, repozitorij ostane zaseben): `.github/workflows/cloudflare.yml` ob vsakem pushu na `main` zgradi stran in jo naloži na `kms-prenova.pages.dev`.
+Potrebna sta repo secreta `CLOUDFLARE_API_TOKEN` (Account › Cloudflare Pages › Edit) in `CLOUDFLARE_ACCOUNT_ID`.
+
+Alternativa brez GitHub Actions – Git integracija v nadzorni plošči:
 *Workers & Pages → Create → Pages → Connect to Git →* izberi `kms`.
 Framework preset: Vue/Vite · Build command: `npm run build` · Output: `dist`.
 Vsak push na `main` se objavi samodejno na `<ime>.pages.dev`.
