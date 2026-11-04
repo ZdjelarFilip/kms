@@ -19,16 +19,11 @@ Potrebuješ Node 20.19+ ali 22+.
 
 ## Objava (repozitorij ostane zaseben)
 
-Objava teče prek **Cloudflare Pages** (brezplačno, repozitorij ostane zaseben): `.github/workflows/cloudflare.yml` ob vsakem pushu na `main` zgradi stran in jo naloži na `kms-prenova.pages.dev`.
-Potrebna sta repo secreta `CLOUDFLARE_API_TOKEN` (Account › Cloudflare Pages › Edit) in `CLOUDFLARE_ACCOUNT_ID`.
+Stran gostuje na **Cloudflare Pages**: https://kms-prenova.pages.dev
+Projekt `kms-prenova` je povezan z GitHubom (aplikacija Cloudflare Workers and Pages, dostop samo do `kms`).
+Vsak push na `main` sproži build (`npm run build` → `dist`) in objavo. Veje dobijo predogledne URL-je.
 
-Alternativa brez GitHub Actions – Git integracija v nadzorni plošči:
-*Workers & Pages → Create → Pages → Connect to Git →* izberi `kms`.
-Framework preset: Vue/Vite · Build command: `npm run build` · Output: `dist`.
-Vsak push na `main` se objavi samodejno na `<ime>.pages.dev`.
-
-Alternativa: GitHub Pages (`.github/workflows/deploy.yml`, zdaj samo ročno) – na zasebnem repozitoriju zahteva GitHub Pro.
-
+Rezervni ročni workflowi: `cloudflare.yml` (wrangler, potrebuje secrets), `deploy.yml` (GitHub Pages, zahteva Pro).
 `Preview screenshots` (ročni workflow) posname vse strani in jih shrani v vejo `previews`.
 
 ## Struktura
