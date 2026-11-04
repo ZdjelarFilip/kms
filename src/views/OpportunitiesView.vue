@@ -3,27 +3,47 @@ import { ref, reactive } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import AppIcon from '../components/AppIcon.vue'
 import { contact } from '../data/site.js'
+import { submitForm } from '../lib/forms.js'
 
 const roles = ['Organizacija dogodkov', 'Fotografija', 'Video', 'Marketing', 'Spletne vsebine', 'Odnosi z javnostmi', 'Prodaja in sponzorstva']
 
 const topics = ['Dogodek', 'Projekt', 'Izboljšava kluba', 'Partnerstvo', 'Drugo']
 
-// Idea form – front-end only. Hook `submit()` to a form backend (e.g. Formspree) or KMŠ API.
+// Idea form – sent through src/lib/forms.js (demo mode until VITE_FORM_ENDPOINT is set).
 const form = reactive({ name: '', email: '', topic: 'Dogodek', idea: '', member: false })
+const trap = ref('')
 const errors = ref({})
-const sent = ref(false)
+const state = ref('idle') // idle | sending | done | failed
 
-function submit() {
+async function submit() {
   const e = {}
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) e.email = 'Vpiši veljaven e-naslov, da ti lahko odgovorimo'
   if (form.idea.trim().length < 20) e.idea = 'Opiši idejo v vsaj nekaj stavkih (najmanj 20 znakov)'
   errors.value = e
-  if (!Object.keys(e).length) sent.value = true
+  if (Object.keys(e).length) return
+
+  state.value = 'sending'
+  try {
+    await submitForm(
+      'ideja',
+      {
+        ime: form.name.trim(),
+        email: form.email.trim(),
+        vrsta: form.topic,
+        ideja: form.idea.trim(),
+        clan_kms: form.member ? 'da' : 'ne',
+      },
+      trap.value,
+    )
+    state.value = 'done'
+  } catch {
+    state.value = 'failed'
+  }
 }
 
 function reset() {
   Object.assign(form, { name: '', email: '', topic: 'Dogodek', idea: '', member: false })
-  sent.value = false
+  state.value = 'idle'
 }
 </script>
 
@@ -81,7 +101,7 @@ function reset() {
         </div>
 
         <div class="card form-card">
-          <div v-if="sent" class="sent" role="status">
+          <div v-if="state === 'done'" class="sent" role="status">
             <span class="sent-icon"><AppIcon name="check" :size="20" /></span>
             <h3>Hvala, ideja je oddana</h3>
             <p>Odgovor dobiš na <strong>{{ form.email }}</strong>.</p>
@@ -114,7 +134,7 @@ function reset() {
               <div class="chip-row">
                 <label v-for="t in topics" :key="t" class="topic">
                   <input v-model="form.topic" type="radio" name="topic" :value="t" class="sr-only" />
-                  <span class="chip" :aria-pressed="form.topic === t">{{ t }}</span>
+                  <span class="chip" :class="{ on: form.topic === t }">{{ t }}</span>
                 </label>
               </div>
             </fieldset>
@@ -137,8 +157,16 @@ function reset() {
               <span>Sem član KMŠ</span>
             </label>
 
-            <button type="submit" class="btn btn-primary submit">
-              <AppIcon name="lightbulb" /> Oddaj idejo
+            <!-- Spam trap: hidden from people and screen readers -->
+            <input v-model="trap" class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <p v-if="state === 'failed'" class="error" role="alert">
+              Pošiljanje ni uspelo. Poskusi znova ali idejo pošlji na
+              <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>
+            </p>
+
+            <button type="submit" class="btn btn-primary submit" :disabled="state === 'sending'">
+              <AppIcon name="lightbulb" /> {{ state === 'sending' ? 'Pošiljam…' : 'Oddaj idejo' }}
             </button>
           </form>
         </div>
@@ -194,6 +222,9 @@ function reset() {
 .topic input:focus-visible + .chip { outline: 2px solid var(--red); outline-offset: 2px; }
 
 .submit { justify-self: start; }
+.submit:disabled { opacity: 0.7; cursor: progress; }
+.error a { color: inherit; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 .sent { display: grid; gap: 12px; justify-items: start; }
 .sent-icon {

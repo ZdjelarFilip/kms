@@ -7,7 +7,7 @@
   --raised: #efe9df;
   --ink: #1f1b16;
   --ink-2: #5e554a;
-  --ink-3: #736a5e;
+  --ink-3: #6b6256;
   --line: rgba(31, 27, 22, 0.1);
   --line-strong: rgba(31, 27, 22, 0.18);
 
@@ -201,7 +201,13 @@ p { margin: 0; }
     border-color var(--t-fast) var(--ease);
 }
 .chip:hover { background: var(--raised); color: var(--ink); }
-.chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.chip[aria-pressed='true'],
+.chip.on { background: var(--ink); border-color: var(--ink); color: var(--card); }
+
+/* Touch screens: every tappable control at least 44px tall */
+@media (max-width: 999px) {
+  .chip, .btn-sm { min-height: 44px; }
+}
 
 .meta { font-size: 14px; color: var(--ink-3); }
 

@@ -1,28 +1,38 @@
 <script setup>
-// Front-end only: validates and confirms. Wire `submit()` to Mailchimp/Brevo/KMŠ API later.
 import { ref } from 'vue'
 import AppIcon from './AppIcon.vue'
+import { submitForm } from '../lib/forms.js'
+import { contact } from '../data/site.js'
 
 defineProps({ dark: { type: Boolean, default: false } })
 
 const email = ref('')
 const consent = ref(false)
+const trap = ref('')
 const errors = ref({})
-const done = ref(false)
+const state = ref('idle') // idle | sending | done | failed
 const id = `nl-${Math.random().toString(36).slice(2, 8)}`
 
-function submit() {
+async function submit() {
   const e = {}
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) e.email = 'Vpiši veljaven e-naslov'
   if (!consent.value) e.consent = 'Za prijavo potrebujemo tvoje soglasje'
   errors.value = e
-  if (Object.keys(e).length === 0) done.value = true
+  if (Object.keys(e).length) return
+
+  state.value = 'sending'
+  try {
+    await submitForm('newsletter', { email: email.value.trim(), soglasje_gdpr: true }, trap.value)
+    state.value = 'done'
+  } catch {
+    state.value = 'failed'
+  }
 }
 </script>
 
 <template>
   <div class="nl" :class="{ dark }">
-    <div v-if="done" class="done" role="status">
+    <div v-if="state === 'done'" class="done" role="status">
       <AppIcon name="check" />
       <p>Prijava je uspela. Novice ti pošljemo na <strong>{{ email }}</strong></p>
     </div>
@@ -39,14 +49,21 @@ function submit() {
           :aria-invalid="!!errors.email"
           :aria-describedby="errors.email ? `${id}-email-err` : undefined"
         />
-        <button type="submit" class="btn btn-primary">Prijavi se</button>
+        <button type="submit" class="btn btn-primary" :disabled="state === 'sending'">
+          {{ state === 'sending' ? 'Pošiljam…' : 'Prijavi se' }}
+        </button>
       </div>
+      <!-- Spam trap: hidden from people and screen readers -->
+      <input v-model="trap" class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <p v-if="errors.email" :id="`${id}-email-err`" class="err">{{ errors.email }}</p>
       <label class="check">
         <input v-model="consent" type="checkbox" :aria-invalid="!!errors.consent" />
         <span>Strinjam se, da KMŠ hrani moj e-naslov za pošiljanje novic v skladu z Uredbo (EU) 2016/679</span>
       </label>
       <p v-if="errors.consent" class="err">{{ errors.consent }}</p>
+      <p v-if="state === 'failed'" class="err" role="alert">
+        Prijava ni uspela. Poskusi znova ali piši na <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>
+      </p>
     </form>
   </div>
 </template>
@@ -56,9 +73,12 @@ form { display: grid; gap: 12px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .row .input { flex: 1 1 220px; }
 .row .btn { flex: 0 0 auto; }
+.btn:disabled { opacity: 0.7; cursor: progress; }
 .err { font-size: 13px; color: var(--err); }
+.err a { color: inherit; }
 .done { display: flex; gap: 10px; align-items: flex-start; color: var(--ok); }
 .done p { color: var(--ink); }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 .dark .input { background: rgba(239, 233, 222, 0.06); border-color: rgba(239, 233, 222, 0.18); color: var(--night-ink); }
 .dark .input::placeholder { color: var(--night-ink-2); }

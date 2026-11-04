@@ -22,7 +22,7 @@ Not AI slop. It's a dated WordPress theme, and its problems are about structure 
 
 ## Tokens
 
-- Neutrals: warm ramp. Page `#f7f4ee`, card `#fdfbf7`, raised `#efe9df`, text `#1f1b16` / `#5e554a` / `#736a5e`, hairline at 10%
+- Neutrals: warm ramp. Page `#f7f4ee`, card `#fdfbf7`, raised `#efe9df`, text `#1f1b16` / `#5e554a` / `#6b6256`, hairline at 10%
 - Accent: KMŠ red `#912e2e` (from the current site's brand). Used for the primary action, the date stubs and one key figure
 - Type: Bricolage Grotesque for headlines (500–600), Instrument Sans for the interface (400–500). Tabular figures for dates and numbers
 - Radius: controls 10, cards 16, panels 20. Spacing on a 4px grid

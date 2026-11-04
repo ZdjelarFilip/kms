@@ -40,7 +40,7 @@ Usmerjanje uporablja hash (`/#/dogodki`), da povezave delujejo na GitHub Pages b
 
 ## Kaj še manjka za produkcijo
 
-- Obrazca (novice, ideje) trenutno samo preverita vnos in pokažeta potrditev – povezati ju je treba z Mailchimp/Brevo ali strežnikom KMŠ
+- Obrazca (novice, ideje) pošiljata prek `src/lib/forms.js` na naslov iz `VITE_FORM_ENDPOINT` (npr. Formspree). Brez nastavitve delujeta v demo načinu – vnos preverita, a ne pošljeta ničesar. Primer v `.env.example`
 - Datume serij dogodkov in fotografije mora dodati KMŠ
 - Številke (člani, aktivisti, projekti) so z obstoječe strani; projekti so štetje za 2023
 
