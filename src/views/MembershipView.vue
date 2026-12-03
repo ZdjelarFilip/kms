@@ -17,7 +17,7 @@ const highlights = [
   },
   {
     title: 'Pisarna na Vetrinjski 30',
-    text: 'Prostor za učenje in delo sredi mesta, ob torkih predavanja, ob petkih koncerti mladih glasbenikov.',
+    text: 'Prostor za učenje in delo sredi mesta, ob petkih koncerti, med tednom kvizi, delavnice in turnirji.',
     image: { src: 'pisarna-1.jpg', w: 1400, h: 933, alt: 'Notranjost Pisarne' },
     to: '/pisarna',
     link: 'O Pisarni',

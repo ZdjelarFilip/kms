@@ -35,9 +35,10 @@ export const partners = [
 
 // Številke: člani in aktivisti s klub-kms.si; sledilci s Facebooka (9,1 tis.) in Instagrama (4,5 tis.), stanje 3. 12. 2026.
 // Števec projektov (»v 2023«) je zastarel, zato ga ne prikazujemo.
+// »30 let KMŠ« je na decembrskem plakatu kluba (2026).
 export const stats = [
+  { value: '30', label: 'let kluba – 2026 je jubilejno leto' },
   { value: '753', label: 'članov' },
-  { value: '29', label: 'aktivistov, ki pripravljajo program' },
   { value: '13.000+', label: 'sledilcev na Facebooku in Instagramu' },
 ]
 

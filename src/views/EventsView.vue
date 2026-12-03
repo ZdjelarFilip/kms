@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import TicketCard from '../components/TicketCard.vue'
 import AppIcon from '../components/AppIcon.vue'
-import { categories, upcoming, past, formatDate } from '../data/events.js'
+import { categories, upcoming, pastEvents, formatDate } from '../data/events.js'
 import { series, img } from '../data/series.js'
 import { projects } from '../data/projects.js'
 
@@ -13,6 +13,7 @@ const all = upcoming()
 const shownEvents = computed(() =>
   active.value === 'Vse' ? all : all.filter((e) => e.category === active.value),
 )
+const past = pastEvents()
 const shownPast = computed(() =>
   active.value === 'Vse' ? past : past.filter((e) => e.category === active.value),
 )
@@ -32,7 +33,7 @@ const shownSeries = computed(() =>
     <section class="section">
       <div class="wrap">
         <div class="toolbar">
-          <h2 class="h">Prihajajoče</h2>
+          <h2 class="h">December v klubu</h2>
           <div class="chip-row" role="group" aria-label="Filtriraj po kategoriji">
             <button
               v-for="c in categories"

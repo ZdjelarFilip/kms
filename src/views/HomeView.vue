@@ -23,7 +23,10 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <OpenStatus />
+          <div class="hero-meta">
+            <span class="badge">30 let KMŠ</span>
+            <OpenStatus />
+          </div>
           <h1>Čuj, ti!<br />V Mariboru si.</h1>
           <p class="lead">
             KMŠ je klub dijakov in študentov iz UE Maribor in Pesnica. Ftrgatev, KMŠ ODER na Lentu,
@@ -96,7 +99,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
         <div class="section-head">
           <div>
             <h2>Prihajajoči dogodki</h2>
-            <p>Decembrskih kart ne bo neomejeno – pridi ponje pravočasno.</p>
+            <p>Decembrski napovednik. Kart ne bo neomejeno – pridi ponje pravočasno.</p>
           </div>
           <RouterLink to="/dogodki" class="link head-link">Vsi dogodki <AppIcon name="arrow-right" :size="16" /></RouterLink>
         </div>
@@ -116,7 +119,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
         <div class="pisarna-copy">
           <span class="eyebrow">Pisarna</span>
           <h2>Tvoj prostor na Vetrinjski 30</h2>
-          <p>Čez dan učilnica in delovni prostor, ob torkih predavalnica, ob petkih koncertni oder. Pozimi kuhančki, za nežnejše vroča čokolada.</p>
+          <p>Čez dan prostor za učenje in delo, zvečer kvizi, delavnice in koncerti ob petkih. Pozimi kuhančki, za nežnejše vroča čokolada.</p>
           <OpenStatus />
           <div class="pisarna-actions">
             <RouterLink to="/pisarna" class="btn btn-secondary">Več o Pisarni</RouterLink>
@@ -171,6 +174,18 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   font-weight: 600;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+}
 
 .hero-visual { position: relative; margin: 0; }
 .hero-photo {

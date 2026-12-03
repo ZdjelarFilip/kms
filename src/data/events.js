@@ -4,8 +4,23 @@
 
 export const categories = ['Vse', 'Glasba', 'Izobraževanje', 'Zabava', 'Kultura', 'Dobrodelnost']
 
-// Enkratni prihajajoči dogodki (decembrski napovednik – dopolni po plakatu z Instagrama KMŠ, 1. 12. 2026).
-export const events = []
+// Decembrski napovednik 2026 (plakat »Kaj se dogaja v decembru?«, Instagram KMŠ, 1. 12. 2026).
+// Opisi so le oznake s plakata; brez izmišljenih podrobnosti.
+const PISARNA = 'Pisarna, Vetrinjska 30'
+export const events = [
+  { id: 'kvackanje', title: 'Praznično kvačkanje', date: '2026-12-02', time: '17.00', place: PISARNA, category: 'Kultura', tone: 'paper' },
+  { id: 'snops', title: 'Šnops na kvadrat (²)', date: '2026-12-03', time: '16.00', place: PISARNA, category: 'Zabava', tone: 'red' },
+  { id: 'benjamin-king', title: 'Benjamin King Trio feat. Lenart de Bok', date: '2026-12-04', time: '21.00', place: PISARNA, category: 'Glasba', tone: 'ink', text: 'Jazz v Pisarni', series: 'jazz-veceri' },
+  { id: 'sophy', title: 'Sophy & The Engineers', date: '2026-12-11', time: '21.00', place: PISARNA, category: 'Glasba', tone: 'ink', text: 'Petkov koncert', series: 'koncerti-v-pisarni' },
+  { id: 'lamar-belina', title: 'Lamar Belina', date: '2026-12-12', time: '21.00', place: PISARNA, category: 'Glasba', tone: 'paper', text: 'Sobotni špil' },
+  { id: 'pub-kviz', title: 'Pub kviz', date: '2026-12-15', time: '18.00', place: PISARNA, category: 'Zabava', tone: 'paper' },
+  { id: 'bozicna-trivia', title: 'Božična trivia', date: '2026-12-17', time: '19.00', place: PISARNA, category: 'Zabava', tone: 'red' },
+  { id: 'utrinek-pravljice', title: 'Utrinek pravljice', date: '2026-12-18', time: '17.00', place: PISARNA, category: 'Kultura', tone: 'paper' },
+  { id: 'dzem-session', title: 'Džem session vol. 3', date: '2026-12-18', time: '20.00', place: PISARNA, category: 'Glasba', tone: 'ink' },
+  { id: 'blefiraj', title: 'Blefiraj za dnar', date: '2026-12-22', time: '18.00', place: PISARNA, category: 'Zabava', tone: 'paper' },
+  { id: 'mario-kart', title: 'Mario Kart turnir', date: '2026-12-23', time: '20.00', place: PISARNA, category: 'Zabava', tone: 'red' },
+  { id: 'spank-xxx', title: 'KMŠ & Spank XXX / Rotormotor', date: '2026-12-26', time: '20.00', place: 'Ulica heroja Tomšiča 9', category: 'Glasba', tone: 'ink' },
+]
 
 // Pretekli dogodki 2026 (vir: Facebook KMŠ, dogodki – stanje 3. 12. 2026).
 export const past = [
@@ -20,15 +35,6 @@ export const past = [
 ]
 
 export const weekly = [
-  {
-    id: 'torkova-predavanja',
-    title: 'Torkovo predavanje v Pisarni',
-    weekday: 2,
-    when: 'Vsak torek',
-    place: 'Pisarna, Vetrinjska 30',
-    category: 'Izobraževanje',
-    tone: 'paper',
-  },
   {
     id: 'koncerti-v-pisarni',
     title: 'Koncert v Pisarni',
@@ -75,7 +81,15 @@ function todayIso() {
 // Vsi prihajajoči dogodki: enkratni + naslednji termin tedenskih, urejeno po datumu.
 export function upcoming() {
   const today = todayIso()
-  const oneOff = events.filter((e) => e.date >= today)
-  const recurring = weekly.map((w) => ({ ...w, date: nextWeekday(w.weekday), time: w.when }))
-  return [...oneOff, ...recurring].sort((a, b) => a.date.localeCompare(b.date))
+  const oneOff = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))
+  if (oneOff.length) return oneOff
+  // Ko napovednik zmanjka, pokaži tedenske stalnice.
+  return weekly.map((w) => ({ ...w, date: nextWeekday(w.weekday), time: w.when }))
+}
+
+// Pretekli dogodki: že minuli iz napovednika + arhiv, najnovejši najprej.
+export function pastEvents() {
+  const today = todayIso()
+  const fromProgramme = events.filter((e) => e.date < today).map(({ title, date, place, category, series }) => ({ title, date, place, category, series }))
+  return [...fromProgramme, ...past].sort((a, b) => b.date.localeCompare(a.date))
 }

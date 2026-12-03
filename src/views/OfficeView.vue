@@ -10,8 +10,8 @@ const atOffice = upcoming().filter((e) => e.place.startsWith('Pisarna')).slice(0
 
 const uses = [
   { icon: 'desk', title: 'Delo in učenje', text: 'Prostor, kjer vsak najde svoje mesto za delo – v centru mesta, z dobro družbo.' },
-  { icon: 'lightbulb', title: 'Torkova predavanja', text: 'Gostje iz stroke, študentov in lokalne scene vsak torek.' },
-  { icon: 'music', title: 'Petkovi koncerti', text: 'Mladi glasbeniki na malem odru. Pridi poslušat ali se prijavi kot izvajalec.' },
+  { icon: 'lightbulb', title: 'Kvizi in delavnice', text: 'Pub kviz, božična trivia, kvačkanje, Mario Kart turnir – decembrski program je poln.' },
+  { icon: 'music', title: 'Petkovi koncerti', text: 'Mladi glasbeniki na malem odru v Pisarni – decembra Sophy & The Engineers.' },
   { icon: 'users', title: 'Mreženje', text: 'Spoznaj ljudi, s katerimi lahko zaženeš naslednji projekt.' },
 ]
 </script>
@@ -21,7 +21,7 @@ const uses = [
     <PageHeader
       eyebrow="Pisarna"
       title="Pisarna na Vetrinjski 30"
-      lead="Od leta 2017 ima klub svoj prostor sredi Maribora. Čez dan delovni prostor, ob torkih predavalnica, ob petkih koncertni oder."
+      lead="Od leta 2017 ima klub svoj prostor sredi Maribora. Čez dan delovni prostor, zvečer kvizi, delavnice in koncerti."
     >
       <OpenStatus />
     </PageHeader>
