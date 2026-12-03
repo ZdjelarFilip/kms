@@ -1,6 +1,6 @@
 # Oddaja na natečaj CTRL+CREATE – osnutek
 
-## Opis ideje (≈ 250 besed)
+## Opis ideje (≈ 190 besed)
 
 Obstoječa stran KMŠ ima vsebino, a je skrita: včlanitev zahteva tiskanje izjave, ugodnosti za člane so prazen razdelek, napovednik nima datumov, številka projektov je iz leta 2023. Mlad obiskovalec v nekaj sekundah ne izve, zakaj bi se včlanil.
 
