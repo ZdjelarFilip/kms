@@ -1,0 +1,43 @@
+name: Render link-preview image
+
+# Manual: renders public/og.html at 1200x630 and commits public/img/og.jpg.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm run build
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Render
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          npx --yes wait-on http://localhost:4173/og.html
+          node -e "
+            const { chromium } = require('playwright');
+            (async () => {
+              const b = await chromium.launch();
+              const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+              await p.goto('http://localhost:4173/og.html', { waitUntil: 'networkidle' });
+              await p.evaluate(() => document.fonts.ready);
+              await p.screenshot({ path: 'public/img/og.jpg', type: 'jpeg', quality: 85 });
+              await b.close();
+            })();
+          "
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/img/og.jpg
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Render link-preview image (og.jpg)"
+          git push
