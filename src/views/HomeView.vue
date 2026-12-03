@@ -282,7 +282,10 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 .pisarna-copy h2 { font-size: var(--fs-h2); }
 .pisarna-copy p { color: var(--ink-2); max-width: 32rem; }
 .pisarna-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-@media (max-width: 599px) { .pisarna-actions .btn { flex: 1 1 0; justify-content: center; } }
+@media (max-width: 599px) {
+  .pisarna-actions { justify-self: stretch; }
+  .pisarna-actions .btn { flex: 1 1 0; }
+}
 
 /* News */
 .news-grid { display: grid; gap: 8px; }
