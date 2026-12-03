@@ -1,0 +1,27 @@
+name: Fetch images from klub-kms.si
+
+# Manual: downloads the photos listed in assets/image-sources.txt,
+# resizes them and commits them to public/img/.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure ImageMagick
+        run: command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
+      - name: Download and resize
+        run: python3 assets/fetch_images.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/img
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Add photos and logo from klub-kms.si (resized)"
+          git push
