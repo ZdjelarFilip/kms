@@ -10,7 +10,7 @@ fs.mkdirSync(`${out}/raw`, { recursive: true })
 const browser = await chromium.launch()
 
 // ---------- Before / after screenshots ----------
-async function shot(url, file, viewport, isMobile = false) {
+async function shot(url, file, viewport, isMobile = false, scrollToText = null) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: isMobile ? 2 : 1, isMobile, locale: 'sl-SI', timezoneId: 'Europe/Ljubljana' })
   const page = await ctx.newPage()
   try {
@@ -19,10 +19,18 @@ async function shot(url, file, viewport, isMobile = false) {
     console.log('load warning', url, e.message)
   }
   await page.waitForTimeout(2500)
+  if (scrollToText) {
+    // The old site's header video (Vimeo) does not load on CI runners; show the content right under it instead.
+    await page.evaluate((t) => {
+      const el = [...document.querySelectorAll('h1,h2,h3,h4')].find((h) => h.textContent.includes(t))
+      if (el) { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -140) }
+    }, scrollToText)
+    await page.waitForTimeout(800)
+  }
   await page.screenshot({ path: file })
   await ctx.close()
 }
-await shot('https://www.klub-kms.si/', `${out}/raw/old-desktop.png`, { width: 1440, height: 900 })
+await shot('https://www.klub-kms.si/', `${out}/raw/old-desktop.png`, { width: 1440, height: 900 }, false, 'Napovednik dogodkov')
 await shot(`${base}/`, `${out}/raw/new-desktop.png`, { width: 1440, height: 900 })
 await shot('https://www.klub-kms.si/', `${out}/raw/old-mobile.png`, { width: 390, height: 844 }, true)
 await shot(`${base}/`, `${out}/raw/new-mobile.png`, { width: 390, height: 844 }, true)

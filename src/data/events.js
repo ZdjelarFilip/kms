@@ -2,7 +2,8 @@
 // Dogodki z datumom so preverjeni (natečajni brief). Serije nimajo objavljenih terminov –
 // ko KMŠ objavi datum, dodaj vnos v `events`.
 
-export const categories = ['Vse', 'Glasba', 'Izobraževanje', 'Zabava', 'Kultura', 'Dobrodelnost']
+// Filtri: samo vrste, ki jih program ali arhiv res imata.
+export const categories = ['Vse', 'Glasba', 'Zabava', 'Kultura', 'Dobrodelnost']
 
 // Decembrski napovednik 2026 (plakat »Kaj se dogaja v decembru?«, Instagram KMŠ, 1. 12. 2026).
 // Opisi so le oznake s plakata; brez izmišljenih podrobnosti.
