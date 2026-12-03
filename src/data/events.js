@@ -19,7 +19,7 @@ export const events = [
     id: 'ctrl-create-rok',
     title: 'Rok za oddajo na natečaj CTRL+CREATE',
     date: '2026-12-14',
-    time: 'do polnoči',
+    time: 'Zadnji dan oddaje',
     place: 'Na spletu',
     category: 'Izobraževanje',
     tone: 'paper',
