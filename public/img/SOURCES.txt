@@ -1,0 +1,29 @@
+miss logo.png                         https://www.klub-kms.si/wp-content/uploads/2025/09/KMŠ_logo-obris-6.png (HTTP Error 404: Not Found)
+miss logo.png                         https://www.klub-kms.si/wp-content/uploads/2025/09/KMŠ_logo-obris-6-1024x680.png (HTTP Error 404: Not Found)
+miss logo.png                         https://www.klub-kms.si/wp-content/uploads/2025/09/KMŠ_logo-obris-6-300x199.png (HTTP Error 404: Not Found)
+FAIL logo.png
+OK   hero-ftrgatev.jpg                1800x1200  <- https://www.klub-kms.si/wp-content/uploads/2016/10/Ftrgatev-77-scaled.jpg
+OK   ftrgatev-1.jpg                   1030x687   <- https://www.klub-kms.si/wp-content/uploads/2022/10/FtrgatevKramberger-13-1030x687.jpg
+OK   ftrgatev-2.jpg                   1030x687   <- https://www.klub-kms.si/wp-content/uploads/2022/10/FtrgatevKramberger-47-1030x687.jpg
+OK   ftrgatev-3.jpg                   1030x686   <- https://www.klub-kms.si/wp-content/uploads/2022/10/Ftrgatev_2019_080-1030x686.jpg
+OK   cantus.jpg                       1400x1255  <- https://www.klub-kms.si/wp-content/uploads/2015/12/IMG_0313-scaled.jpg
+OK   cantus-2.jpg                     960x630    <- https://www.klub-kms.si/wp-content/uploads/2016/10/Cantus_KMS_1.jpg
+OK   standup.jpg                      1400x788   <- https://www.klub-kms.si/wp-content/uploads/2016/05/image001-5-scaled.jpg
+OK   koncerti-pisarna.jpg             1030x687   <- https://www.klub-kms.si/wp-content/uploads/2016/04/Koncerti-v-Pisarni-1030x687.jpg
+OK   jazz.jpg                         1400x788   <- https://www.klub-kms.si/wp-content/uploads/2023/11/image001-4-scaled.jpg
+OK   oder.jpg                         1400x933   <- https://www.klub-kms.si/wp-content/uploads/2017/07/19467935_1949977488361179_4421542926494000845_o.jpg
+OK   oder-2.jpg                       1030x686   <- https://www.klub-kms.si/wp-content/uploads/2017/07/19250427_1943869498971978_4667255788470043944_o-1030x686.jpg
+OK   oder-3.jpg                       1030x686   <- https://www.klub-kms.si/wp-content/uploads/2017/07/19453030_1946780445347550_8704367652305604942_o-1030x686.jpg
+OK   kreativa.jpg                     1400x935   <- https://www.klub-kms.si/wp-content/uploads/2016/07/DSC_4077-scaled.jpg
+OK   dobrodelnost.jpg                 1400x934   <- https://www.klub-kms.si/wp-content/uploads/2017/02/image001-7-scaled.jpg
+OK   pisarna-1.jpg                    1400x933   <- https://www.klub-kms.si/wp-content/uploads/2019/01/PisarnaPromo-1.jpg
+OK   pisarna-2.jpg                    1400x933   <- https://www.klub-kms.si/wp-content/uploads/2019/01/PisarnaPromo-21.jpg
+OK   publika.jpg                      1400x825   <- https://www.klub-kms.si/wp-content/uploads/2018/07/ŠtularWatermark-142.jpg
+OK   team/urban-kavkler.jpg           300x300    <- https://www.klub-kms.si/wp-content/uploads/2026/10/Rango_crop.jpg
+OK   team/jan-ozvaldic.jpg            300x300    <- https://www.klub-kms.si/wp-content/uploads/2025/12/DSC00982-2-300x300.jpg
+OK   team/gabriela-brodnjak.jpg       300x300    <- https://www.klub-kms.si/wp-content/uploads/2025/12/Gabi-300x300.jpg
+OK   team/jan-kolbic.jpg              240x300    <- https://www.klub-kms.si/wp-content/uploads/2023/11/image001-10-1-240x300.jpg
+OK   team/doroteja-plohl.jpg          300x300    <- https://www.klub-kms.si/wp-content/uploads/2025/12/doroteja-2-300x300.jpg
+OK   team/enej-polanec.jpg            300x300    <- https://www.klub-kms.si/wp-content/uploads/2025/12/Enej01-2-300x300.jpg
+OK   team/eva-polic.jpg               300x300    <- https://www.klub-kms.si/wp-content/uploads/2025/12/Eva02-300x300.jpg
+OK   team/zala-gluk.jpg               300x300    <- https://www.klub-kms.si/wp-content/uploads/2025/12/zala-2-300x300.jpg
