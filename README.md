@@ -40,7 +40,7 @@ src/
 
 ## Kaj še manjka za produkcijo
 
-- Obrazca (novice, ideje) pošiljata prek `src/lib/forms.js` na naslov iz `VITE_FORM_ENDPOINT` (npr. Formspree). Brez nastavitve delujeta v demo načinu – vnos preverita, a ne pošljeta ničesar. Primer v `.env.example`
+- Obrazca (novice, ideje) pošiljata prek `src/lib/forms.js` na Formspree (`.env.production`). Brez nastavitve delujeta v demo načinu – vnos preverita, a ne pošljeta ničesar.
 - Datume serij dogodkov in fotografije mora dodati KMŠ
 - Številke (člani, aktivisti, projekti) so z obstoječe strani; projekti so štetje za 2023
 
