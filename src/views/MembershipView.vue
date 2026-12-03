@@ -6,7 +6,7 @@ import { JOIN_URL, contact } from '../data/site.js'
 
 import { img, srcset } from '../data/series.js'
 
-// Glavne ugodnosti s fotografijo. Vse trditve so preverljive na klub-kms.si, Facebooku/Instagramu KMŠ ali pri partnerjih.
+// Glavne ugodnosti s fotografijo. Vse trditve so preverljive na klub-kms.si ali v objavah KMŠ na Instagramu.
 const highlights = [
   {
     title: 'Ftrgatev, KMŠ ODER, Furež in Cantus',
@@ -23,10 +23,12 @@ const highlights = [
     link: 'O Pisarni',
   },
   {
-    title: 'Popusti s člansko izkaznico',
-    text: 'S člansko izkaznico KMŠ uveljavljaš ugodnosti pri partnerjih. SNG Maribor je na primer članom dajal 10 € popusta pri študentski izbirni kartici za pet predstav.',
-    note: 'Primer iz sezone 2023. Aktualne ugodnosti preveri v Pisarni.',
+    title: 'Članske cene vstopnic',
+    text: 'Na dogodkih KMŠ plačaš manj. Karta za aFTeR na Štuku je stala 8 € namesto 10 €, prijavnina za turnir Šnops² je 3 € namesto 5 €. Članske karte kupiš v Pisarni.',
+    note: 'Cene iz napovedi KMŠ na Instagramu, november 2026.',
     image: { src: 'publika.jpg', w: 1400, h: 825, alt: 'Množica na koncertu KMŠ' },
+    to: '/dogodki',
+    link: 'Prihajajoči dogodki',
   },
 ]
 

@@ -12,8 +12,8 @@ const atOffice = upcoming().filter((e) => e.place.startsWith('Pisarna')).slice(0
 const uses = [
   { title: 'Delo in učenje', text: 'Prostor, kjer vsak najde svoje mesto za delo. V centru mesta in v dobri družbi.' },
   { title: 'Kvizi in delavnice', text: 'Pub kviz, božična trivia, kvačkanje in Mario Kart turnir so na decembrskem programu.' },
-  { title: 'Petkovi koncerti', text: 'Mladi glasbeniki na malem odru v Pisarni. Decembra Sophy & The Engineers.' },
-  { title: 'Mreženje', text: 'Spoznaj ljudi, s katerimi lahko zaženeš naslednji projekt.' },
+  { title: 'Koncerti in džemi', text: 'Pisarniški petki, sobotni špili in jazz v Pisarni. Novembra DmB Projekt, Anomalo in Rene Grajfoner brings fellowship, na džem sessionih pa oder za vse.' },
+  { title: 'Praznična Pisarna', text: 'Decembra lučke, smreka in praznična ponudba pijač: kuhanček, za bolj nežne pa vroča čokolada.' },
 ]
 </script>
 
