@@ -22,6 +22,11 @@ for (const size of sizes) {
   page.on('pageerror', (e) => errors.push(`[${size.name}] pageerror: ${e.message}`))
   for (const r of routes) {
     await page.goto(`${base}/${r}`, { waitUntil: 'networkidle' })
+    // Scroll through the page so lazy images load, then back to top
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 80)) }
+      window.scrollTo(0, 0)
+    })
     await page.waitForTimeout(700)
     const file = `${out}/${size.name}-${r.replace(/\//g, '_') || 'home'}.png`
     await page.screenshot({ path: file, fullPage: true })

@@ -66,6 +66,8 @@ body {
 }
 
 img, svg { display: block; max-width: 100%; }
+/* width/height attributes reserve space; CSS (aspect-ratio, object-fit) decides the box */
+img { height: auto; }
 
 a { color: inherit; }
 

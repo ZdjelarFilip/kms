@@ -258,9 +258,9 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 .pisarna { background: var(--raised); }
 .pisarna-grid { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 960px) { .pisarna-grid { grid-template-columns: 1.2fr 1fr; gap: 64px; } }
-.pisarna-photos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
-.pisarna-photos img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
-.pisarna-photos img:first-child { aspect-ratio: auto; }
+.pisarna-photos { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 280px; gap: 12px; }
+@media (min-width: 960px) { .pisarna-photos { grid-template-rows: 400px; } }
+.pisarna-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-card); }
 .pisarna-copy { display: grid; gap: 16px; justify-items: start; }
 .pisarna-copy h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.02em; }
 .pisarna-copy p { color: var(--ink-2); font-size: 17px; max-width: 32rem; }
