@@ -4,58 +4,30 @@ import AppIcon from '../components/AppIcon.vue'
 import TicketCard from '../components/TicketCard.vue'
 import OpenStatus from '../components/OpenStatus.vue'
 import JoinPanel from '../components/JoinPanel.vue'
-import { JOIN_URL, stats } from '../data/site.js'
-import { upcoming } from '../data/events.js'
+import { JOIN_URL, stats, contact } from '../data/site.js'
+import { upcoming, formatDate } from '../data/events.js'
 import { news } from '../data/news.js'
-import { formatDate } from '../data/events.js'
+import { series, img } from '../data/series.js'
 
 const next = computed(() => upcoming())
-const heroTickets = computed(() => next.value.slice(0, 3))
+const heroTickets = computed(() => next.value.slice(0, 2))
 const latest = news.slice(0, 3)
-
-const offers = [
-  {
-    icon: 'music',
-    title: 'Dogodki skozi vse leto',
-    text: 'Koncerti, Jazz večeri, Stand UP, KMŠ ODER, Ftrgatev in dobrodelne akcije.',
-    to: '/dogodki',
-    link: 'Napovednik',
-  },
-  {
-    icon: 'desk',
-    title: 'Pisarna na Vetrinjski 30',
-    text: 'Prostor za učenje in delo v centru mesta, ob torkih predavanja, ob petkih koncerti.',
-    to: '/pisarna',
-    link: 'O Pisarni',
-  },
-  {
-    icon: 'message',
-    title: 'Študentska svetovalnica',
-    text: 'Pomoč pri prepisu, ponavljanju, pavziranju, podaljšanju statusa in drugih vprašanjih o študiju.',
-    href: 'https://www.svetovalnica.com/',
-    link: 'svetovalnica.com',
-  },
-  {
-    icon: 'lightbulb',
-    title: 'Tvoja ideja, naš program',
-    text: 'Predlagaj dogodek ali postani aktivist in pridobi izkušnje, reference in prijatelje.',
-    to: '/sodeluj',
-    link: 'Sodeluj',
-  },
-]
+const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrodelnost', 'kms-kreativa']
+  .map((slug) => series.find((s) => s.slug === slug))
+  .filter(Boolean)
 </script>
 
 <template>
   <div>
-    <!-- Hero: asymmetric split, tickets for what's actually coming up -->
+    <!-- Hero: the club's own voice, a real crowd, and the next tickets pinned to the photo -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <OpenStatus />
-          <h1>Klub, ki popestri študentski vsakdan v Mariboru</h1>
+          <h1>Čuj, ti!<br />V Mariboru si.</h1>
           <p class="lead">
-            KMŠ povezuje dijake in študente iz UE Maribor in Pesnica. Koncerti, predavanja,
-            potovanja in svetovalnica – ter Pisarna na Vetrinjski 30, kjer se vse to zgodi.
+            KMŠ je klub dijakov in študentov iz UE Maribor in Pesnica. Ftrgatev, KMŠ ODER na Lentu,
+            koncerti ob petkih, svetovalnica – in Pisarna na Vetrinjski 30, kjer se vse začne.
           </p>
           <div class="hero-actions">
             <a :href="JOIN_URL" target="_blank" rel="noopener" class="btn btn-primary">
@@ -66,18 +38,49 @@ const offers = [
           </div>
         </div>
 
-        <div class="hero-visual" aria-label="Prihajajoči dogodki">
-          <div class="fan">
-            <!-- Wrapper carries the shadow: a mask on the ticket would clip it -->
-            <div v-for="e in heroTickets" :key="e.id" class="fan-ticket">
+        <figure class="hero-visual">
+          <img
+            class="hero-photo"
+            :src="img('publika.jpg')"
+            width="1400"
+            height="825"
+            alt="Polna dvorana študentov z dvignjenimi rokami na koncertu KMŠ"
+            fetchpriority="high"
+          />
+          <div class="hero-tickets" aria-label="Naslednji dogodki">
+            <div v-for="e in heroTickets" :key="e.id" class="hero-ticket">
               <TicketCard :event="e" compact />
             </div>
           </div>
-        </div>
+        </figure>
       </div>
     </section>
 
-    <!-- Moment 2: numbers set like a gig poster -->
+    <!-- What we do: photo strip of the series instead of an icon grid -->
+    <section class="section strip-section" aria-labelledby="strip-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="strip-title">Kaj delamo</h2>
+            <p>Osem serij dogodkov, ki se vračajo vsako leto. Klikni za fotografije in podrobnosti.</p>
+          </div>
+          <RouterLink to="/dogodki" class="link head-link">Vse serije <AppIcon name="arrow-right" :size="16" /></RouterLink>
+        </div>
+      </div>
+      <ul class="strip" role="list">
+        <li v-for="s in strip" :key="s.slug">
+          <RouterLink :to="`/dogodki/${s.slug}`" class="strip-card">
+            <img :src="img(s.image.src)" :width="s.image.w" :height="s.image.h" :alt="s.image.alt" loading="lazy" decoding="async" />
+            <span class="strip-cap">
+              <span class="strip-cat">{{ s.category }}</span>
+              <span class="strip-title">{{ s.title }}</span>
+            </span>
+          </RouterLink>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Numbers set like a gig poster -->
     <section class="stats" aria-label="KMŠ v številkah">
       <div class="wrap stats-grid">
         <div v-for="(s, i) in stats" :key="s.label" class="stat" :class="{ key: i === 0 }">
@@ -87,45 +90,38 @@ const offers = [
       </div>
     </section>
 
-    <!-- What you get -->
+    <!-- Upcoming -->
     <section class="section">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2>Kaj ti ponuja KMŠ</h2>
-            <p>Klub je društvo, ki ga vodijo študenti sami. Program sestavljajo štiri sekcije: kultura in izobraževanje, sociala in zdravstvo, šport in zabava ter dijaška sekcija.</p>
-          </div>
-        </div>
-        <ul class="offers">
-          <li v-for="o in offers" :key="o.title" class="offer">
-            <span class="offer-icon"><AppIcon :name="o.icon" /></span>
-            <div>
-              <h3>{{ o.title }}</h3>
-              <p>{{ o.text }}</p>
-              <RouterLink v-if="o.to" :to="o.to" class="link">
-                {{ o.link }} <AppIcon name="arrow-right" :size="16" />
-              </RouterLink>
-              <a v-else :href="o.href" target="_blank" rel="noopener" class="link">
-                {{ o.link }} <AppIcon name="arrow-up-right" :size="16" />
-              </a>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Upcoming events -->
-    <section class="section tinted">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
             <h2>Prihajajoči dogodki</h2>
-            <p>Vse, kar se zgodi v naslednjih tednih.</p>
+            <p>Decembrskih kart ne bo neomejeno – pridi ponje pravočasno.</p>
           </div>
           <RouterLink to="/dogodki" class="link head-link">Vsi dogodki <AppIcon name="arrow-right" :size="16" /></RouterLink>
         </div>
         <div class="tickets">
           <TicketCard v-for="e in next.slice(0, 4)" :key="e.id" :event="e" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Pisarna -->
+    <section class="section pisarna">
+      <div class="wrap pisarna-grid">
+        <div class="pisarna-photos">
+          <img :src="img('pisarna-1.jpg')" width="1400" height="933" alt="Notranjost Pisarne z mizami in odrom" loading="lazy" decoding="async" />
+          <img :src="img('pisarna-2.jpg')" width="1400" height="933" alt="Šank v Pisarni" loading="lazy" decoding="async" />
+        </div>
+        <div class="pisarna-copy">
+          <span class="eyebrow">Pisarna</span>
+          <h2>Tvoj prostor na Vetrinjski 30</h2>
+          <p>Čez dan učilnica in delovni prostor, ob torkih predavalnica, ob petkih koncertni oder. Pozimi kuhančki, za nežnejše vroča čokolada.</p>
+          <OpenStatus />
+          <div class="pisarna-actions">
+            <RouterLink to="/pisarna" class="btn btn-secondary">Več o Pisarni</RouterLink>
+            <a :href="contact.mapUrl" target="_blank" rel="noopener" class="link"><AppIcon name="map-pin" :size="16" /> Zemljevid</a>
+          </div>
         </div>
       </div>
     </section>
@@ -162,94 +158,113 @@ const offers = [
 
 <style scoped>
 /* Hero */
-.hero { padding-block: 40px 64px; }
-@media (min-width: 900px) { .hero { padding-block: 64px 96px; } }
+.hero { padding-block: 32px 56px; }
+@media (min-width: 960px) { .hero { padding-block: 56px 88px; } }
+.hero-grid { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 960px) { .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 56px; } }
 
-.hero-grid { display: grid; gap: 48px; align-items: center; }
-@media (min-width: 960px) { .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 64px; } }
-
-.hero-copy { display: grid; gap: 24px; justify-items: start; }
+.hero-copy { display: grid; gap: 22px; justify-items: start; }
 .hero-copy h1 {
-  font-size: clamp(40px, 6.2vw, 72px);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-size: clamp(48px, 7.4vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   font-weight: 600;
-  max-width: 14ch;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 
-.hero-visual { position: relative; }
-.fan { display: grid; gap: 12px; max-width: 460px; margin-inline: auto; }
-@media (min-width: 960px) {
-  .fan { gap: 16px; padding-block: 16px; }
-  .fan-ticket {
-    position: relative;
-    filter: drop-shadow(0 10px 24px rgba(31, 27, 22, 0.12)) drop-shadow(0 1px 2px rgba(31, 27, 22, 0.08));
-  }
-  .fan-ticket:nth-child(1) { transform: rotate(-2deg) translateX(-12px); z-index: 1; }
-  .fan-ticket:nth-child(2) { transform: rotate(1.5deg) translateX(28px); z-index: 2; }
-  .fan-ticket:nth-child(3) { transform: rotate(-1deg) translateX(-4px); z-index: 3; }
+.hero-visual { position: relative; margin: 0; }
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-panel);
+  background: var(--night);
 }
+.hero-tickets { display: grid; gap: 12px; margin-top: 12px; }
+@media (min-width: 960px) {
+  .hero-photo { aspect-ratio: 5 / 4; }
+  .hero-tickets {
+    position: absolute;
+    left: -48px;
+    bottom: -40px;
+    width: min(420px, 78%);
+    gap: 10px;
+    margin: 0;
+  }
+  .hero-ticket { filter: drop-shadow(0 12px 28px rgba(31, 27, 22, 0.22)) drop-shadow(0 1px 2px rgba(31, 27, 22, 0.1)); }
+  .hero-ticket:nth-child(1) { transform: rotate(-2deg); }
+  .hero-ticket:nth-child(2) { transform: rotate(1.5deg) translateX(24px); }
+}
+
+/* Strip */
+.strip-section { padding-bottom: 72px; }
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--gutter) 8px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78vw, 300px);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+}
+@media (min-width: 1264px) {
+  .strip { padding-inline: calc((100vw - var(--page)) / 2); scroll-padding-inline: calc((100vw - var(--page)) / 2); }
+}
+.strip li { scroll-snap-align: start; }
+.strip-card { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; color: #fdfbf7; text-decoration: none; }
+.strip-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 400ms var(--ease); }
+.strip-card:hover img { transform: scale(1.03); }
+.strip-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  gap: 2px;
+  padding: 48px 18px 18px;
+  background: linear-gradient(180deg, transparent, rgba(31, 27, 22, 0.85));
+}
+.strip-cat { font-size: 13px; font-weight: 500; color: #e7b8ad; }
+.strip-title { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
 
 /* Stats */
 .stats { background: var(--night); color: var(--night-ink); }
 .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.stat {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  padding: 32px 0;
-  padding-right: 16px;
-}
-.stat + .stat { border-left: 1px solid rgba(239, 233, 222, 0.12); padding-left: 16px; }
+.stat { display: grid; gap: 8px; align-content: start; padding: 32px 12px 32px 0; }
+.stat + .stat { border-left: 1px solid rgba(239, 233, 222, 0.12); padding-left: 12px; }
 @media (min-width: 900px) {
   .stat { padding: 48px 32px 48px 0; }
   .stat + .stat { padding-left: 32px; }
 }
 .stat-value {
   font-family: var(--font-display);
-  font-size: clamp(40px, 8vw, 96px);
+  font-size: clamp(32px, 7.5vw, 96px);
   line-height: 0.95;
   font-weight: 600;
   letter-spacing: -0.03em;
 }
 .stat.key .stat-value { color: #e7b8ad; }
-.stat-label { font-size: 14px; color: var(--night-ink-2); max-width: 16ch; }
+.stat-label { font-size: 14px; color: var(--night-ink-2); max-width: 18ch; }
 @media (min-width: 900px) { .stat-label { font-size: 16px; } }
 
-/* Offers */
-.offers {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  border-top: 1px solid var(--line);
-}
-@media (min-width: 800px) { .offers { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
-.offer {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 16px;
-  padding-block: 28px;
-  border-bottom: 1px solid var(--line);
-}
-.offer-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-ctl);
-  background: var(--raised);
-  color: var(--ink-2);
-}
-.offer h3 { font-size: 21px; letter-spacing: -0.01em; }
-.offer p { color: var(--ink-2); margin: 8px 0 12px; max-width: 34rem; }
-
 /* Events */
-.tinted { background: var(--raised); }
 .tickets { display: grid; gap: 16px; }
 @media (min-width: 800px) { .tickets { grid-template-columns: 1fr 1fr; } }
 .head-link { flex: none; }
+
+/* Pisarna */
+.pisarna { background: var(--raised); }
+.pisarna-grid { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 960px) { .pisarna-grid { grid-template-columns: 1.2fr 1fr; gap: 64px; } }
+.pisarna-photos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+.pisarna-photos img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
+.pisarna-photos img:first-child { aspect-ratio: auto; }
+.pisarna-copy { display: grid; gap: 16px; justify-items: start; }
+.pisarna-copy h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.02em; }
+.pisarna-copy p { color: var(--ink-2); font-size: 17px; max-width: 32rem; }
+.pisarna-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 8px; }
 
 /* News */
 .news-grid { display: grid; gap: 8px; }
