@@ -7,7 +7,7 @@ const base = process.argv[2] || 'http://localhost:4173'
 const out = process.argv[3] || 'shots'
 fs.mkdirSync(out, { recursive: true })
 
-const routes = ['', 'dogodki', 'dogodki/kms-oder', 'projekti/medgeneracijska-pomoc', 'novice', 'novice/ctrl-create-natecaj', 'o-nas', 'clanstvo', 'sodeluj', 'pisarna', 'kontakt']
+const routes = ['', 'dogodki', 'dogodki/kms-oder', 'projekti/medgeneracijska-pomoc', 'novice', 'novice/ctrl-create-natecaj', 'o-nas', 'clanstvo', 'sodeluj', 'pisarna', 'kontakt', 'dogodek/snops', 'projekti/s-kms-po-svetu/s-kms-po-svetu-miami']
 const sizes = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'mobile', width: 390, height: 844, deviceScaleFactor: 2, isMobile: true },
@@ -37,6 +37,10 @@ for (const size of sizes) {
     await page.click('.menu-btn')
     await page.waitForTimeout(400)
     await page.screenshot({ path: `${out}/mobile-menu-open.png` })
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' })
+    await page.click('.a11y-btn')
+    await page.waitForTimeout(400)
+    await page.screenshot({ path: `${out}/mobile-a11y-open.png` })
   }
   await ctx.close()
 }
