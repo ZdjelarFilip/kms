@@ -49,7 +49,7 @@ const shownSeries = computed(() =>
         </div>
 
         <div v-if="shownEvents.length" class="tickets">
-          <TicketCard v-for="e in shownEvents" :key="e.id" :event="e" />
+          <TicketCard v-for="e in shownEvents" :key="e.id" :event="e" calendar />
         </div>
         <p v-else class="empty">
           V tej kategoriji trenutno ni napovedanih dogodkov.

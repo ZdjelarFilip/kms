@@ -104,7 +104,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
           <RouterLink to="/dogodki" class="link head-link">Vsi dogodki <AppIcon name="arrow-right" :size="16" /></RouterLink>
         </div>
         <div class="tickets">
-          <TicketCard v-for="e in next.slice(0, 4)" :key="e.id" :event="e" />
+          <TicketCard v-for="e in next.slice(0, 4)" :key="e.id" :event="e" calendar />
         </div>
       </div>
     </section>

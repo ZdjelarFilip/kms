@@ -5,6 +5,7 @@ import OpenStatus from '../components/OpenStatus.vue'
 import TicketCard from '../components/TicketCard.vue'
 import { contact, hours } from '../data/site.js'
 import { upcoming } from '../data/events.js'
+import { img } from '../data/series.js'
 
 const atOffice = upcoming().filter((e) => e.place.startsWith('Pisarna')).slice(0, 2)
 
@@ -25,6 +26,14 @@ const uses = [
     >
       <OpenStatus />
     </PageHeader>
+
+    <section class="photos-section">
+      <div class="wrap photos">
+        <img :src="img('pisarna-1.jpg')" width="1400" height="933" alt="Pisarna od znotraj: mize, stoli in oder" fetchpriority="high" />
+        <img :src="img('pisarna-2.jpg')" width="1400" height="933" alt="Šank v Pisarni z napisom Pisarna" loading="lazy" decoding="async" />
+        <img :src="img('koncerti-pisarna.jpg')" width="1030" height="687" alt="Akustični koncert v Pisarni" loading="lazy" decoding="async" />
+      </div>
+    </section>
 
     <section class="section">
       <div class="wrap">
@@ -65,6 +74,15 @@ const uses = [
 </template>
 
 <style scoped>
+.photos-section { padding-top: 32px; }
+.photos { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.photos img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-card); }
+.photos img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+@media (min-width: 900px) {
+  .photos { grid-template-columns: 2fr 1fr; grid-template-rows: 220px 220px; }
+  .photos img, .photos img:first-child { aspect-ratio: auto; }
+  .photos img:first-child { grid-column: 1; grid-row: 1 / 3; }
+}
 .uses { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
 @media (min-width: 700px) { .uses { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .uses { grid-template-columns: repeat(4, 1fr); } }

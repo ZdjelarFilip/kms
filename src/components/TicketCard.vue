@@ -2,10 +2,13 @@
 // Signature: every event is a paper ticket with a perforated date stub.
 import { computed } from 'vue'
 import { dateParts } from '../data/events.js'
+import { downloadIcs } from '../lib/ics.js'
+import AppIcon from './AppIcon.vue'
 
 const props = defineProps({
   event: { type: Object, required: true },
   compact: { type: Boolean, default: false },
+  calendar: { type: Boolean, default: false },
 })
 
 const d = computed(() => dateParts(props.event.date))
@@ -22,6 +25,9 @@ const d = computed(() => dateParts(props.event.date))
         <span aria-hidden="true">·</span>
         <span>{{ event.place }}</span>
       </p>
+      <button v-if="calendar && event.id" type="button" class="cal" @click="downloadIcs(event)">
+        <AppIcon name="calendar" :size="16" /> Dodaj v koledar
+      </button>
     </div>
     <div class="stub" :aria-label="`${d.weekday}, ${d.day}. ${d.month}`">
       <span class="wd">{{ d.weekday }}</span>
@@ -103,6 +109,25 @@ const d = computed(() => dateParts(props.event.date))
   letter-spacing: -0.02em;
 }
 
+.cal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  min-height: 36px;
+  margin-top: 4px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--perf);
+  background: transparent;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.cal:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+@media (max-width: 999px) { .cal { min-height: 44px; } }
 .compact { min-height: 120px; }
 .compact .title { font-size: 19px; }
 .compact .day { font-size: 34px; }
