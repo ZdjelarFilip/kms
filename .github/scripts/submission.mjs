@@ -25,7 +25,7 @@ async function shot(url, file, viewport, isMobile = false, scrollToText = null) 
       const el = [...document.querySelectorAll('h1,h2,h3,h4')].find((h) => h.textContent.includes(t))
       if (el) { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -140) }
     }, scrollToText)
-    await page.waitForTimeout(800)
+    await page.waitForTimeout(4500) // let the old site's counters finish counting up
   }
   await page.screenshot({ path: file })
   await ctx.close()

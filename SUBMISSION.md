@@ -13,14 +13,17 @@ Stran je narejena za telefone, dostopna s tipkovnico, ima meni za večjo pisavo,
 ## Orodja
 
 - Vue 3, Vue Router, Vite
-- GitHub, GitHub Actions, Cloudflare Pages
-- Claude (Anthropic) – analiza briefa, zasnova strukture, koda
+- GitHub (zasebni repozitorij), GitHub Actions (gradnja, posnetki zaslona, Lighthouse, video)
+- Cloudflare Pages (gostovanje), Formspree (obrazca za novice in ideje)
+- Claude (Anthropic) – analiza briefa, raziskava vsebine, zasnova in koda
 - unslop (Claude skill, Damir Sokolovsky) – audit in vizualna smer
-- Lucide – ikone
-- Google Fonts – Bricolage Grotesque, Instrument Sans
+- Lucide – ikone; Google Fonts – Bricolage Grotesque, Instrument Sans
+- Playwright, Lighthouse, ImageMagick, ffmpeg – preverjanje, optimizacija slik, video
 
-## Dostop
+## Dostop in gradivo
 
-Povezava: https://kms-prenova.pages.dev – prijava ni potrebna.
+- Stran: https://kms-prenova.pages.dev – prijava ni potrebna
+- Video (63 s) in primerjava prej/potem: veja `submission` v repozitoriju (`walkthrough.mp4`, `prej-potem-racunalnik.jpg`, `prej-potem-telefon.jpg`)
+- Lighthouse (mobilno, 3. 12. 2026): zmogljivost 93, dostopnost 100, dobre prakse 100, SEO 100
 
-Vse fotografije, logotip in vsebine so z obstoječe strani in družbenih omrežij KMŠ, kot dovoljuje brief (podpisi fotografov ostanejo na slikah).
+Vse fotografije, logotip in vsebine so z obstoječe strani in družbenih omrežij KMŠ, kot dovoljuje brief (podpisi fotografov ostanejo na slikah). Decembrski program je s plakata »Kaj se dogaja v decembru?« (Instagram KMŠ, 1. 12. 2026).

@@ -38,14 +38,15 @@ Slike prenese workflow `.github/workflows/fetch-images.yml` po seznamu `assets/i
 ## Oddaja
 60 s posnetek zaslona + primerjava prej/potem; pregled `SUBMISSION.md`; prijava na natečajni obrazec.
 
-## Stanje (3. 12. 2026)
+## Stanje (3. 12. 2026, popoldne)
 | Točka | Stanje |
 |---|---|
-| P1 Ljudje, logotip | ✅ pravi logotip, 18 fotografij, portreti organov |
-| P2 Dogodki | ⚠️ arhiv 2026 s Facebooka ✅; **decembrski program še manjka** (plakat na Instagramu 1. 12.) |
+| P1 Ljudje, logotip | ✅ pravi logotip, 18 fotografij, portreti organov, »30 let KMŠ« |
+| P2 Dogodki | ✅ 12 dogodkov decembrskega napovednika + arhiv 2026, »Dodaj v koledar« |
 | P3 Vse ostane v prototipu | ✅ podstrani serij in projektov, PDF-ji neposredno; izjema le kviz |
-| P4 Iskreni obrazci | ✅ demo jasno pove, da ni poslano; **za pravo pošiljanje manjka Formspree naslov** |
+| P4 Obrazca | ✅ pošiljata prek Formspree (preverjeno na živi strani) |
 | P5 Številka 2023 | ✅ odstranjena |
 | P6 Naslovnica | ✅ »Čuj, ti! V Mariboru si.«, fotografija, trak serij, Pisarna |
 | P7 Ugodnosti | ✅ konkretne, z virom |
-| P8 Tehnika | ✅ čisti URL-ji, OG slika, meni za dostopnost |
+| P8 Tehnika | ✅ čisti URL-ji, OG slika, meni za dostopnost, sitemap, Lighthouse 93/100/100/100 |
+| Oddaja | ✅ video 63 s, primerjava prej/potem (veja `submission`); ⏳ prijava na natečaj (Filip) |
