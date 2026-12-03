@@ -22,8 +22,9 @@ const d = computed(() => dateParts(props.event.date))
       <span class="cat">{{ event.category }}</span>
       <component :is="titleTag" class="title">{{ event.title }}</component>
       <p v-if="event.text && !compact" class="text">{{ event.text }}</p>
+      <p v-if="event.price && !compact" class="price">{{ event.price }}</p>
       <p class="where">
-        <span class="num">{{ event.time }}</span>
+        <span class="num">{{ event.time }}<template v-if="event.end">–{{ event.end }}</template></span>
         <span aria-hidden="true">·</span>
         <span>{{ event.place }}</span>
       </p>
@@ -83,6 +84,7 @@ const d = computed(() => dateParts(props.event.date))
 }
 
 .text { font-size: 15px; line-height: 1.5; color: var(--fg-2); max-width: 32rem; }
+.price { font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--fg); max-width: 32rem; }
 
 .where {
   display: flex;
