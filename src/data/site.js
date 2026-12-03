@@ -37,7 +37,7 @@ export const partners = [
 // Števec projektov (»v 2023«) je zastarel, zato ga ne prikazujemo.
 // »30 let KMŠ« je na decembrskem plakatu kluba (2026).
 export const stats = [
-  { value: '30', label: 'let kluba – 2026 je jubilejno leto' },
+  { value: '30', label: 'let kluba' },
   { value: '753', label: 'članov' },
   { value: '13.000+', label: 'sledilcev na Facebooku in Instagramu' },
 ]
@@ -47,5 +47,5 @@ export const values = [
   { title: 'Druženje in zabava', text: 'Koncerti, stand-up, gledališče in večeri, ki popestrijo teden.' },
   { title: 'Znanje in izkušnje', text: 'Predavanja, delavnice in delo na projektih, ki gre v življenjepis.' },
   { title: 'Solidarnost', text: 'Dobrodelne akcije in medgeneracijsko sodelovanje.' },
-  { title: 'Kreativnost', text: 'Prostor za tvoje ideje – od plakata do celega festivala.' },
+  { title: 'Kreativnost', text: 'Prostor za tvoje ideje, od plakata do celega festivala.' },
 ]

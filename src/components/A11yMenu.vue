@@ -65,9 +65,9 @@ onBeforeUnmount(() => {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: var(--r-ctl);
+  border-radius: 50%;
   border: 1px solid var(--line-strong);
-  background: var(--card);
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
   transition: background-color var(--t-fast) var(--ease);

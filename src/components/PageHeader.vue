@@ -1,6 +1,6 @@
 <script setup>
+// Page title and one lead sentence. No eyebrow above it: the menu already says where you are.
 defineProps({
-  eyebrow: { type: String, default: '' },
   title: { type: String, required: true },
   lead: { type: String, default: '' },
 })
@@ -9,7 +9,6 @@ defineProps({
 <template>
   <header class="page-header">
     <div class="wrap">
-      <span v-if="eyebrow" class="eyebrow">{{ eyebrow }}</span>
       <h1>{{ title }}</h1>
       <p v-if="lead" class="lead">{{ lead }}</p>
       <div v-if="$slots.default" class="extra"><slot /></div>
@@ -18,14 +17,9 @@ defineProps({
 </template>
 
 <style scoped>
-.page-header { padding-block: 48px 40px; border-bottom: 1px solid var(--line); }
-@media (min-width: 900px) { .page-header { padding-block: 80px 56px; } }
-h1 {
-  font-size: clamp(36px, 6vw, 60px);
-  letter-spacing: -0.03em;
-  line-height: 1.04;
-  max-width: 18ch;
-}
+.page-header { padding-block: 56px 8px; }
+@media (min-width: 900px) { .page-header { padding-block: 96px 16px; } }
+h1 { font-size: var(--fs-h1); max-width: 18ch; }
 .lead { margin-top: 20px; }
-.extra { margin-top: 24px; }
+.extra { margin-top: 28px; }
 </style>

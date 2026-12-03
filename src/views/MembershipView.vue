@@ -10,7 +10,7 @@ import { img, srcset } from '../data/series.js'
 const highlights = [
   {
     title: 'Ftrgatev, KMŠ ODER, Furež in Cantus',
-    text: 'Osem serij dogodkov na leto – od koncertov na Festivalu Lent do štiriurnega Cantusa.',
+    text: 'Osem serij dogodkov na leto, od koncertov na Festivalu Lent do štiriurnega Cantusa.',
     image: { src: 'oder-3.jpg', w: 1030, h: 686, alt: 'Polna publika na koncertu KMŠ' },
     to: '/dogodki',
     link: 'Napovednik',
@@ -25,13 +25,13 @@ const highlights = [
   {
     title: 'Popusti s člansko izkaznico',
     text: 'S člansko izkaznico KMŠ uveljavljaš ugodnosti pri partnerjih. SNG Maribor je na primer članom dajal 10 € popusta pri študentski izbirni kartici za pet predstav.',
-    note: 'Primer iz sezone 2023 – aktualne ugodnosti preveri v Pisarni.',
+    note: 'Primer iz sezone 2023. Aktualne ugodnosti preveri v Pisarni.',
     image: { src: 'publika.jpg', w: 1400, h: 825, alt: 'Množica na koncertu KMŠ' },
   },
 ]
 
 const benefits = [
-  { title: 'Izkušnje za življenjepis', text: 'Kot aktivist delaš na pravih projektih – organizacija, fotografija, video, marketing, PR.' },
+  { title: 'Izkušnje za življenjepis', text: 'Kot aktivist delaš na pravih projektih: organizacija, fotografija, video, marketing, PR.' },
   { title: 'Študentska svetovalnica', text: 'Pomoč pri prepisu, pavziranju, podaljšanju statusa in drugih vprašanjih o študiju.' },
   { title: 'Tvoja ideja v programu', text: 'Predlagaš dogodek ali projekt, upravni odbor ga pregleda in pomaga pri izvedbi.' },
   { title: 'Glas v klubu', text: 'Kot redni član glasuješ na skupščini in lahko kandidiraš v organe kluba.' },
@@ -46,7 +46,7 @@ const steps = [
 const faq = [
   {
     q: 'Ali se lahko včlanim kot dijak?',
-    a: 'Da. Klub ima dijaško sekcijo – pogoj je stalno prebivališče v UE Maribor ali UE Pesnica in vpis v srednjo šolo.',
+    a: 'Da. Klub ima dijaško sekcijo. Pogoj je stalno prebivališče v UE Maribor ali UE Pesnica in vpis v srednjo šolo.',
   },
   {
     q: 'Študiram v Ljubljani. Se lahko včlanim?',
@@ -68,7 +68,6 @@ const openFaq = ref(0)
 <template>
   <div>
     <PageHeader
-      eyebrow="Članstvo"
       title="Postani član KMŠ"
       lead="Članstvo je namenjeno dijakom in študentom s stalnim prebivališčem v UE Maribor ali UE Pesnica. Pristopnico izpolniš na spletu."
     >
@@ -102,7 +101,6 @@ const openFaq = ref(0)
         <div class="section-head">
           <div>
             <h2>Kaj dobiš kot član</h2>
-            <p>Klub je neprofitno društvo – vse, kar pripravimo, je namenjeno članom.</p>
           </div>
         </div>
         <div class="highlights">
@@ -118,11 +116,8 @@ const openFaq = ref(0)
         </div>
         <ul class="benefits">
           <li v-for="b in benefits" :key="b.title">
-            <AppIcon name="check" />
-            <div>
-              <h3>{{ b.title }}</h3>
-              <p>{{ b.text }}</p>
-            </div>
+            <h3>{{ b.title }}</h3>
+            <p>{{ b.text }}</p>
           </li>
         </ul>
       </div>
@@ -165,11 +160,9 @@ const openFaq = ref(0)
   counter-reset: s;
 }
 @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
-.steps li { display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 2px solid var(--ink); }
-.steps li:first-child { border-top-color: var(--red); }
+.steps li { display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 1px solid var(--line-strong); }
 .step-n { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
-.steps li:first-child .step-n { color: var(--red); }
-.steps h3 { font-size: 22px; letter-spacing: -0.01em; margin-top: 8px; }
+.steps h3 { font-size: var(--fs-h3); margin-top: 8px; }
 .steps p { color: var(--ink-2); }
 
 .tinted { background: var(--raised); }
@@ -178,29 +171,26 @@ const openFaq = ref(0)
 .hl { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .hl img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .hl-body { display: grid; gap: 8px; align-content: start; padding: 20px 22px 24px; }
-.hl h3 { font-size: 22px; letter-spacing: -0.01em; }
+.hl h3 { font-size: var(--fs-h3); }
 .hl p { color: var(--ink-2); }
 .hl .link { margin-top: 4px; width: fit-content; }
 .benefits { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 48px; border-top: 1px solid var(--line-strong); }
 @media (min-width: 800px) { .benefits { grid-template-columns: 1fr 1fr; } }
 .benefits li {
   display: grid;
-  grid-template-columns: 18px 1fr;
-  gap: 12px;
+  gap: 4px;
   padding: 20px 0;
   border-bottom: 1px solid var(--line-strong);
 }
-.benefits svg { color: var(--red); margin-top: 4px; }
-.benefits h3 { font-family: var(--font-ui); font-size: 17px; font-weight: 500; }
-.benefits p { color: var(--ink-2); font-size: 15px; margin-top: 2px; }
+.benefits h3 { font-family: var(--font-ui); font-size: var(--fs-body); font-weight: 600; letter-spacing: 0; }
+.benefits p { color: var(--ink-2); font-size: var(--fs-small); }
 
 .split { display: grid; gap: 24px; }
 @media (min-width: 900px) { .split { grid-template-columns: 1fr 1.6fr; gap: 64px; align-items: start; } }
-.h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
 
 .faq { border-top: 1px solid var(--line); }
 .faq-item { border-bottom: 1px solid var(--line); }
-.faq-item h3 { font-family: var(--font-ui); font-size: 17px; font-weight: 500; }
+.faq-item h3 { font-family: var(--font-ui); font-size: var(--fs-body); font-weight: 500; letter-spacing: 0; }
 .faq-q {
   width: 100%;
   display: flex;

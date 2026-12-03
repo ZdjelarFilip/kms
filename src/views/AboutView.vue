@@ -15,9 +15,8 @@ const anchors = [
 <template>
   <div>
     <PageHeader
-      eyebrow="O nas"
       title="Skupnost mladih, ki jo vodijo mladi"
-      lead="Smo skupnost mladih, katere glavna naloga je popestriti in izboljšati študentski vsakdan – z novimi pristopi, povezovanjem in obštudijskimi dejavnostmi, ki pomagajo pri osebni rasti."
+      lead="Smo skupnost mladih, ki popestri in izboljša študentski vsakdan. Z novimi pristopi, povezovanjem in obštudijskimi dejavnostmi, ki pomagajo pri osebni rasti."
     >
       <nav class="anchors" aria-label="Na tej strani">
         <RouterLink v-for="a in anchors" :key="a.hash" :to="{ hash: a.hash }" class="chip anchor">{{ a.label }}</RouterLink>
@@ -29,12 +28,11 @@ const anchors = [
         <div class="section-head">
           <div>
             <h2>Kaj nam je pomembno</h2>
-            <p>Pet vrednot, po katerih izbiramo projekte in dogodke.</p>
+            <p>Pet vrednot, po katerih izbiramo projekte in dogodke</p>
           </div>
         </div>
         <ol class="values">
-          <li v-for="(v, i) in values" :key="v.title">
-            <span class="idx num">0{{ i + 1 }}</span>
+          <li v-for="v in values" :key="v.title">
             <h3>{{ v.title }}</h3>
             <p>{{ v.text }}</p>
           </li>
@@ -131,8 +129,7 @@ const anchors = [
   .values li { padding: 0 24px; border-bottom: 0; border-left: 1px solid var(--line); }
   .values li:first-child { padding-left: 0; border-left: 0; }
 }
-.idx { font-size: 13px; color: var(--red); font-weight: 500; }
-.values h3 { font-size: 22px; letter-spacing: -0.01em; }
+.values h3 { font-size: var(--fs-h3); }
 .values p { color: var(--ink-2); font-size: 15px; }
 
 .tinted { background: var(--raised); }
@@ -151,7 +148,7 @@ const anchors = [
   gap: 16px;
   align-content: start;
 }
-.body h3 { font-size: 24px; letter-spacing: -0.01em; }
+.body h3 { font-size: 26px; }
 .body header p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
 
 .people { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -175,7 +172,6 @@ const anchors = [
   font-size: 14px;
   font-weight: 600;
 }
-.body.lead .person:first-child .avatar { background: var(--red); color: var(--card); }
 .who { display: grid; }
 .name { font-weight: 500; }
 .role { font-size: 14px; color: var(--ink-3); }
@@ -192,7 +188,6 @@ const anchors = [
 
 .split { display: grid; gap: 32px; }
 @media (min-width: 900px) { .split { grid-template-columns: 1fr 1.6fr; gap: 64px; align-items: start; } }
-.h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
 .sub { color: var(--ink-2); margin-top: 12px; max-width: 30rem; }
 .docs-btn { margin-top: 24px; }
 

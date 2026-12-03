@@ -23,14 +23,15 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="hero-meta">
-            <span class="badge">30 let KMŠ</span>
+          <p class="hero-meta">
+            <span>30 let KMŠ</span>
+            <span class="sep" aria-hidden="true"></span>
             <OpenStatus />
-          </div>
+          </p>
           <h1>Čuj, ti!<br />V Mariboru si.</h1>
           <p class="lead">
-            KMŠ je klub dijakov in študentov iz UE Maribor in Pesnica. Ftrgatev, KMŠ ODER na Lentu,
-            koncerti ob petkih, svetovalnica – in Pisarna na Vetrinjski 30, kjer se vse začne.
+            Klub dijakov in študentov iz UE Maribor in Pesnica. Ftrgatev, KMŠ ODER na Lentu,
+            koncerti ob petkih in svetovalnica. Vse se začne v Pisarni na Vetrinjski 30.
           </p>
           <div class="hero-actions">
             <a :href="JOIN_URL" target="_blank" rel="noopener" class="btn btn-primary">
@@ -65,7 +66,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
         <div class="section-head">
           <div>
             <h2 id="strip-title">Kaj delamo</h2>
-            <p>Osem serij dogodkov, ki se vračajo vsako leto. Klikni za fotografije in podrobnosti.</p>
+            <p>Osem serij, ki se vračajo vsako leto</p>
           </div>
           <RouterLink to="/dogodki" class="link head-link">Vse serije <AppIcon name="arrow-right" :size="16" /></RouterLink>
         </div>
@@ -99,12 +100,12 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
         <div class="section-head">
           <div>
             <h2>Prihajajoči dogodki</h2>
-            <p>Decembrski napovednik. Kart ne bo neomejeno – pridi ponje pravočasno.</p>
+            <p>Kart ne bo neomejeno, pridi ponje pravočasno</p>
           </div>
           <RouterLink to="/dogodki" class="link head-link">Vsi dogodki <AppIcon name="arrow-right" :size="16" /></RouterLink>
         </div>
         <div class="tickets">
-          <TicketCard v-for="e in next.slice(0, 4)" :key="e.id" :event="e" calendar />
+          <TicketCard v-for="e in next.slice(0, 4)" :key="e.id" :event="e" />
         </div>
       </div>
     </section>
@@ -117,7 +118,6 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
           <img :src="img('pisarna-2.jpg')" :srcset="srcset('pisarna-2.jpg')" sizes="(min-width: 960px) 23vw, 42vw" width="1400" height="933" alt="Šank v Pisarni" loading="lazy" decoding="async" />
         </div>
         <div class="pisarna-copy">
-          <span class="eyebrow">Pisarna</span>
           <h2>Tvoj prostor na Vetrinjski 30</h2>
           <p>Čez dan prostor za učenje in delo, zvečer kvizi, delavnice in koncerti ob petkih. Pozimi kuhančki, za nežnejše vroča čokolada.</p>
           <OpenStatus />
@@ -135,7 +135,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
         <div class="section-head news-head">
           <div>
             <h2>Novice</h2>
-            <p>Razpisi, vabila na skupščino in novosti iz kluba.</p>
+            <p>Razpisi, vabila na skupščino in novosti iz kluba</p>
           </div>
           <RouterLink to="/novice" class="link">Vse novice <AppIcon name="arrow-right" :size="16" /></RouterLink>
         </div>
@@ -168,24 +168,13 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 
 .hero-copy { display: grid; gap: 22px; justify-items: start; }
 .hero-copy h1 {
-  font-size: clamp(48px, 7.4vw, 96px);
+  font-size: var(--fs-hero);
   line-height: 0.98;
   letter-spacing: -0.03em;
-  font-weight: 600;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-.badge {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: var(--red-soft);
-  color: var(--red);
-  font-size: 13px;
-  font-weight: 600;
-}
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.sep { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); }
 
 .hero-visual { position: relative; margin: 0; }
 .hero-photo {
@@ -230,9 +219,9 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   .strip { padding-inline: calc((100vw - var(--page)) / 2); scroll-padding-inline: calc((100vw - var(--page)) / 2); }
 }
 .strip li { scroll-snap-align: start; }
-.strip-card { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; color: #fdfbf7; text-decoration: none; }
-.strip-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 400ms var(--ease); }
-.strip-card:hover img { transform: scale(1.03); }
+.strip-card { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; color: #fff; text-decoration: none; }
+.strip-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: opacity var(--t-fast) var(--ease); }
+.strip-card:hover img { opacity: 0.88; }
 .strip-cap {
   position: absolute;
   inset: auto 0 0 0;
@@ -241,7 +230,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   padding: 48px 18px 18px;
   background: linear-gradient(180deg, transparent, rgba(31, 27, 22, 0.85));
 }
-.strip-cat { font-size: 13px; font-weight: 500; color: #e7b8ad; }
+.strip-cat { font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.78); }
 .strip-title { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
 
 /* Stats */
@@ -277,8 +266,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 @media (min-width: 960px) { .pisarna-photos { grid-template-rows: 400px; } }
 .pisarna-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-card); }
 .pisarna-copy { display: grid; gap: 16px; justify-items: start; }
-.pisarna-copy h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.02em; }
-.pisarna-copy p { color: var(--ink-2); font-size: 17px; max-width: 32rem; }
+.pisarna-copy h2 { font-size: var(--fs-h2); }
+.pisarna-copy p { color: var(--ink-2); max-width: 32rem; }
 .pisarna-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 8px; }
 
 /* News */
@@ -301,7 +290,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 .news-title {
   grid-column: 1;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: var(--fs-h3);
   line-height: 1.25;
   font-weight: 500;
   transition: color var(--t-fast) var(--ease);

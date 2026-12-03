@@ -55,7 +55,7 @@ const d = computed(() => dateParts(props.event.date))
   min-height: 144px;
   background: var(--paper);
   color: var(--fg);
-  border-radius: 14px;
+  border-radius: var(--r-card);
   /* Two half-height masks punch the notches at the perforation line. */
   -webkit-mask:
     radial-gradient(circle at calc(100% - var(--stub)) 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,

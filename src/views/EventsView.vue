@@ -25,9 +25,8 @@ const shownSeries = computed(() =>
 <template>
   <div>
     <PageHeader
-      eyebrow="Dogodki in projekti"
       title="Kaj se dogaja v klubu"
-      lead="Koncerti, predavanja, stand-up in delavnice – v Pisarni na Vetrinjski 30, na Štuku in na Lentu. Za novosti se prijavi na novice ali nas spremljaj na Instagramu."
+      lead="Koncerti, kvizi, stand-up in delavnice v Pisarni na Vetrinjski 30, na Štuku in na Lentu."
     />
 
     <section class="section">
@@ -63,7 +62,7 @@ const shownSeries = computed(() =>
         <div class="section-head">
           <div>
             <h2>Že bilo v 2026</h2>
-            <p>Da ne bo spet »ja nisem vedo, da je blo to« – prijavi se na novice.</p>
+            <p>Da ne bo spet »ja nisem vedo, da je blo to«</p>
           </div>
         </div>
         <ol class="past">
@@ -81,7 +80,7 @@ const shownSeries = computed(() =>
         <div class="section-head">
           <div>
             <h2>Serije dogodkov</h2>
-            <p>Dogodki, ki se vračajo vsako leto. Klikni serijo za fotografije in podrobnosti.</p>
+            <p>Dogodki, ki se vračajo vsako leto</p>
           </div>
         </div>
         <ul class="series">
@@ -103,7 +102,6 @@ const shownSeries = computed(() =>
         <div class="section-head">
           <div>
             <h2>Projekti</h2>
-            <p>Dolgoročni projekti kluba, ki presegajo en večer.</p>
           </div>
         </div>
         <div class="projects">
@@ -128,7 +126,7 @@ const shownSeries = computed(() =>
   gap: 16px;
   margin-bottom: 24px;
 }
-.h { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
+.h { font-size: var(--fs-h2); }
 
 .tickets { display: grid; gap: 16px; }
 @media (min-width: 800px) { .tickets { grid-template-columns: 1fr 1fr; } }
@@ -174,7 +172,7 @@ a.past-title:hover { color: var(--red); }
   transition: opacity var(--t-fast) var(--ease);
 }
 .series-card:hover img { opacity: 0.9; }
-.series-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; transition: color var(--t-fast) var(--ease); }
+.series-title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.01em; transition: color var(--t-fast) var(--ease); }
 .series-card:hover .series-title { color: var(--red); }
 .series-lead { font-size: 15px; color: var(--ink-2); }
 
@@ -183,6 +181,6 @@ a.past-title:hover { color: var(--red); }
 .project { display: grid; gap: 8px; align-content: start; text-decoration: none; color: var(--ink); transition: border-color var(--t-fast) var(--ease); }
 .project:hover { border-color: var(--line-strong); }
 .project:hover h3 { color: var(--red); }
-.project h3 { font-size: 22px; letter-spacing: -0.01em; }
+.project h3 { font-size: var(--fs-h3); }
 .project p { color: var(--ink-2); margin-bottom: 8px; }
 </style>

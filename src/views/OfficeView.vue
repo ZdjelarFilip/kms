@@ -10,17 +10,16 @@ import { img, srcset } from '../data/series.js'
 const atOffice = upcoming().filter((e) => e.place.startsWith('Pisarna')).slice(0, 2)
 
 const uses = [
-  { icon: 'desk', title: 'Delo in učenje', text: 'Prostor, kjer vsak najde svoje mesto za delo – v centru mesta, z dobro družbo.' },
-  { icon: 'lightbulb', title: 'Kvizi in delavnice', text: 'Pub kviz, božična trivia, kvačkanje, Mario Kart turnir – decembrski program je poln.' },
-  { icon: 'music', title: 'Petkovi koncerti', text: 'Mladi glasbeniki na malem odru v Pisarni – decembra Sophy & The Engineers.' },
-  { icon: 'users', title: 'Mreženje', text: 'Spoznaj ljudi, s katerimi lahko zaženeš naslednji projekt.' },
+  { title: 'Delo in učenje', text: 'Prostor, kjer vsak najde svoje mesto za delo. V centru mesta in v dobri družbi.' },
+  { title: 'Kvizi in delavnice', text: 'Pub kviz, božična trivia, kvačkanje in Mario Kart turnir so na decembrskem programu.' },
+  { title: 'Petkovi koncerti', text: 'Mladi glasbeniki na malem odru v Pisarni. Decembra Sophy & The Engineers.' },
+  { title: 'Mreženje', text: 'Spoznaj ljudi, s katerimi lahko zaženeš naslednji projekt.' },
 ]
 </script>
 
 <template>
   <div>
     <PageHeader
-      eyebrow="Pisarna"
       title="Pisarna na Vetrinjski 30"
       lead="Od leta 2017 ima klub svoj prostor sredi Maribora. Čez dan delovni prostor, zvečer kvizi, delavnice in koncerti."
     >
@@ -39,7 +38,6 @@ const uses = [
       <div class="wrap">
         <ul class="uses">
           <li v-for="u in uses" :key="u.title">
-            <AppIcon :name="u.icon" />
             <h2>{{ u.title }}</h2>
             <p>{{ u.text }}</p>
           </li>
@@ -83,18 +81,15 @@ const uses = [
   .photos img, .photos img:first-child { aspect-ratio: auto; }
   .photos img:first-child { grid-column: 1; grid-row: 1 / 3; }
 }
-.uses { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
-@media (min-width: 700px) { .uses { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .uses { grid-template-columns: repeat(4, 1fr); } }
-.uses li { display: grid; gap: 8px; align-content: start; }
-.uses svg { color: var(--red); margin-bottom: 8px; }
-.uses h2 { font-size: 22px; letter-spacing: -0.01em; }
-.uses p { color: var(--ink-2); font-size: 15px; }
+.uses { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-strong); }
+@media (min-width: 800px) { .uses { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+.uses li { display: grid; gap: 6px; align-content: start; padding: 24px 0; border-bottom: 1px solid var(--line-strong); }
+.uses h2 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.01em; }
+.uses p { color: var(--ink-2); font-size: var(--fs-small); }
 
 .tinted { background: var(--raised); }
 .split { display: grid; gap: 40px; }
 @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } }
-.h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
 .visit { display: grid; gap: 20px; justify-items: start; }
 .addr { font-size: 20px; line-height: 1.4; }
 .hours { display: grid; grid-template-columns: auto auto; gap: 6px 24px; margin: 0; }

@@ -97,28 +97,28 @@ const others = computed(() => series.filter((s) => s.slug !== props.slug).slice(
   text-decoration: none;
 }
 .back:hover { color: #fdfbf7; }
-.cat { font-size: 14px; font-weight: 500; color: #e7b8ad; }
-h1 { font-size: clamp(40px, 7vw, 80px); letter-spacing: -0.03em; line-height: 1; font-weight: 600; }
+.cat { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.8); }
+h1 { font-size: var(--fs-hero); letter-spacing: -0.03em; line-height: 1; }
 .lead-l { font-size: clamp(18px, 2vw, 22px); max-width: 36rem; color: rgba(253, 251, 247, 0.88); }
 
 .split { display: grid; gap: 32px; }
 @media (min-width: 900px) { .split { grid-template-columns: 1.6fr 1fr; gap: 64px; } }
 .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .facts li { display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid var(--line); font-weight: 500; }
-.facts svg { color: var(--red); flex: none; }
+.facts svg { color: var(--ink-3); flex: none; }
 
 .gallery { display: grid; gap: 12px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .gallery img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-card); }
 
 .tinted { background: var(--raised); }
-.h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.02em; margin-bottom: 24px; }
+.h2 { margin-bottom: 32px; }
 .more { display: grid; gap: 16px; }
 @media (min-width: 800px) { .more { grid-template-columns: repeat(3, 1fr); } }
 .more-card { display: grid; gap: 4px; text-decoration: none; color: var(--ink); }
 .more-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-card); margin-bottom: 8px; transition: opacity var(--t-fast) var(--ease); }
 .more-card:hover img { opacity: 0.9; }
 .more-cat { font-size: 13px; color: var(--ink-3); }
-.more-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; }
+.more-title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.01em; }
 .more-card:hover .more-title { color: var(--red); }
 .missing { margin: 16px 0 24px; }
 </style>

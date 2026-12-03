@@ -32,7 +32,7 @@ export const series = [
       { src: 'oder-2.jpg', w: 1030, h: 686, alt: 'Pevka in kitaristi na KMŠ ODRU' },
       { src: 'oder-3.jpg', w: 1030, h: 686, alt: 'Polna publika pred odrom' },
     ],
-    lead: 'Naš oder na Festivalu Lent – od leta 2015 za mlade, manj znane glasbenike.',
+    lead: 'Naš oder na Festivalu Lent. Od leta 2015 za mlade, manj znane glasbenike.',
     body: [
       'KMŠ ODER je eno od prizorišč Festivala Lent. Teden večernih nastopov je odskočna deska za mlade glasbenike, ki šele gradijo kariero.',
       'Prvo leto je na odru nastopil en izvajalec, leto pozneje devet, leta 2017 že 26. Med gosti so bili tudi Bilbi, Adi Smolar, Žan Serčič, Joker Out in Batista Cadillac.',
@@ -49,7 +49,7 @@ export const series = [
       { src: 'ftrgatev-2.jpg', w: 1030, h: 687, alt: 'Pevec s klobukom in kitaro na Ftrgatvi' },
       { src: 'ftrgatev-3.jpg', w: 1030, h: 686, alt: 'Pevec z mikrofonom v siluetah' },
     ],
-    lead: 'Jesenski koncert in žur kluba – po štajersko.',
+    lead: 'Jesenski koncert in žur kluba, po štajersko.',
     body: [
       'Ftrgatev je vsakoletni jesenski koncert in zabava KMŠ. Deveta izvedba je bila 4. novembra 2025 na Štuku.',
       'Fotografije z vseh let najdeš v izpostavljenih zgodbah na našem Instagramu.',
@@ -61,7 +61,7 @@ export const series = [
     title: 'Jazz večeri',
     category: 'Glasba',
     image: { src: 'jazz.jpg', w: 1400, h: 788, alt: 'Jazz trio igra v Pisarni' },
-    lead: 'Jazz za mlade – v živo in od blizu.',
+    lead: 'Jazz za mlade, v živo in od blizu.',
     body: [
       'Z Jazz večeri želimo jazz približati mladim. Večeri združujejo koncert, poslušanje in pogovor z glasbeniki ter pokažejo, od kod ta glasba prihaja.',
       'Septembra 2026 smo z Lovro Mori Jazz Quintetom odprli Pisarno.',
@@ -108,12 +108,12 @@ export const series = [
     title: 'Dobrodelnost',
     category: 'Dobrodelnost',
     image: { src: 'dobrodelnost.jpg', w: 1400, h: 934, alt: 'Aktivisti KMŠ s stojnico KrofeQ' },
-    lead: 'Kot največje mladinsko društvo v Mariboru imamo moč – in odgovornost.',
+    lead: 'Kot največje mladinsko društvo v Mariboru imamo moč in odgovornost.',
     body: [
       'Na pustni torek s projektom KrofeQ zbiramo prostovoljne prispevke za krofe; izkupiček gre mariborskemu zavetišču za živali.',
       'Z dražbami športnih dresov v projektu Roka Černica zbiramo sredstva za pomoč, organiziramo pa tudi krvodajalske akcije in delavnice.',
     ],
-    facts: ['KrofeQ – pustni torek', 'Krvodajalske akcije'],
+    facts: ['KrofeQ na pustni torek', 'Krvodajalske akcije'],
   },
 ]
 

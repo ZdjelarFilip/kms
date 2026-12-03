@@ -52,7 +52,6 @@ function reset() {
 <template>
   <div>
     <PageHeader
-      eyebrow="Sodeluj"
       title="Program kluba delajo člani"
       lead="Imaš idejo za dogodek, bi rad pridobil izkušnje ali potrebuješ nasvet glede študija? Tukaj začneš."
     />
@@ -60,30 +59,18 @@ function reset() {
     <section class="section">
       <div class="wrap two">
         <article class="card block">
-          <span class="icon"><AppIcon name="users" /></span>
           <h2>Postani aktivist</h2>
           <p>Aktivisti pripravljajo dogodke in projekte kluba. V zameno dobiš izkušnje, reference, spodbudno delovno okolje in ekipo.</p>
-          <ul class="roles">
-            <li v-for="r in roles" :key="r">{{ r }}</li>
-          </ul>
+          <p class="areas"><span class="areas-label">Področja</span>{{ roles.join(', ') }}</p>
           <a :href="`mailto:${contact.activistEmail}?subject=Rad%20bi%20postal%20aktivist`" class="btn btn-secondary">
             <AppIcon name="mail" /> Piši na {{ contact.activistEmail }}
           </a>
         </article>
 
         <article class="card block">
-          <span class="icon"><AppIcon name="message" /></span>
           <h2>Študentska svetovalnica</h2>
           <p>Svetovalci odgovarjajo na vprašanja o pravicah in dolžnostih študentov, svetujejo in te usmerijo na prave naslove.</p>
-          <ul class="roles">
-            <li>Prepis na drug program</li>
-            <li>Ponavljanje letnika</li>
-            <li>Pavziranje</li>
-            <li>Vpis v višji letnik z manjkajočimi KT</li>
-            <li>Podaljšanje statusa</li>
-            <li>Absolventski staž</li>
-            <li>Plačilo izpitov</li>
-          </ul>
+          <p class="areas"><span class="areas-label">Pogosta vprašanja</span>Prepis na drug program, ponavljanje letnika, pavziranje, vpis v višji letnik z manjkajočimi KT, podaljšanje statusa, absolventski staž, plačilo izpitov</p>
           <a href="https://www.svetovalnica.com/kontakt" target="_blank" rel="noopener" class="btn btn-secondary">
             Postavi vprašanje <AppIcon name="arrow-up-right" />
           </a>
@@ -94,7 +81,6 @@ function reset() {
     <section id="ideja" class="section tinted">
       <div class="wrap split">
         <div>
-          <span class="eyebrow">Predlagaj idejo</span>
           <h2 class="h2">Kaj manjka v Mariboru?</h2>
           <p class="sub">
             Koncert, izlet, delavnica, dobrodelna akcija ali nekaj, česar še nihče ni naredil. Ideje pregleda
@@ -190,28 +176,12 @@ function reset() {
 .two { display: grid; gap: 16px; }
 @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; gap: 24px; } }
 
-.block { display: grid; gap: 12px; align-content: start; padding: 32px; border-radius: var(--r-panel); }
-.icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--r-ctl);
-  background: var(--raised);
-  color: var(--ink-2);
-  margin-bottom: 4px;
-}
-.block h2 { font-size: 28px; letter-spacing: -0.02em; }
+.block { display: grid; gap: 16px; align-content: start; padding: 32px; border-radius: var(--r-panel); }
+.areas { font-size: var(--fs-small); color: var(--ink-2); line-height: 1.6; padding-top: 16px; border-top: 1px solid var(--line); }
+.areas-label { display: block; font-size: var(--fs-meta); font-weight: 500; color: var(--ink-3); margin-bottom: 4px; }
+.block h2 { font-size: 30px; }
 .block p { color: var(--ink-2); }
 .block .btn { justify-self: start; margin-top: 8px; white-space: normal; text-align: left; }
-.roles { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.roles li {
-  font-size: 14px;
-  padding: 4px 10px;
-  border-radius: var(--r-sm);
-  background: var(--raised);
-  color: var(--ink-2);
-}
 
 .tinted { background: var(--raised); }
 .split { display: grid; gap: 32px; }
@@ -244,8 +214,8 @@ function reset() {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--red-soft);
-  color: var(--red);
+  background: var(--raised);
+  color: var(--ok);
 }
 .sent h3 { font-size: 26px; }
 .sent p { color: var(--ink-2); }

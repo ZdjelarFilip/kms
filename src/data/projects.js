@@ -7,7 +7,7 @@ export const projects = [
     years: '2020–2021',
     lead: 'Člani na izmenjavah in potovanjih pišejo, kako je živeti in študirati drugje.',
     body: [
-      'Člani KMŠ so delili izkušnje z izmenjav in bivanja v tujini – kako je študirati in živeti v drugem mestu.',
+      'Člani KMŠ so delili izkušnje z izmenjav in bivanja v tujini: kako je študirati in živeti v drugem mestu.',
     ],
     entriesTitle: 'Zgodbe',
     entries: [
@@ -26,7 +26,7 @@ export const projects = [
     title: 'Potuj s KMŠ: Naše tajne',
     years: '2019',
     lead: 'Skriti kotički, ki jih priporočajo naši člani.',
-    body: ['Poletna serija priporočil za potovanja – kam iti in kaj videti, iz prve roke.'],
+    body: ['Poletna serija priporočil za potovanja. Kam iti in kaj videti, iz prve roke.'],
     entriesTitle: 'Destinacije',
     entries: [
       { title: 'Libanon', date: '2019-09-12' },
@@ -44,7 +44,7 @@ export const projects = [
     years: '2021–2022',
     lead: 'Projekt, ki povezuje mlade in starejše v Mariboru.',
     body: [
-      'Mladi so s starejšimi sodelovali v prostovoljnih aktivnostih, pisali pisma, igrali Božička in skupaj spoznavali terapevtskega psa. Projekt je podiral stereotipe o staranju – tudi s kvizom, ki ga lahko rešiš še danes.',
+      'Mladi so s starejšimi sodelovali v prostovoljnih aktivnostih, pisali pisma, igrali Božička in skupaj spoznavali terapevtskega psa. Projekt je podiral stereotipe o staranju, tudi s kvizom, ki ga lahko rešiš še danes.',
     ],
     entriesTitle: 'Aktivnosti',
     entries: [

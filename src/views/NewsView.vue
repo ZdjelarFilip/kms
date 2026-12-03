@@ -13,7 +13,7 @@ const rest = computed(() => shown.value.slice(1))
 
 <template>
   <div>
-    <PageHeader eyebrow="Novice" title="Iz kluba" lead="Razpisi, vabila na skupščino, natečaji in vse, kar se dogaja v KMŠ.">
+    <PageHeader title="Iz kluba" lead="Razpisi, vabila na skupščino, natečaji in vse, kar se dogaja v KMŠ.">
       <div class="chip-row" role="group" aria-label="Filtriraj novice">
         <button
           v-for="c in newsCategories"

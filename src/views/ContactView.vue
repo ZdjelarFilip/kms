@@ -7,7 +7,7 @@ import { contact, hours, socials, partners } from '../data/site.js'
 
 <template>
   <div>
-    <PageHeader eyebrow="Kontakt" title="Piši, pokliči ali pridi v Pisarno">
+    <PageHeader title="Piši, pokliči ali pridi v Pisarno">
       <OpenStatus />
     </PageHeader>
 
@@ -80,8 +80,8 @@ import { contact, hours, socials, partners } from '../data/site.js'
   padding: 24px;
   transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
 }
-.tile svg { color: var(--red); margin-bottom: 16px; }
-.tile:hover { border-color: var(--line-strong); background: #fff; }
+.tile svg { color: var(--ink-3); margin-bottom: 16px; }
+.tile:hover { border-color: var(--line-strong); }
 .label { font-size: 14px; color: var(--ink-3); }
 .value { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 

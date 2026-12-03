@@ -104,8 +104,8 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   height: 36px;
-  padding: 0 12px;
-  border-radius: var(--r-ctl);
+  padding: 0 14px;
+  border-radius: var(--r-pill);
   font-size: 15px;
   font-weight: 500;
   color: var(--ink-2);
@@ -122,9 +122,9 @@ onBeforeUnmount(() => {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: var(--r-ctl);
+  border-radius: 50%;
   border: 1px solid var(--line-strong);
-  background: var(--card);
+  background: transparent;
   cursor: pointer;
 }
 

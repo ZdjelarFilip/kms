@@ -76,7 +76,7 @@ const year = new Date().getFullYear()
   padding-bottom: 48px;
   border-bottom: 1px solid rgba(239, 233, 222, 0.1);
 }
-.newsletter h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.02em; }
+.newsletter h2 { font-size: clamp(28px, 3.4vw, 40px); }
 .newsletter p { color: var(--night-ink-2); margin-top: 8px; }
 @media (min-width: 900px) {
   .newsletter { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
@@ -109,7 +109,7 @@ const year = new Date().getFullYear()
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: var(--r-ctl);
+  border-radius: 50%;
   border: 1px solid rgba(239, 233, 222, 0.14);
   color: var(--night-ink-2);
   transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
