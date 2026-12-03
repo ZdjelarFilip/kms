@@ -6,7 +6,7 @@ import KmsLogo from './KmsLogo.vue'
 import A11yMenu from './A11yMenu.vue'
 
 const links = [
-  { to: '/dogodki', label: 'Dogodki' },
+  { to: '/dogodki', label: 'Dogodki', also: ['/projekti'] },
   { to: '/novice', label: 'Novice' },
   { to: '/o-nas', label: 'O nas' },
   { to: '/sodeluj', label: 'Sodeluj' },
@@ -17,6 +17,8 @@ const links = [
 const open = ref(false)
 const scrolled = ref(false)
 const route = useRoute()
+// Sub-pages (/dogodki/kms-oder, /projekti/…, /novice/…) keep their section lit in the menu.
+const isActive = (l) => [l.to, ...(l.also || [])].some((p) => route.path === p || route.path.startsWith(p + '/'))
 
 watch(() => route.fullPath, () => { open.value = false })
 watch(open, (v) => { document.body.style.overflow = v ? 'hidden' : '' })
@@ -43,7 +45,7 @@ onBeforeUnmount(() => {
       </RouterLink>
 
       <nav class="nav" aria-label="Glavna navigacija">
-        <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link">{{ l.label }}</RouterLink>
+        <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link" :class="{ on: isActive(l) }" :aria-current="isActive(l) ? 'page' : undefined">{{ l.label }}</RouterLink>
       </nav>
 
       <div class="actions">
@@ -65,7 +67,7 @@ onBeforeUnmount(() => {
     <Transition name="sheet">
       <nav v-if="open" id="mobile-nav" class="sheet" aria-label="Mobilna navigacija">
         <div class="wrap sheet-inner">
-          <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="sheet-link">
+          <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="sheet-link" :class="{ on: isActive(l) }">
             {{ l.label }}
             <AppIcon name="arrow-right" />
           </RouterLink>
@@ -111,7 +113,7 @@ onBeforeUnmount(() => {
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .nav-link:hover { color: var(--ink); background: var(--raised); }
-.nav-link.router-link-active { color: var(--ink); background: var(--raised); }
+.nav-link.on { color: var(--ink); background: var(--raised); }
 
 .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
@@ -152,7 +154,7 @@ onBeforeUnmount(() => {
   color: var(--ink);
 }
 .sheet-link svg { color: var(--ink-3); }
-.sheet-link.router-link-active { color: var(--red); }
+.sheet-link.on { color: var(--red); }
 .sheet-cta { margin-top: 24px; }
 
 .sheet-enter-active,
