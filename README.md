@@ -36,7 +36,7 @@ src/
   styles/      tokeni in osnovni slogi
 ```
 
-Usmerjanje uporablja hash (`/#/dogodki`), da povezave delujejo na GitHub Pages brez nastavitev strežnika.
+Čisti URL-ji (`/dogodki/kms-oder`). Cloudflare Pages za neznane poti vrne `index.html` (projekt nima `404.html`); stare povezave `/#/…` se samodejno preusmerijo.
 
 ## Kaj še manjka za produkcijo
 

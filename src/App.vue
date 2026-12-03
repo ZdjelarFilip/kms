@@ -2,7 +2,7 @@
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 
-// Hash routing: a plain href="#main" would be read as a route, so focus the element instead.
+// Move focus to the main content, not just the scroll position.
 function skipToMain() {
   const main = document.getElementById('main')
   main?.focus()
@@ -11,7 +11,7 @@ function skipToMain() {
 </script>
 
 <template>
-  <a class="skip" href="#/" @click.prevent="skipToMain">Preskoči na vsebino</a>
+  <a class="skip" href="#main" @click.prevent="skipToMain">Preskoči na vsebino</a>
   <SiteHeader />
   <main id="main" tabindex="-1">
     <RouterView v-slot="{ Component, route }">
