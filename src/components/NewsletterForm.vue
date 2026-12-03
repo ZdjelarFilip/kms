@@ -11,6 +11,7 @@ const consent = ref(false)
 const trap = ref('')
 const errors = ref({})
 const state = ref('idle') // idle | sending | done | failed
+const demo = ref(false)
 const id = `nl-${Math.random().toString(36).slice(2, 8)}`
 
 async function submit() {
@@ -22,7 +23,8 @@ async function submit() {
 
   state.value = 'sending'
   try {
-    await submitForm('newsletter', { email: email.value.trim(), soglasje_gdpr: true }, trap.value)
+    const res = await submitForm('newsletter', { email: email.value.trim(), soglasje_gdpr: true }, trap.value)
+    demo.value = !!res.demo
     state.value = 'done'
   } catch {
     state.value = 'failed'
@@ -32,7 +34,11 @@ async function submit() {
 
 <template>
   <div class="nl" :class="{ dark }">
-    <div v-if="state === 'done'" class="done" role="status">
+    <div v-if="state === 'done' && demo" class="done demo" role="status">
+      <AppIcon name="lightbulb" />
+      <p><strong>To je prototip.</strong> Vnos je pravilen, a prijava še ni povezana s pošiljanjem, zato <strong>{{ email }}</strong> ni bil shranjen.</p>
+    </div>
+    <div v-else-if="state === 'done'" class="done" role="status">
       <AppIcon name="check" />
       <p>Prijava je uspela. Novice ti pošljemo na <strong>{{ email }}</strong></p>
     </div>
@@ -78,6 +84,7 @@ form { display: grid; gap: 12px; }
 .err a { color: inherit; }
 .done { display: flex; gap: 10px; align-items: flex-start; color: var(--ok); }
 .done p { color: var(--ink); }
+.done.demo { color: var(--ink-2); }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 .dark .input { background: rgba(239, 233, 222, 0.06); border-color: rgba(239, 233, 222, 0.18); color: var(--night-ink); }
@@ -86,4 +93,5 @@ form { display: grid; gap: 12px; }
 .dark .err { color: #f19b8f; }
 .dark .done { color: #8fd3a8; }
 .dark .done p { color: var(--night-ink); }
+.dark .done.demo { color: var(--night-ink-2); }
 </style>

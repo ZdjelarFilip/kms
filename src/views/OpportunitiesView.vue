@@ -14,6 +14,7 @@ const form = reactive({ name: '', email: '', topic: 'Dogodek', idea: '', member:
 const trap = ref('')
 const errors = ref({})
 const state = ref('idle') // idle | sending | done | failed
+const demo = ref(false)
 
 async function submit() {
   const e = {}
@@ -24,7 +25,7 @@ async function submit() {
 
   state.value = 'sending'
   try {
-    await submitForm(
+    const res = await submitForm(
       'ideja',
       {
         ime: form.name.trim(),
@@ -35,6 +36,7 @@ async function submit() {
       },
       trap.value,
     )
+    demo.value = !!res.demo
     state.value = 'done'
   } catch {
     state.value = 'failed'
@@ -103,8 +105,17 @@ function reset() {
         <div class="card form-card">
           <div v-if="state === 'done'" class="sent" role="status">
             <span class="sent-icon"><AppIcon name="check" :size="20" /></span>
-            <h3>Hvala, ideja je oddana</h3>
-            <p>Odgovor dobiš na <strong>{{ form.email }}</strong>.</p>
+            <template v-if="demo">
+              <h3>Ideja je pripravljena za oddajo</h3>
+              <p><strong>To je prototip:</strong> obrazec še ni povezan s pošiljanjem, zato ideja ni bila poslana. Na pravi strani bi prišla upravnemu odboru, odgovor pa na <strong>{{ form.email }}</strong>.</p>
+              <a :href="`mailto:${contact.email}?subject=${encodeURIComponent('Ideja: ' + form.topic)}&body=${encodeURIComponent(form.idea)}`" class="btn btn-primary">
+                <AppIcon name="mail" /> Pošlji idejo po e-pošti
+              </a>
+            </template>
+            <template v-else>
+              <h3>Hvala, ideja je oddana</h3>
+              <p>Odgovor dobiš na <strong>{{ form.email }}</strong>.</p>
+            </template>
             <button type="button" class="btn btn-secondary" @click="reset">Oddaj še eno idejo</button>
           </div>
 
