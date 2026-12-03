@@ -26,7 +26,7 @@ const shownSeries = computed(() =>
     <PageHeader
       eyebrow="Dogodki in projekti"
       title="Kaj se dogaja v klubu"
-      lead="Koncerti, predavanja, stand-up in gledališče – večinoma v Pisarni na Vetrinjski 30. Za novosti se prijavi na novice ali nas spremljaj na Instagramu."
+      lead="Koncerti, predavanja, stand-up in delavnice – v Pisarni na Vetrinjski 30, na Štuku in na Lentu. Za novosti se prijavi na novice ali nas spremljaj na Instagramu."
     />
 
     <section class="section">

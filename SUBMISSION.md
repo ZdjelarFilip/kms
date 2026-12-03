@@ -1,14 +1,14 @@
 # Oddaja na natečaj CTRL+CREATE – osnutek
 
-## Opis ideje (≈ 230 besed)
+## Opis ideje (≈ 250 besed)
 
-Obstoječa stran KMŠ ima vso pomembno vsebino, a je skrita: včlanitev zahteva tiskanje izjave, ugodnosti za člane so prazen razdelek, napovednik nima datumov, kontakt in novice pa so na dnu dolge strani. Mlad obiskovalec v nekaj sekundah ne izve, zakaj bi se včlanil.
+Obstoječa stran KMŠ ima vsebino, a je skrita: včlanitev zahteva tiskanje izjave, ugodnosti za člane so prazen razdelek, napovednik nima datumov, številka projektov je iz leta 2023. Mlad obiskovalec v nekaj sekundah ne izve, zakaj bi se včlanil.
 
-Nova stran začne z odgovorom: kaj je KMŠ, komu je namenjen in kaj se dogaja ta teden. Na prvem zaslonu je gumb za spletno pristopnico in pregled prihajajočih dogodkov v obliki vstopnic – vsak dogodek je papirnata vstopnica z datumom na odtrgljivem delu. To je naš podpis: klub, ki živi od koncertov, predavanj in večerov na Vetrinjski.
+Nova stran govori v glasu kluba – »Čuj, ti! V Mariboru si.« – in pokaže ljudi: polne dvorane, KMŠ ODER na Lentu, Ftrgatev, Pisarno. Vse fotografije in vsebine so iz arhiva KMŠ. Prihajajoči dogodki so papirnate vstopnice z datumom na odtrgljivem delu, vsaka serija dogodkov ima svojo stran s fotografijami, arhiv 2026 pa pokaže, da se v klubu ves čas nekaj dogaja.
 
-Navigacija ima šest jasnih točk. Članstvo razloži pogoje (UE Maribor ali Pesnica), korake in pogosta vprašanja ter vodi neposredno na spletno pristopnico. Stran O nas predstavi vrednote, vse tri organe društva z imeni in vlogami ter klubske dokumente. Sodeluj združi poziv za aktiviste, študentsko svetovalnico in obrazec za predlaganje idej. Pisarna dobi svojo podstran, kontakt pa prikazuje, ali je Pisarna trenutno odprta.
+Navigacija ima šest jasnih točk. Pot do spletne pristopnice je en klik z naslovnice. Stran Članstvo razloži pogoje, korake in konkretne ugodnosti. O nas predstavi vse tri organe društva s fotografijami, klubski dokumenti se odprejo neposredno kot PDF. Sodeluj združi poziv za aktiviste, svetovalnico in obrazec za ideje. Pisarna ima svojo stran in prikaz, ali je trenutno odprta.
 
-Vizualno smo se odmaknili od predloge: topla papirnata podlaga, rdeča barva KMŠ le za glavno dejanje in datume, ena temna »plakatna« vrstica s številkami. Stran je prilagojena telefonom, dostopna s tipkovnico in brez nepotrebnih animacij. Prijava na novice z GDPR-soglasjem je na dnu vsake strani.
+Stran je narejena za telefone, dostopna s tipkovnico, ima meni za večjo pisavo, visok kontrast in podčrtane povezave, čiste URL-je in sliko za predogled povezave. Noben klik ne vodi nazaj na staro stran.
 
 ## Orodja
 
@@ -22,3 +22,5 @@ Vizualno smo se odmaknili od predloge: topla papirnata podlaga, rdeča barva KM�
 ## Dostop
 
 Povezava: https://kms-prenova.pages.dev – prijava ni potrebna.
+
+Vse fotografije, logotip in vsebine so z obstoječe strani in družbenih omrežij KMŠ, kot dovoljuje brief (podpisi fotografov ostanejo na slikah).

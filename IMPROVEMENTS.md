@@ -37,3 +37,15 @@ Slike prenese workflow `.github/workflows/fetch-images.yml` po seznamu `assets/i
 
 ## Oddaja
 60 s posnetek zaslona + primerjava prej/potem; pregled `SUBMISSION.md`; prijava na natečajni obrazec.
+
+## Stanje (3. 12. 2026)
+| Točka | Stanje |
+|---|---|
+| P1 Ljudje, logotip | ✅ pravi logotip, 18 fotografij, portreti organov |
+| P2 Dogodki | ⚠️ arhiv 2026 s Facebooka ✅; **decembrski program še manjka** (plakat na Instagramu 1. 12.) |
+| P3 Vse ostane v prototipu | ✅ podstrani serij in projektov, PDF-ji neposredno; izjema le kviz |
+| P4 Iskreni obrazci | ✅ demo jasno pove, da ni poslano; **za pravo pošiljanje manjka Formspree naslov** |
+| P5 Številka 2023 | ✅ odstranjena |
+| P6 Naslovnica | ✅ »Čuj, ti! V Mariboru si.«, fotografija, trak serij, Pisarna |
+| P7 Ugodnosti | ✅ konkretne, z virom |
+| P8 Tehnika | ✅ čisti URL-ji, OG slika, meni za dostopnost |
