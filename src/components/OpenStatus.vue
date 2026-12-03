@@ -11,7 +11,7 @@ onMounted(() => { timer = setInterval(() => { now.value = new Date() }, 60_000) 
 onBeforeUnmount(() => clearInterval(timer))
 
 function toMinutes(hhmm) {
-  const [h, m] = hhmm.split(':').map(Number)
+  const [h, m] = hhmm.split(/[.:]/).map(Number)
   return h * 60 + m
 }
 

@@ -88,6 +88,11 @@ onBeforeUnmount(() => {
   box-shadow: 0 12px 32px rgba(31, 27, 22, 0.16), 0 1px 2px rgba(31, 27, 22, 0.08);
   display: grid;
 }
+/* On phones the button sits mid-bar, so a panel anchored to it would run off the left edge:
+   open it as a sheet under the header, inset from both edges instead. */
+@media (max-width: 599px) {
+  .panel { position: fixed; top: calc(var(--header-h) + 8px); left: 16px; right: 16px; width: auto; }
+}
 .title { font-size: 13px; font-weight: 500; color: var(--ink-3); padding: 8px 10px 4px; }
 .opt {
   display: flex;

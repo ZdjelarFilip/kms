@@ -10,7 +10,7 @@ export const news = [
     body: [
       'Kako bi bila spletna stran Kluba mariborskih študentov bolj pregledna, privlačna in uporabna za mlade? Na natečaju CTRL+CREATE iščemo tvojo idejo v obliki delujočega spletnega prototipa.',
       'Predznanje programiranja ni potrebno, uporaba orodij umetne inteligence je dovoljena in dobrodošla. Šteje ideja, premišljena uporabniška izkušnja in to, da znaš rešitev predstaviti.',
-      'V ponedeljek, 30. novembra, od 16:00 do 20:00 bo v Pisarni na Vetrinjski 30 praktična delavnica z mentorjem Blendorjem Sefajem. Udeležba ni pogoj za sodelovanje.',
+      'V ponedeljek, 30. novembra, od 16.00 do 20.00 bo v Pisarni na Vetrinjski 30 praktična delavnica z mentorjem Blendorjem Sefajem. Udeležba ni pogoj za sodelovanje.',
       'Rok za oddajo je 14. december 2026. Oddaš prototip, kratek opis ideje (150–300 besed) in seznam uporabljenih orodij. Komisijo sestavljajo predsednik in podpredsednik KMŠ ter dva IT strokovnjaka, rezultati bodo predvidoma objavljeni 21. decembra.',
       'Vprašanja pošlji na zala.gluk@klub-kms.si.',
     ],

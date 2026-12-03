@@ -52,7 +52,7 @@ const uses = [
           <p class="addr">{{ contact.street }}<br />{{ contact.city }}</p>
           <dl class="hours">
             <template v-for="h in hours" :key="h.label">
-              <dt>{{ h.label }}</dt>
+              <dt>{{ h.long }}</dt>
               <dd class="num">{{ h.open }}–{{ h.close }}</dd>
             </template>
             <dt>Sobota in nedelja</dt>
@@ -95,6 +95,7 @@ const uses = [
 .hours { display: grid; grid-template-columns: auto auto; gap: 6px 24px; margin: 0; }
 .hours dt { color: var(--ink-2); }
 .hours dd { margin: 0; font-weight: 500; }
+.hours dt, .hours dd { white-space: nowrap; }
 .soon { display: grid; gap: 12px; }
 .soon h3 { font-family: var(--font-ui); font-size: 14px; font-weight: 500; color: var(--ink-2); }
 </style>

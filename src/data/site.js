@@ -15,9 +15,10 @@ export const contact = {
 }
 
 // 1 = ponedeljek … 7 = nedelja. Ure v lokalnem času (Europe/Ljubljana).
+// Ure v slovenskem zapisu (7.00), kot pri dogodkih.
 export const hours = [
-  { days: [1, 2, 3, 4], label: 'Ponedeljek–četrtek', open: '7:00', close: '14:00' },
-  { days: [5], label: 'Petek', open: '6:00', close: '12:00' },
+  { days: [1, 2, 3, 4], label: 'Ponedeljek–četrtek', long: 'Ponedeljek–četrtek', open: '7.00', close: '14.00' },
+  { days: [5], label: 'Petek', long: 'Petek', open: '6.00', close: '12.00' },
 ]
 
 export const socials = [

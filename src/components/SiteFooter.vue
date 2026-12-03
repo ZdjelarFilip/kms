@@ -29,12 +29,12 @@ const year = new Date().getFullYear()
           </div>
         </div>
 
-        <div class="col">
+        <div class="col office-col">
           <h3>Pisarna</h3>
           <p>{{ contact.street }}<br />{{ contact.city }}</p>
           <dl class="hours">
             <template v-for="h in hours" :key="h.label">
-              <dt>{{ h.label }}</dt>
+              <dt>{{ h.long }}</dt>
               <dd class="num">{{ h.open }}–{{ h.close }}</dd>
             </template>
           </dl>
@@ -88,10 +88,10 @@ const year = new Date().getFullYear()
   padding-block: 48px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.brand-col { grid-column: 1 / -1; }
+.brand-col, .office-col { grid-column: 1 / -1; }
 @media (min-width: 900px) {
   .grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
-  .brand-col { grid-column: auto; }
+  .brand-col, .office-col { grid-column: auto; }
 }
 
 .col { display: grid; align-content: start; gap: 8px; font-size: 15px; color: var(--night-ink-2); }
@@ -101,6 +101,7 @@ const year = new Date().getFullYear()
 .flink:hover { color: var(--night-ink); }
 
 .hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 16px; margin: 8px 0 0; }
+.hours dt, .hours dd { white-space: nowrap; }
 .hours dd { margin: 0; color: var(--night-ink); }
 
 .socials { display: flex; gap: 8px; margin-top: 16px; }

@@ -35,7 +35,7 @@ import { contact, hours, socials, partners } from '../data/site.js'
           <h2 class="h3">Uradne ure</h2>
           <dl class="hours">
             <template v-for="h in hours" :key="h.label">
-              <dt>{{ h.label }}</dt>
+              <dt>{{ h.long }}</dt>
               <dd class="num">{{ h.open }}–{{ h.close }}</dd>
             </template>
             <dt>Sobota in nedelja</dt>
@@ -91,6 +91,7 @@ import { contact, hours, socials, partners } from '../data/site.js'
 .hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 8px 24px; margin: 0; }
 .hours dt { color: var(--ink-2); }
 .hours dd { margin: 0; font-weight: 500; }
+.hours dt, .hours dd { white-space: nowrap; }
 .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .row {
   display: grid;
