@@ -28,3 +28,15 @@ Not AI slop. It's a dated WordPress theme, and its problems are about structure 
 - Radius: controls 10, cards 16, panels 20. Spacing on a 4px grid
 - Motion: one curve `cubic-bezier(0.22, 1, 0.36, 1)`, 150ms hover, 400ms page fade-rise, off under `prefers-reduced-motion`
 - Icons: inline lucide paths (ISC), 18px, 1.5 stroke, in the text colour
+
+## Polish pass, 3. 12. 2026 (unslop + Apple principles)
+
+Audit found light slop: eyebrow labels over every page title, one section-head formula with filler subheads, red on everything (eyebrows, icons, checks, step numbers, a full red panel), icon tiles, tag-pill clouds, decorative dashes in nearly every sentence, six different radii, a pill badge above the headline, zoom on hover.
+
+Apple principles, applied on the KMŠ base:
+- **Clarity**: one type scale (body 17, small 15, meta 13, h3 22, h2 30–44, h1 40–64, hero 48–96), headings 600 with tight tracking, body 400
+- **Deference**: the photos and tickets carry the color; chrome is ink, paper and hairlines; red marks the primary action and the ticket dates only
+- **Consistency**: radius 12 controls / 18 cards and photos / 24 large tiles, pill buttons and filters, round icon buttons, one link style with an arrow, one list style with hairlines
+- **Space**: 64 px between sections on phones, 112 px on desktop
+
+Kept on purpose: »Čuj, ti!« keeps its exclamation mark (the club's own slogan from Instagram), the tilted tickets in the hero (signature), the dark stats band with one pink figure (a moment).

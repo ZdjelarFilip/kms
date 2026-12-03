@@ -5,7 +5,7 @@ import AppIcon from '../components/AppIcon.vue'
 import { contact } from '../data/site.js'
 import { submitForm } from '../lib/forms.js'
 
-const roles = ['Organizacija dogodkov', 'Fotografija', 'Video', 'Marketing', 'Spletne vsebine', 'Odnosi z javnostmi', 'Prodaja in sponzorstva']
+const roles = 'Organizacija dogodkov, fotografija, video, marketing, spletne vsebine, odnosi z javnostmi, prodaja in sponzorstva'
 
 const topics = ['Dogodek', 'Projekt', 'Izboljšava kluba', 'Partnerstvo', 'Drugo']
 
@@ -61,7 +61,7 @@ function reset() {
         <article class="card block">
           <h2>Postani aktivist</h2>
           <p>Aktivisti pripravljajo dogodke in projekte kluba. V zameno dobiš izkušnje, reference, spodbudno delovno okolje in ekipo.</p>
-          <p class="areas"><span class="areas-label">Področja</span>{{ roles.join(', ') }}</p>
+          <p class="areas"><span class="areas-label">Področja</span>{{ roles }}</p>
           <a :href="`mailto:${contact.activistEmail}?subject=Rad%20bi%20postal%20aktivist`" class="btn btn-secondary">
             <AppIcon name="mail" /> Piši na {{ contact.activistEmail }}
           </a>

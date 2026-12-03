@@ -25,7 +25,6 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
         <div class="hero-copy">
           <p class="hero-meta">
             <span>30 let KMŠ</span>
-            <span class="sep" aria-hidden="true"></span>
             <OpenStatus />
           </p>
           <h1>Čuj, ti!<br />V Mariboru si.</h1>
@@ -173,8 +172,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   letter-spacing: -0.03em;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
-.sep { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 
 .hero-visual { position: relative; margin: 0; }
 .hero-photo {
