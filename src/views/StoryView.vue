@@ -23,10 +23,15 @@ watchEffect(() => {
   if (entry.value) document.title = `${entry.value.title} – ${project.value.title} – KMŠ`
 })
 
-// Consecutive list items become one list.
+// The old posts mark sections with short paragraphs in capitals (POTOVANJE, BIVANJE):
+// those become headings in sentence case. Consecutive list items become one list.
+const isCapsLabel = (t) => t.length > 4 && t.length <= 40 && !/[.!?:]$/.test(t) && /\p{L}/u.test(t) && t === t.toLocaleUpperCase('sl')
+const sentenceCase = (t) => t.charAt(0) + t.slice(1).toLocaleLowerCase('sl')
+
 const blocks = computed(() => {
   const out = []
-  for (const b of story.value?.blocks || []) {
+  for (const raw of story.value?.blocks || []) {
+    const b = raw.type === 'p' && isCapsLabel(raw.text) ? { type: 'h', text: sentenceCase(raw.text) } : raw
     if (b.type === 'li') {
       const last = out[out.length - 1]
       if (last?.type === 'ul') last.items.push(b.text)
