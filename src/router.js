@@ -4,6 +4,7 @@ import HomeView from './views/HomeView.vue'
 const routes = [
   { path: '/', name: 'home', component: HomeView, meta: { title: 'Klub mariborskih študentov', description: 'Klub dijakov in študentov iz UE Maribor in Pesnica: Ftrgatev, KMŠ ODER, koncerti v Pisarni na Vetrinjski 30 in članstvo na enem mestu.' } },
   { path: '/dogodki', name: 'events', component: () => import('./views/EventsView.vue'), meta: { title: 'Dogodki in projekti', description: 'Decembrski napovednik KMŠ, serije dogodkov od Ftrgatve do KMŠ ODRA in dolgoročni projekti kluba.' } },
+  { path: '/dogodek/:id', name: 'event', component: () => import('./views/EventView.vue'), props: true, meta: { title: 'Dogodki' } },
   { path: '/dogodki/:slug', name: 'series', component: () => import('./views/SeriesView.vue'), props: true, meta: { title: 'Dogodki' } },
   { path: '/projekti/:slug/:post', name: 'story', component: () => import('./views/StoryView.vue'), props: true, meta: { title: 'Projekti' } },
   { path: '/projekti/:slug', name: 'project', component: () => import('./views/ProjectView.vue'), props: true, meta: { title: 'Projekti' } },

@@ -122,3 +122,21 @@ export function pastEvents() {
   const fromProgramme = events.filter((e) => e.date < today).map(({ title, date, place, category, series }) => ({ title, date, place, category, series }))
   return [...fromProgramme, ...past].sort((a, b) => b.date.localeCompare(a.date))
 }
+
+// En dogodek po id-ju: iz napovednika ali tedenska stalnica z naslednjim terminom.
+export function findEvent(id) {
+  const one = events.find((e) => e.id === id)
+  if (one) return one
+  const w = weekly.find((e) => e.id === id)
+  return w ? { ...w, date: nextWeekday(w.weekday), time: w.when } : null
+}
+
+export function isPast(event) {
+  return event.date < todayIso()
+}
+
+// »četrtek, 3. december 2026«
+export function longDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Intl.DateTimeFormat('sl-SI', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(y, m - 1, d))
+}

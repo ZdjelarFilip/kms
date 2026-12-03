@@ -21,12 +21,6 @@ const year = new Date().getFullYear()
       <div class="grid">
         <div class="col brand-col">
           <KmsLogo inverse />
-          <div class="socials">
-            <a v-for="s in socials" :key="s.id" :href="s.url" target="_blank" rel="noopener" class="social">
-              <AppIcon :name="s.id" />
-              <span class="sr-only">{{ s.label }}</span>
-            </a>
-          </div>
         </div>
 
         <div class="col office-col">
@@ -45,6 +39,12 @@ const year = new Date().getFullYear()
           <a :href="`mailto:${contact.email}`" class="flink">{{ contact.email }}</a>
           <a :href="contact.phoneHref" class="flink num">{{ contact.phone }}</a>
           <span class="small">{{ contact.phonePerson }}</span>
+          <div class="socials" aria-label="Družbena omrežja">
+            <a v-for="s in socials" :key="s.id" :href="s.url" target="_blank" rel="noopener" class="social">
+              <AppIcon :name="s.id" :size="20" />
+              <span class="sr-only">{{ s.label }}</span>
+            </a>
+          </div>
         </div>
 
         <div class="col">
@@ -104,7 +104,7 @@ const year = new Date().getFullYear()
 .hours dt, .hours dd { white-space: nowrap; }
 .hours dd { margin: 0; color: var(--night-ink); }
 
-.socials { display: flex; gap: 8px; margin-top: 16px; }
+.socials { display: flex; gap: 8px; margin-top: 12px; }
 .social {
   display: inline-grid;
   place-items: center;

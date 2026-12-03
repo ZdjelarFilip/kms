@@ -11,16 +11,22 @@ const props = defineProps({
   calendar: { type: Boolean, default: false },
   // Heading level of the title: a ticket in the hero sits before any h2, so it is no heading there.
   titleTag: { type: String, default: 'h3' },
+  // The whole ticket opens the event page (the title link stretches over the card).
+  link: { type: Boolean, default: true },
 })
 
 const d = computed(() => dateParts(props.event.date))
+const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.event.id}` : null))
 </script>
 
 <template>
-  <article class="ticket" :class="[`tone-${event.tone || 'paper'}`, { compact }]">
+  <article class="ticket" :class="[`tone-${event.tone || 'paper'}`, { compact, linked: to }]">
     <div class="main">
       <span class="cat">{{ event.category }}</span>
-      <component :is="titleTag" class="title">{{ event.title }}</component>
+      <component :is="titleTag" class="title">
+        <RouterLink v-if="to" :to="to" class="title-link">{{ event.title }}</RouterLink>
+        <template v-else>{{ event.title }}</template>
+      </component>
       <p v-if="event.text && !compact" class="text">{{ event.text }}</p>
       <p v-if="event.price && !compact" class="price">{{ event.price }}</p>
       <p class="where">
@@ -82,6 +88,20 @@ const d = computed(() => dateParts(props.event.date))
   letter-spacing: -0.01em;
   font-weight: 500;
 }
+
+/* Stretched link: the title's link covers the whole ticket; the calendar button sits above it. */
+.title-link { color: inherit; text-decoration: none; }
+.title-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 0; }
+.title-link:focus-visible { outline: none; }
+.title-link:focus-visible::after { outline: 2px solid var(--fg); outline-offset: -5px; border-radius: var(--r-card); }
+.linked { cursor: pointer; transition: transform var(--t-fast) var(--ease); }
+.linked .title { transition: opacity var(--t-fast) var(--ease); }
+@media (hover: hover) {
+  .linked:hover { transform: translateY(-2px); }
+  .linked:hover .title-link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+}
+.linked:active { transform: scale(0.99); }
+.cal { position: relative; z-index: 1; }
 
 .text { font-size: 15px; line-height: 1.5; color: var(--fg-2); max-width: 32rem; }
 .price { font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--fg); max-width: 32rem; }

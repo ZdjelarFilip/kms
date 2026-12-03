@@ -1,0 +1,156 @@
+<script setup>
+// One event: everything a ticket holds, plus calendar, map and sharing. Reached by tapping a ticket.
+import { computed, ref, watchEffect } from 'vue'
+import AppIcon from '../components/AppIcon.vue'
+import TicketCard from '../components/TicketCard.vue'
+import { findEvent, isPast, longDate, upcoming } from '../data/events.js'
+import { series } from '../data/series.js'
+import { contact } from '../data/site.js'
+import { downloadIcs } from '../lib/ics.js'
+
+const props = defineProps({ id: { type: String, required: true } })
+
+const event = computed(() => findEvent(props.id))
+const past = computed(() => event.value && isPast(event.value))
+const inSeries = computed(() => series.find((s) => s.slug === event.value?.series) || null)
+const others = computed(() => upcoming().filter((e) => e.id !== props.id).slice(0, 3))
+
+const when = computed(() => {
+  const e = event.value
+  if (!e) return ''
+  return e.end ? `${e.time}–${e.end}` : e.time
+})
+
+const mapUrl = computed(() => {
+  const place = event.value?.place || ''
+  if (/Vetrinjska/.test(place)) return contact.mapUrl
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place}, Maribor`)}`
+})
+
+watchEffect(() => {
+  if (event.value) document.title = `${event.value.title} – KMŠ`
+})
+
+// Share sheet on phones, copy the link elsewhere.
+const copied = ref(false)
+async function share() {
+  const url = window.location.href
+  const e = event.value
+  if (navigator.share) {
+    try { await navigator.share({ title: e.title, text: `${e.title}, ${longDate(e.date)} ob ${e.time}`, url }) } catch { /* closed */ }
+    return
+  }
+  try {
+    await navigator.clipboard.writeText(url)
+    copied.value = true
+    setTimeout(() => { copied.value = false }, 2000)
+  } catch { /* no clipboard */ }
+}
+</script>
+
+<template>
+  <article v-if="event" class="section">
+    <div class="wrap narrow">
+      <RouterLink to="/dogodki" class="back"><AppIcon name="arrow-left" :size="16" /> Vsi dogodki</RouterLink>
+
+      <!-- The price stands in the facts below, so the ticket leaves it out. -->
+      <TicketCard :event="{ ...event, price: null }" title-tag="h1" :link="false" class="hero-ticket" />
+
+      <p v-if="past" class="past-note">Ta dogodek je že mimo. Spodaj so naslednji.</p>
+
+      <dl class="facts">
+        <div>
+          <dt><AppIcon name="calendar" :size="18" /> Kdaj</dt>
+          <dd><span class="cap">{{ longDate(event.date) }}</span><br /><span class="num">{{ when }}</span></dd>
+        </div>
+        <div>
+          <dt><AppIcon name="map-pin" :size="18" /> Kje</dt>
+          <dd>
+            {{ event.place }}<br />
+            <a :href="mapUrl" target="_blank" rel="noopener" class="link">Zemljevid <AppIcon name="arrow-up-right" :size="14" /></a>
+          </dd>
+        </div>
+        <div v-if="event.price">
+          <dt><AppIcon name="users" :size="18" /> Vstopnina</dt>
+          <dd>{{ event.price }}</dd>
+        </div>
+        <div v-if="inSeries">
+          <dt><AppIcon name="music" :size="18" /> Serija</dt>
+          <dd><RouterLink :to="`/dogodki/${inSeries.slug}`" class="link">{{ inSeries.title }} <AppIcon name="arrow-right" :size="14" /></RouterLink></dd>
+        </div>
+      </dl>
+
+      <div v-if="!past" class="actions">
+        <button type="button" class="btn btn-primary" @click="downloadIcs(event)">
+          <AppIcon name="calendar" /> Dodaj v koledar
+        </button>
+        <button type="button" class="btn btn-secondary" @click="share">
+          {{ copied ? 'Povezava kopirana' : 'Pošlji prijatelju' }}
+        </button>
+      </div>
+      <p v-if="!past && !event.price" class="hint">
+        Cene in prijave objavimo na Instagramu
+        <a href="https://www.instagram.com/klubmariborskihstudentov/" target="_blank" rel="noopener" class="link">@klubmariborskihstudentov</a>.
+      </p>
+
+      <section v-if="others.length" class="more" aria-labelledby="more-title">
+        <h2 id="more-title">Še prihaja</h2>
+        <div class="more-list">
+          <TicketCard v-for="e in others" :key="e.id" :event="e" compact />
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <section v-else class="section">
+    <div class="wrap narrow">
+      <h1>Tega dogodka ni</h1>
+      <p class="lead missing">Morda je povezava napačna ali pa je dogodek odpovedan.</p>
+      <RouterLink to="/dogodki" class="btn btn-secondary">Vsi dogodki</RouterLink>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.narrow { max-width: calc(760px + var(--gutter) * 2); }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+.back:hover { color: var(--ink); }
+
+.hero-ticket :deep(.title) { font-size: clamp(26px, 4.4vw, 38px); line-height: 1.08; }
+.hero-ticket :deep(.text) { font-size: 17px; max-width: none; }
+
+.past-note { margin-top: 20px; font-weight: 500; color: var(--ink-2); }
+
+.facts { display: grid; gap: 0; margin: 32px 0 0; border-top: 1px solid var(--line); }
+.facts > div {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt { display: inline-flex; align-items: flex-start; gap: 8px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.facts dt :deep(svg) { margin-top: 2px; flex: none; }
+.facts dd { margin: 0; font-size: 17px; line-height: 1.5; }
+.facts .link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 15px; }
+.cap::first-letter { text-transform: uppercase; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+@media (max-width: 599px) { .actions .btn { flex: 1 1 100%; justify-content: center; } }
+.hint { margin-top: 16px; font-size: 15px; color: var(--ink-2); }
+
+.more { margin-top: 64px; }
+.more h2 { font-size: var(--fs-h3); margin-bottom: 16px; }
+.more-list { display: grid; gap: 12px; }
+.missing { margin: 16px 0 24px; }
+</style>

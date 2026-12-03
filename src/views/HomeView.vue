@@ -11,6 +11,8 @@ import { series, img, srcset } from '../data/series.js'
 
 const next = computed(() => upcoming())
 const heroTickets = computed(() => next.value.slice(0, 2))
+// The hero already pins the next two; the section below continues from there.
+const more = computed(() => (next.value.length > 4 ? next.value.slice(2, 6) : next.value.slice(0, 4)))
 const latest = news.slice(0, 3)
 const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrodelnost', 'kms-kreativa']
   .map((slug) => series.find((s) => s.slug === slug))
@@ -24,7 +26,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="hero-meta">
-            <span>30 let KMŠ</span>
+            <span class="badge">30 let KMŠ</span>
             <OpenStatus />
           </p>
           <h1>Čuj, ti!<br />V Mariboru si.</h1>
@@ -98,13 +100,13 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2>Prihajajoči dogodki</h2>
+            <h2>Še prihaja</h2>
             <p>Kart ne bo neomejeno, pridi ponje pravočasno</p>
           </div>
           <RouterLink to="/dogodki" class="link head-link">Vsi dogodki <AppIcon name="arrow-right" :size="16" /></RouterLink>
         </div>
         <div class="tickets">
-          <TicketCard v-for="e in next.slice(0, 4)" :key="e.id" :event="e" />
+          <TicketCard v-for="e in more" :key="e.id" :event="e" />
         </div>
       </div>
     </section>
@@ -122,7 +124,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
           <OpenStatus />
           <div class="pisarna-actions">
             <RouterLink to="/pisarna" class="btn btn-secondary">Več o Pisarni</RouterLink>
-            <a :href="contact.mapUrl" target="_blank" rel="noopener" class="link"><AppIcon name="map-pin" :size="16" /> Zemljevid</a>
+            <a :href="contact.mapUrl" target="_blank" rel="noopener" class="btn btn-secondary"><AppIcon name="map-pin" :size="18" /> Zemljevid</a>
           </div>
         </div>
       </div>
@@ -172,7 +174,18 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   letter-spacing: -0.03em;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+}
 
 .hero-visual { position: relative; margin: 0; }
 .hero-photo {
@@ -182,7 +195,9 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   border-radius: var(--r-panel);
   background: var(--night);
 }
-.hero-tickets { display: grid; gap: 12px; margin-top: 12px; }
+/* Phones: the tickets are pinned over the bottom of the photo, as on desktop, instead of a loose stack under it. */
+.hero-tickets { position: relative; display: grid; gap: 10px; margin: -64px 14px 0; }
+.hero-ticket { filter: drop-shadow(0 10px 24px rgba(31, 27, 22, 0.2)) drop-shadow(0 1px 2px rgba(31, 27, 22, 0.1)); }
 @media (min-width: 960px) {
   .hero-photo { aspect-ratio: 5 / 4; }
   .hero-tickets {
@@ -266,7 +281,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 .pisarna-copy { display: grid; gap: 16px; justify-items: start; }
 .pisarna-copy h2 { font-size: var(--fs-h2); }
 .pisarna-copy p { color: var(--ink-2); max-width: 32rem; }
-.pisarna-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 8px; }
+.pisarna-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+@media (max-width: 599px) { .pisarna-actions .btn { flex: 1 1 0; justify-content: center; } }
 
 /* News */
 .news-grid { display: grid; gap: 8px; }
