@@ -44,6 +44,12 @@ const blocks = computed(() => {
 const cover = computed(() => story.value?.photos?.[0] || null)
 const gallery = computed(() => story.value?.photos?.slice(1) || [])
 const img = (src) => `${import.meta.env.BASE_URL}img/${src}`
+// WebP variants from the image-variants workflow: 480 and 960 px where smaller, plus the photo's own width.
+const srcset = (ph) => {
+  const stem = ph.src.replace(/^stories\//, '').replace(/\.jpg$/, '')
+  const widths = [...new Set([480, 960].filter((w) => w < ph.w).concat(ph.w))]
+  return widths.map((w) => `${import.meta.env.BASE_URL}img/w/stories/${stem}-${w}.webp ${w}w`).join(', ')
+}
 
 const prev = computed(() => (index.value > 0 ? project.value.entries[index.value - 1] : null))
 const next = computed(() => (index.value >= 0 && index.value < project.value.entries.length - 1 ? project.value.entries[index.value + 1] : null))
@@ -57,7 +63,7 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
       <h1>{{ entry.title }}</h1>
 
       <figure v-if="cover" class="cover">
-        <img :src="img(cover.src)" :width="cover.w" :height="cover.h" :alt="entry.title" fetchpriority="high" />
+        <img :src="img(cover.src)" :srcset="srcset(cover)" sizes="(min-width: 840px) 760px, calc(100vw - 32px)" :width="cover.w" :height="cover.h" :alt="entry.title" fetchpriority="high" />
       </figure>
 
       <div v-if="story" class="prose body">
@@ -75,7 +81,7 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
       <div v-else class="loading" aria-busy="true"><span></span><span></span><span></span></div>
 
       <div v-if="gallery.length" class="gallery">
-        <img v-for="ph in gallery" :key="ph.src" :src="img(ph.src)" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
+        <img v-for="ph in gallery" :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 840px) 760px, calc(100vw - 32px)' : '(min-width: 840px) 374px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
       </div>
 
       <p v-if="story" class="source meta">
