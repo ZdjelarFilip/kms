@@ -246,3 +246,35 @@ textarea.input { min-height: 140px; resize: vertical; line-height: 1.5; }
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Accessibility menu (src/lib/a11y.js toggles these classes on <html>) */
+html.a11y-large { zoom: 1.15; }
+
+html.a11y-contrast {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --raised: #f1ede6;
+  --ink: #000000;
+  --ink-2: #1f1b16;
+  --ink-3: #3d362e;
+  --line: rgba(0, 0, 0, 0.35);
+  --line-strong: rgba(0, 0, 0, 0.6);
+  --red: #7a1f1f;
+  --red-hover: #5e1717;
+  --night: #000000;
+  --night-ink: #ffffff;
+  --night-ink-2: #e6e0d6;
+}
+html.a11y-contrast .card,
+html.a11y-contrast .chip,
+html.a11y-contrast .input { border-color: var(--line-strong); }
+
+html.a11y-underline a { text-decoration: underline !important; text-underline-offset: 3px; }
+
+html.a11y-still *,
+html.a11y-still *::before,
+html.a11y-still *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

@@ -3,6 +3,7 @@ import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from './AppIcon.vue'
 import KmsLogo from './KmsLogo.vue'
+import A11yMenu from './A11yMenu.vue'
 
 const links = [
   { to: '/dogodki', label: 'Dogodki' },
@@ -46,6 +47,7 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="actions">
+        <A11yMenu />
         <RouterLink to="/clanstvo" class="btn btn-primary btn-sm">Postani član</RouterLink>
         <button
           class="menu-btn"
