@@ -4,12 +4,36 @@ import PageHeader from '../components/PageHeader.vue'
 import AppIcon from '../components/AppIcon.vue'
 import { JOIN_URL, contact } from '../data/site.js'
 
+import { img } from '../data/series.js'
+
+// Glavne ugodnosti s fotografijo. Vse trditve so preverljive na klub-kms.si, Facebooku/Instagramu KMŠ ali pri partnerjih.
+const highlights = [
+  {
+    title: 'Ftrgatev, KMŠ ODER, Furež in Cantus',
+    text: 'Osem serij dogodkov na leto – od koncertov na Festivalu Lent do štiriurnega Cantusa.',
+    image: { src: 'oder-3.jpg', w: 1030, h: 686, alt: 'Polna publika na koncertu KMŠ' },
+    to: '/dogodki',
+    link: 'Napovednik',
+  },
+  {
+    title: 'Pisarna na Vetrinjski 30',
+    text: 'Prostor za učenje in delo sredi mesta, ob torkih predavanja, ob petkih koncerti mladih glasbenikov.',
+    image: { src: 'pisarna-1.jpg', w: 1400, h: 933, alt: 'Notranjost Pisarne' },
+    to: '/pisarna',
+    link: 'O Pisarni',
+  },
+  {
+    title: 'Popusti s člansko izkaznico',
+    text: 'S člansko izkaznico KMŠ uveljavljaš ugodnosti pri partnerjih. SNG Maribor je na primer članom dajal 10 € popusta pri študentski izbirni kartici za pet predstav.',
+    note: 'Primer iz sezone 2023 – aktualne ugodnosti preveri v Pisarni.',
+    image: { src: 'publika.jpg', w: 1400, h: 825, alt: 'Množica na koncertu KMŠ' },
+  },
+]
+
 const benefits = [
-  { title: 'Dogodki in predavanja', text: 'Koncerti, Jazz večeri, Stand UP, KMŠ ODER, torkova predavanja in delavnice.' },
-  { title: 'Pisarna', text: 'Prostor za delo in učenje na Vetrinjski 30, sredi Maribora.' },
-  { title: 'Izkušnje in znanje', text: 'Formalno in neformalno znanje, reference za življenjepis in delo na pravih projektih.' },
-  { title: 'Nova poznanstva', text: 'Mreža mladih iz Maribora in Pesnice – za druženje, projekte in prijateljstva.' },
-  { title: 'Ustvarjalni prostor', text: 'Možnost, da sam pripraviš dogodek, projekt ali kampanjo.' },
+  { title: 'Izkušnje za življenjepis', text: 'Kot aktivist delaš na pravih projektih – organizacija, fotografija, video, marketing, PR.' },
+  { title: 'Študentska svetovalnica', text: 'Pomoč pri prepisu, pavziranju, podaljšanju statusa in drugih vprašanjih o študiju.' },
+  { title: 'Tvoja ideja v programu', text: 'Predlagaš dogodek ali projekt, upravni odbor ga pregleda in pomaga pri izvedbi.' },
   { title: 'Glas v klubu', text: 'Kot redni član glasuješ na skupščini in lahko kandidiraš v organe kluba.' },
 ]
 
@@ -81,6 +105,17 @@ const openFaq = ref(0)
             <p>Klub je neprofitno društvo – vse, kar pripravimo, je namenjeno članom.</p>
           </div>
         </div>
+        <div class="highlights">
+          <article v-for="h in highlights" :key="h.title" class="hl">
+            <img :src="img(h.image.src)" :width="h.image.w" :height="h.image.h" :alt="h.image.alt" loading="lazy" decoding="async" />
+            <div class="hl-body">
+              <h3>{{ h.title }}</h3>
+              <p>{{ h.text }}</p>
+              <p v-if="h.note" class="meta">{{ h.note }}</p>
+              <RouterLink v-if="h.to" :to="h.to" class="link">{{ h.link }} <AppIcon name="arrow-right" :size="16" /></RouterLink>
+            </div>
+          </article>
+        </div>
         <ul class="benefits">
           <li v-for="b in benefits" :key="b.title">
             <AppIcon name="check" />
@@ -138,6 +173,14 @@ const openFaq = ref(0)
 .steps p { color: var(--ink-2); }
 
 .tinted { background: var(--raised); }
+.highlights { display: grid; gap: 16px; margin-bottom: 40px; }
+@media (min-width: 900px) { .highlights { grid-template-columns: repeat(3, 1fr); } }
+.hl { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.hl img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.hl-body { display: grid; gap: 8px; align-content: start; padding: 20px 22px 24px; }
+.hl h3 { font-size: 22px; letter-spacing: -0.01em; }
+.hl p { color: var(--ink-2); }
+.hl .link { margin-top: 4px; width: fit-content; }
 .benefits { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 48px; border-top: 1px solid var(--line-strong); }
 @media (min-width: 800px) { .benefits { grid-template-columns: 1fr 1fr; } }
 .benefits li {
