@@ -1,0 +1,26 @@
+name: Make responsive image variants
+
+# Manual: writes public/img/w/*.webp (480/960/1440 px) from the photos in public/img.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  variants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure ImageMagick with WebP
+        run: (command -v convert && convert -list format | grep -qi webp) || (sudo apt-get update && sudo apt-get install -y imagemagick webp)
+      - run: python3 assets/make_variants.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/img/w
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Responsive WebP variants of photos"
+          git pull --rebase
+          git push
