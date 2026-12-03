@@ -4,6 +4,8 @@ import HomeView from './views/HomeView.vue'
 const routes = [
   { path: '/', name: 'home', component: HomeView, meta: { title: 'Klub mariborskih študentov' } },
   { path: '/dogodki', name: 'events', component: () => import('./views/EventsView.vue'), meta: { title: 'Dogodki in projekti' } },
+  { path: '/dogodki/:slug', name: 'series', component: () => import('./views/SeriesView.vue'), props: true, meta: { title: 'Dogodki' } },
+  { path: '/projekti/:slug', name: 'project', component: () => import('./views/ProjectView.vue'), props: true, meta: { title: 'Projekti' } },
   { path: '/novice', name: 'news', component: () => import('./views/NewsView.vue'), meta: { title: 'Novice' } },
   { path: '/novice/:slug', name: 'article', component: () => import('./views/ArticleView.vue'), props: true, meta: { title: 'Novice' } },
   { path: '/o-nas', name: 'about', component: () => import('./views/AboutView.vue'), meta: { title: 'O nas' } },

@@ -1,4 +1,4 @@
-// Objave. Najnovejše na vrhu. `source` vodi na izvirno objavo na obstoječi strani.
+// Objave. Najnovejše na vrhu. `links` so neposredne povezave na dokumente (PDF).
 
 export const news = [
   {
@@ -24,9 +24,9 @@ export const news = [
     excerpt: 'Klub razpisuje volitve v upravni odbor, nadzorno komisijo in častno razsodišče.',
     body: [
       'Klub mariborskih študentov razpisuje volitve v organe društva. Kandidirajo lahko redni člani kluba.',
-      'Pogoji, roki in obrazci so objavljeni v celotnem razpisu.',
+      'Pogoji, roki in obrazci so na voljo v Pisarni in na info@klub-kms.si.',
     ],
-    source: 'https://www.klub-kms.si/vabilo-na-3-redno-skupscino-kluba-mariborskih-studentov-v-letu-2026-2-2-2/',
+    links: [{ label: 'Volilni pravilnik KMŠ (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2020/11/Volilni-Pravilnik-KMŠ-2020-PDF.pdf' }, { label: 'Statut društva (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2021/02/Statut-Klub-mariborskih-študentov.pdf' }],
   },
   {
     slug: 'razpis-svetnik-sols-2026',
@@ -35,8 +35,8 @@ export const news = [
     category: 'Razpis',
     author: 'Anja Hojsak',
     excerpt: 'Iščemo kandidate za svetnika KMŠ v Svetu ŠOLS.',
-    body: ['Pogoji, roki in obrazci so objavljeni v celotnem razpisu.'],
-    source: 'https://www.klub-kms.si/vabilo-na-3-redno-skupscino-kluba-mariborskih-studentov-v-letu-2026-2-2/',
+    body: ['Pogoji, roki in obrazci so na voljo v Pisarni in na info@klub-kms.si.'],
+    links: [{ label: 'Volilni pravilnik za svetnike Sveta ŠOLS (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2024/01/Volilni-pravilnik-za-volitve-svetnikov-Sveta-SOLS.pdf' }],
   },
   {
     slug: 'razpis-svetnik-skis-2026',
@@ -45,8 +45,8 @@ export const news = [
     category: 'Razpis',
     author: 'Anja Hojsak',
     excerpt: 'Iščemo kandidate za svetnika KMŠ v Zvezi ŠKIS.',
-    body: ['Pogoji, roki in obrazci so objavljeni v celotnem razpisu.'],
-    source: 'https://www.klub-kms.si/vabilo-na-3-redno-skupscino-kluba-mariborskih-studentov-v-letu-2026-2/',
+    body: ['Pogoji, roki in obrazci so na voljo v Pisarni in na info@klub-kms.si.'],
+    links: [],
   },
   {
     slug: 'vabilo-3-skupscina-2026',
@@ -57,9 +57,9 @@ export const news = [
     excerpt: 'Skupščina je najvišji organ kluba – sestavljajo jo vsi redni člani.',
     body: [
       'Vabimo vse redne člane na 3. redno skupščino kluba v letu 2026. Skupščina je najvišji organ društva in voli ostale organe.',
-      'Dnevni red in gradivo sta objavljena v celotnem vabilu.',
+      'Dnevni red in gradivo dobiš v Pisarni ali na info@klub-kms.si.',
     ],
-    source: 'https://www.klub-kms.si/vabilo-na-3-redno-skupscino-kluba-mariborskih-studentov-v-letu-2026/',
+    links: [{ label: 'Statut društva (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2021/02/Statut-Klub-mariborskih-študentov.pdf' }],
   },
 ]
 

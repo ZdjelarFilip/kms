@@ -49,41 +49,6 @@ export const weekly = [
   },
 ]
 
-export const series = [
-  { title: 'Cantus', category: 'Glasba' },
-  { title: 'Jazz večeri', category: 'Glasba' },
-  { title: 'Koncerti v Pisarni', category: 'Glasba' },
-  { title: 'Stand UP', category: 'Zabava' },
-  { title: 'Ftrgatev', category: 'Zabava' },
-  { title: 'KMŠ ODER', category: 'Kultura' },
-  { title: 'KMŠ Kreativa', category: 'Kultura' },
-  { title: 'Dobrodelnost', category: 'Dobrodelnost' },
-]
-
-export const projects = [
-  {
-    title: 'S KMŠ po svetu',
-    text: 'Potovanja s klubom in zgodbe članov z izmenjav in poti.',
-    url: 'https://www.klub-kms.si/novice/#svet',
-  },
-  {
-    title: 'Potuj s KMŠ: Naše tajne',
-    text: 'Skriti kotički, ki jih priporočajo naši člani.',
-    url: 'https://www.klub-kms.si/novice/#nase-tajne',
-  },
-  {
-    title: 'Medgeneracijska (po)moč',
-    text: 'Projekt, ki povezuje mlade in starejše. Preveri se v kvizu o stereotipih.',
-    url: 'https://www.klub-kms.si/kviz-stereotipi-o-starostnikih/',
-    linkLabel: 'Reši kviz',
-  },
-  {
-    title: 'Za medije',
-    text: 'Sporočila za javnost in gradiva o klubu.',
-    url: 'https://www.klub-kms.si/novice/#za',
-  },
-]
-
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec']
 const WEEKDAYS = ['ned', 'pon', 'tor', 'sre', 'čet', 'pet', 'sob']
 

@@ -20,9 +20,11 @@ const more = computed(() => news.filter((n) => n.slug !== props.slug).slice(0, 3
       <div class="prose body">
         <p v-for="(para, i) in article.body" :key="i">{{ para }}</p>
       </div>
-      <a v-if="article.source" :href="article.source" target="_blank" rel="noopener" class="btn btn-secondary source">
-        Celotna objava na klub-kms.si <AppIcon name="arrow-up-right" />
-      </a>
+      <ul v-if="article.links?.length" class="docs">
+        <li v-for="l in article.links" :key="l.url">
+          <a :href="l.url" target="_blank" rel="noopener" class="link"><AppIcon name="file-text" :size="16" /> {{ l.label }}</a>
+        </li>
+      </ul>
 
       <aside class="more" aria-labelledby="more-title">
         <h2 id="more-title">Več novic</h2>
@@ -58,7 +60,8 @@ const more = computed(() => news.filter((n) => n.slug !== props.slug).slice(0, 3
 .back:hover { color: var(--ink); }
 h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1.06; margin: 12px 0 32px; }
 .body { max-width: none; }
-.source { margin-top: 32px; }
+.docs { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 4px; }
+.docs li { min-height: 44px; display: flex; align-items: center; }
 .missing { margin: 16px 0 24px; }
 
 .more { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; gap: 4px; }

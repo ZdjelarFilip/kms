@@ -3,7 +3,9 @@ import { ref, computed } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import TicketCard from '../components/TicketCard.vue'
 import AppIcon from '../components/AppIcon.vue'
-import { categories, upcoming, series, projects } from '../data/events.js'
+import { categories, upcoming } from '../data/events.js'
+import { series, img } from '../data/series.js'
+import { projects } from '../data/projects.js'
 
 const active = ref('Vse')
 const all = upcoming()
@@ -57,13 +59,17 @@ const shownSeries = computed(() =>
         <div class="section-head">
           <div>
             <h2>Serije dogodkov</h2>
-            <p>Dogodki, ki se vračajo vsako leto. Termine objavimo v napovedniku in na družbenih omrežjih.</p>
+            <p>Dogodki, ki se vračajo vsako leto. Klikni serijo za fotografije in podrobnosti.</p>
           </div>
         </div>
         <ul class="series">
-          <li v-for="s in shownSeries" :key="s.title">
-            <span class="series-title">{{ s.title }}</span>
-            <span class="meta">{{ s.category }}</span>
+          <li v-for="s in shownSeries" :key="s.slug">
+            <RouterLink :to="`/dogodki/${s.slug}`" class="series-card">
+              <img :src="img(s.image.src)" :width="s.image.w" :height="s.image.h" :alt="s.image.alt" loading="lazy" decoding="async" />
+              <span class="meta">{{ s.category }}</span>
+              <span class="series-title">{{ s.title }}</span>
+              <span class="series-lead">{{ s.lead }}</span>
+            </RouterLink>
           </li>
         </ul>
         <p v-if="!shownSeries.length" class="empty">Ni serij v tej kategoriji.</p>
@@ -79,13 +85,12 @@ const shownSeries = computed(() =>
           </div>
         </div>
         <div class="projects">
-          <article v-for="p in projects" :key="p.title" class="card project">
+          <RouterLink v-for="p in projects" :key="p.slug" :to="`/projekti/${p.slug}`" class="card project">
+            <span class="meta">{{ p.years }}</span>
             <h3>{{ p.title }}</h3>
-            <p>{{ p.text }}</p>
-            <a :href="p.url" target="_blank" rel="noopener" class="link">
-              {{ p.linkLabel || 'Več o projektu' }} <AppIcon name="arrow-up-right" :size="16" />
-            </a>
-          </article>
+            <p>{{ p.lead }}</p>
+            <span class="link">Več o projektu <AppIcon name="arrow-right" :size="16" /></span>
+          </RouterLink>
         </div>
       </div>
     </section>
@@ -116,23 +121,28 @@ const shownSeries = computed(() =>
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  border-top: 1px solid var(--line-strong);
+  gap: 24px 16px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 }
-.series li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 20px 4px;
-  border-bottom: 1px solid var(--line-strong);
+.series-card { display: grid; gap: 4px; text-decoration: none; color: var(--ink); }
+.series-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-card);
+  margin-bottom: 10px;
+  transition: opacity var(--t-fast) var(--ease);
 }
-@media (min-width: 800px) { .series { column-gap: 32px; } }
-.series-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+.series-card:hover img { opacity: 0.9; }
+.series-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; transition: color var(--t-fast) var(--ease); }
+.series-card:hover .series-title { color: var(--red); }
+.series-lead { font-size: 15px; color: var(--ink-2); }
 
 .projects { display: grid; gap: 16px; }
 @media (min-width: 800px) { .projects { grid-template-columns: 1fr 1fr; } }
-.project { display: grid; gap: 8px; align-content: start; }
+.project { display: grid; gap: 8px; align-content: start; text-decoration: none; color: var(--ink); transition: border-color var(--t-fast) var(--ease); }
+.project:hover { border-color: var(--line-strong); }
+.project:hover h3 { color: var(--red); }
 .project h3 { font-size: 22px; letter-spacing: -0.01em; }
 .project p { color: var(--ink-2); margin-bottom: 8px; }
 </style>

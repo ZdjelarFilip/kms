@@ -1,6 +1,6 @@
 """Download images listed in assets/image-sources.txt into public/img/, resized and stripped.
 Runs in GitHub Actions (needs network + ImageMagick)."""
-import subprocess, sys, urllib.parse, urllib.request, pathlib, tempfile
+import subprocess, sys, unicodedata, urllib.parse, urllib.request, pathlib, tempfile
 
 root = pathlib.Path(__file__).resolve().parent.parent
 out_dir = root / 'public' / 'img'
@@ -12,7 +12,14 @@ for line in (root / 'assets' / 'image-sources.txt').read_text(encoding='utf-8').
     dest = out_dir / target
     dest.parent.mkdir(parents=True, exist_ok=True)
     ok = False
-    for url in urls.split():
+    # WordPress may store non-ASCII file names composed (NFC) or decomposed (NFD): try both.
+    candidates = []
+    for u in urls.split():
+        for form in ('NFC', 'NFD'):
+            v = unicodedata.normalize(form, u)
+            if v not in candidates:
+                candidates.append(v)
+    for url in candidates:
         safe = urllib.parse.quote(url, safe=':/')
         try:
             req = urllib.request.Request(safe, headers={'User-Agent': 'kms-prototype-asset-fetch'})

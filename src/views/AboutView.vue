@@ -2,7 +2,7 @@
 import PageHeader from '../components/PageHeader.vue'
 import AppIcon from '../components/AppIcon.vue'
 import { values } from '../data/site.js'
-import { bodies, sections, documents, DOCUMENTS_URL, initials } from '../data/team.js'
+import { bodies, sections, documents, initials, photoFor } from '../data/team.js'
 
 const anchors = [
   { hash: '#kdo', label: 'Kdo smo' },
@@ -59,7 +59,8 @@ const anchors = [
             </header>
             <ul class="people">
               <li v-for="m in b.members" :key="m.name" class="person">
-                <span class="avatar" aria-hidden="true">{{ initials(m.name) }}</span>
+                <img v-if="photoFor(m.name)" class="avatar photo" :src="photoFor(m.name)" alt="" width="40" height="40" loading="lazy" />
+                <span v-else class="avatar" aria-hidden="true">{{ initials(m.name) }}</span>
                 <span class="who">
                   <span class="name">{{ m.name }}</span>
                   <span class="role">{{ m.role }}</span>
@@ -93,15 +94,18 @@ const anchors = [
       <div class="wrap split">
         <div>
           <h2 class="h2">Klubski dokumenti</h2>
-          <p class="sub">Statut, pravilniki in finančni načrt. Dokumenti so objavljeni na obstoječi spletni strani kluba.</p>
-          <a :href="DOCUMENTS_URL" target="_blank" rel="noopener" class="btn btn-secondary docs-btn">
-            Odpri dokumente <AppIcon name="arrow-up-right" />
-          </a>
+          <p class="sub">Statut, pravilniki in finančni načrt. Vsak dokument se odpre kot PDF.</p>
         </div>
         <ul class="docs">
-          <li v-for="d in documents" :key="d">
-            <AppIcon name="file-text" />
-            <span>{{ d }}</span>
+          <li v-for="d in documents" :key="d.title">
+            <a v-if="d.url" :href="d.url" target="_blank" rel="noopener" class="doc">
+              <AppIcon name="file-text" />
+              <span>{{ d.title }}</span>
+            </a>
+            <span v-else class="doc muted">
+              <AppIcon name="file-text" />
+              <span>{{ d.title }} <span class="meta">– na voljo v Pisarni</span></span>
+            </span>
           </li>
         </ul>
       </div>
@@ -159,6 +163,7 @@ const anchors = [
   padding-block: 12px;
   border-top: 1px solid var(--line);
 }
+.avatar.photo { object-fit: cover; }
 .avatar {
   display: grid;
   place-items: center;
@@ -205,13 +210,18 @@ const anchors = [
 
 .docs { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-strong); }
 @media (min-width: 700px) { .docs { grid-template-columns: 1fr 1fr; column-gap: 24px; } }
-.docs li {
+.docs li { border-bottom: 1px solid var(--line-strong); }
+.doc {
   display: grid;
   grid-template-columns: 18px 1fr;
   gap: 10px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--line-strong);
+  min-height: 44px;
   font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
 }
-.docs svg { color: var(--ink-3); margin-top: 3px; }
+a.doc:hover { color: var(--red); }
+.doc svg { color: var(--ink-3); margin-top: 3px; }
+.doc.muted { color: var(--ink-2); }
 </style>

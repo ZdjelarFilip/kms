@@ -44,24 +44,34 @@ export const sections = [
   { name: 'Jan Ozvaldič', role: 'Svetnik Sveta ŠOLS in Zveze ŠKIS' },
 ]
 
+// Neposredne povezave na PDF-je (vir: klub-kms.si/o-nas, dec. 2026).
+// Pravilnik za svetnika Zveze ŠKIS na obstoječi strani kaže na napačno datoteko, zato je brez povezave.
+const UP = 'https://www.klub-kms.si/wp-content/uploads/'
 export const documents = [
-  'Statut društva KMŠ',
-  'Volilni pravilnik Kluba mariborskih študentov',
-  'Volilni pravilnik o volitvah za svetnika Zveze ŠKIS',
-  'Volilni pravilnik o volitvah za svetnika Sveta ŠOLS',
-  'Pravilnik o izplačevanju honorarjev in povrnitvi potnih stroškov',
-  'Pravilnik o nabavi',
-  'Pravilnik o varovanju osebnih podatkov',
-  'Pravilnik o finančnem načrtu',
-  'Finančni načrt za leto 2026',
-  'Pravilnik o namenski in gospodarni porabi sredstev ŠOS in njenih OO',
-  'Akt o izvajanju posredovanja informacij javnega značaja',
-  'Katalog informacij javnega značaja',
-  'Študentska ustava',
-  'Politika zasebnosti in pravna obvestila',
+  { title: 'Statut društva KMŠ', url: UP + '2021/02/Statut-Klub-mariborskih-študentov.pdf' },
+  { title: 'Volilni pravilnik Kluba mariborskih študentov', url: UP + '2020/11/Volilni-Pravilnik-KMŠ-2020-PDF.pdf' },
+  { title: 'Volilni pravilnik o volitvah za svetnika Zveze ŠKIS', url: null },
+  { title: 'Volilni pravilnik o volitvah za svetnika Sveta ŠOLS', url: UP + '2024/01/Volilni-pravilnik-za-volitve-svetnikov-Sveta-SOLS.pdf' },
+  { title: 'Pravilnik o izplačevanju honorarjev in povrnitvi potnih stroškov', url: UP + '2024/12/Pravilnik-o-izplačilu-honorarjev-in-povrnitvi-stroškov.pdf' },
+  { title: 'Pravilnik o nabavi', url: UP + '2024/01/Pravilnik-o-nabavi.pdf' },
+  { title: 'Pravilnik o varovanju osebnih podatkov', url: UP + '2024/12/Pravilnik-o-varovanju-osebnih-podatkov.pdf' },
+  { title: 'Pravilnik o finančnem načrtu', url: UP + '2025/01/Pravilnik-o-finančnem-načrtu.pdf' },
+  { title: 'Finančni načrt za leto 2026', url: UP + '2026/07/Financni-nacrt-2026-koncni.pdf' },
+  { title: 'Pravilnik o namenski in gospodarni porabi sredstev ŠOS in njenih OO', url: UP + '2021/01/Pravilnik-o-namenski-in-gospodarni-porabi-sredstev-ŠOS-in-OO-scan.pdf' },
+  { title: 'Akt o izvajanju posredovanja informacij javnega značaja', url: UP + '2020/05/Akt-o-posredovanju-inforamcij-javnega-značaja-2019.pdf' },
+  { title: 'Katalog informacij javnega značaja', url: UP + '2026/07/Katalog-informacij-javnega-znacaja_Urban.pdf' },
+  { title: 'Študentska ustava', url: UP + '2023/04/s__u-4-upb-1.pdf' },
+  { title: 'Politika zasebnosti in pravna obvestila', url: UP + '2024/12/Politika-zasebnosti-in-pravna-obvestila.pdf' },
 ]
 
-export const DOCUMENTS_URL = 'https://www.klub-kms.si/o-nas/#dokumenti'
+
+// Portreti z obstoječe strani (public/img/team). Kdor nima fotografije, dobi začetnice.
+const PHOTOS = {"Urban Kavkler": "urban-kavkler", "Jan Ozvaldič": "jan-ozvaldic", "Doroteja Plohl": "doroteja-plohl", "Gabriela Brodnjak": "gabriela-brodnjak", "Jan Kolbič": "jan-kolbic", "Enej Polanec": "enej-polanec", "Eva Polič": "eva-polic", "Zala Gluk": "zala-gluk"}
+
+export function photoFor(name) {
+  const slug = PHOTOS[name]
+  return slug ? `${import.meta.env.BASE_URL}img/team/${slug}.jpg` : null
+}
 
 export function initials(name) {
   return name
