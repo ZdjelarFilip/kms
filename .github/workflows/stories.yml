@@ -1,0 +1,27 @@
+name: Fetch project stories from klub-kms.si
+
+# Manual: brings the text and photos of the project stories into the prototype
+# (src/data/stories.json, public/img/stories/). See assets/fetch_stories.py.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure ImageMagick
+        run: command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
+      - name: Fetch stories and photos
+        run: python3 assets/fetch_stories.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/stories.json public/img/stories
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Project stories from klub-kms.si: text and resized photos"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

@@ -29,7 +29,10 @@ export const events = [
   { id: 'lamar-belina', title: 'Lamar Belina', date: '2026-12-12', time: '21.00', place: PISARNA, category: 'Glasba', tone: 'paper', text: 'Sobotni špil' },
   { id: 'pub-kviz', title: 'Pub kviz', date: '2026-12-15', time: '18.00', place: PISARNA, category: 'Zabava', tone: 'paper' },
   { id: 'bozicna-trivia', title: 'Božična trivia', date: '2026-12-17', time: '19.00', place: PISARNA, category: 'Zabava', tone: 'red' },
-  { id: 'utrinek-pravljice', title: 'Utrinek pravljice', date: '2026-12-18', time: '17.00', place: PISARNA, category: 'Kultura', tone: 'paper' },
+  {
+    id: 'utrinek-pravljice', title: 'Utrinek pravljice', date: '2026-12-18', time: '17.00', place: PISARNA, category: 'Dobrodelnost', tone: 'paper',
+    text: 'Dobrodelni dogodek KMŠ. Na prejšnji izvedbi so izdelovali božične okraske in voščilnice ter jih podarjali v zameno za prispevke za otroka v stiski.',
+  },
   {
     id: 'dzem-session', title: 'Džem session vol. 3', date: '2026-12-18', time: '20.00', place: PISARNA, category: 'Glasba', tone: 'ink',
     text: 'Odprt oder za vse, ki bi špilali, džemali ali peli. Na prejšnjem so inštrumente priskrbeli v Pisarni. Lahko prideš tudi samo poslušat.',
