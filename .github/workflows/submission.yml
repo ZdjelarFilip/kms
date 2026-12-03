@@ -1,0 +1,63 @@
+name: Submission package
+
+# Manual: walkthrough video (mp4), before/after images and a Lighthouse report,
+# committed to the `submission` branch (kept out of main and the deployed site).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm run build
+      - run: npm install --no-save playwright lighthouse && npx playwright install --with-deps chromium
+      - name: Ensure ffmpeg and ImageMagick
+        run: (command -v ffmpeg && command -v convert) || (sudo apt-get update && sudo apt-get install -y ffmpeg imagemagick)
+      - name: Record and capture
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          npx --yes wait-on http://localhost:4173
+          node .github/scripts/submission.mjs http://localhost:4173 /tmp/sub
+      - name: Lighthouse (mobile)
+        run: |
+          CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())") \
+          npx lighthouse http://localhost:4173/ --quiet --chrome-flags="--headless=new --no-sandbox" \
+            --output=json --output=html --output-path=/tmp/sub/lighthouse || true
+          node -e "
+            const r=require('/tmp/sub/lighthouse.report.json');
+            const s=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]));
+            console.log(JSON.stringify(s));
+            require('fs').writeFileSync('/tmp/sub/lighthouse-scores.json', JSON.stringify(s,null,2));
+          " || true
+      - name: Encode and compose
+        run: |
+          cd /tmp/sub
+          ffmpeg -y -loglevel error -i raw/walkthrough.webm -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart walkthrough.mp4
+          # Before / after, desktop: old left, new right, labelled
+          convert raw/old-desktop.png -resize 960x -gravity north -background '#1f1b16' -splice 0x70 -fill '#efe9de' -pointsize 34 -annotate +0+16 'PREJ – klub-kms.si' old-d.png
+          convert raw/new-desktop.png -resize 960x -gravity north -background '#912e2e' -splice 0x70 -fill '#fdfbf7' -pointsize 34 -annotate +0+16 'POTEM – kms-prenova.pages.dev' new-d.png
+          convert old-d.png new-d.png +append -bordercolor '#1f1b16' -border 0 prej-potem-racunalnik.jpg
+          # Before / after, phone
+          convert raw/old-mobile.png -resize 390x -gravity north -background '#1f1b16' -splice 0x56 -fill '#efe9de' -pointsize 24 -annotate +0+14 'PREJ' old-m.png
+          convert raw/new-mobile.png -resize 390x -gravity north -background '#912e2e' -splice 0x56 -fill '#fdfbf7' -pointsize 24 -annotate +0+14 'POTEM' new-m.png
+          convert old-m.png new-m.png -bordercolor '#f7f4ee' -border 12 +append prej-potem-telefon.jpg
+          rm -f old-d.png new-d.png old-m.png new-m.png
+          ls -la
+      - name: Commit to submission branch
+        run: |
+          cd /tmp/sub
+          rm -rf raw/walkthrough.webm
+          git init -q -b submission
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Submission package for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" submission
