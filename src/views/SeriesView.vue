@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
-import { findSeries, series, img } from '../data/series.js'
+import { findSeries, series, img, srcset } from '../data/series.js'
 
 const props = defineProps({ slug: { type: String, required: true } })
 const item = computed(() => findSeries(props.slug))
@@ -13,7 +13,7 @@ const others = computed(() => series.filter((s) => s.slug !== props.slug).slice(
     <header class="hero">
       <img
         class="hero-img"
-        :src="img(item.image.src)"
+        :src="img(item.image.src)" :srcset="srcset(item.image.src)" sizes="100vw"
         :width="item.image.w"
         :height="item.image.h"
         :alt="item.image.alt"
@@ -47,7 +47,7 @@ const others = computed(() => series.filter((s) => s.slug !== props.slug).slice(
         <img
           v-for="g in item.gallery"
           :key="g.src"
-          :src="img(g.src)"
+          :src="img(g.src)" :srcset="srcset(g.src)" sizes="(min-width: 900px) 33vw, 100vw"
           :width="g.w"
           :height="g.h"
           :alt="g.alt"
@@ -62,7 +62,7 @@ const others = computed(() => series.filter((s) => s.slug !== props.slug).slice(
         <h2 class="h2">Še več iz kluba</h2>
         <div class="more">
           <RouterLink v-for="o in others" :key="o.slug" :to="`/dogodki/${o.slug}`" class="more-card">
-            <img :src="img(o.image.src)" :width="o.image.w" :height="o.image.h" :alt="''" loading="lazy" decoding="async" />
+            <img :src="img(o.image.src)" :srcset="srcset(o.image.src)" sizes="(min-width: 800px) 33vw, 100vw" :width="o.image.w" :height="o.image.h" :alt="''" loading="lazy" decoding="async" />
             <span class="more-cat">{{ o.category }}</span>
             <span class="more-title">{{ o.title }}</span>
           </RouterLink>

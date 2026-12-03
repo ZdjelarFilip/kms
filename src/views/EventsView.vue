@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.vue'
 import TicketCard from '../components/TicketCard.vue'
 import AppIcon from '../components/AppIcon.vue'
 import { categories, upcoming, pastEvents, formatDate } from '../data/events.js'
-import { series, img } from '../data/series.js'
+import { series, img, srcset } from '../data/series.js'
 import { projects } from '../data/projects.js'
 
 const active = ref('Vse')
@@ -87,7 +87,7 @@ const shownSeries = computed(() =>
         <ul class="series">
           <li v-for="s in shownSeries" :key="s.slug">
             <RouterLink :to="`/dogodki/${s.slug}`" class="series-card">
-              <img :src="img(s.image.src)" :width="s.image.w" :height="s.image.h" :alt="s.image.alt" loading="lazy" decoding="async" />
+              <img :src="img(s.image.src)" :srcset="srcset(s.image.src)" sizes="(min-width: 1100px) 25vw, (min-width: 600px) 50vw, 100vw" :width="s.image.w" :height="s.image.h" :alt="s.image.alt" loading="lazy" decoding="async" />
               <span class="meta">{{ s.category }}</span>
               <span class="series-title">{{ s.title }}</span>
               <span class="series-lead">{{ s.lead }}</span>

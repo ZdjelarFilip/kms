@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.vue'
 import AppIcon from '../components/AppIcon.vue'
 import { JOIN_URL, contact } from '../data/site.js'
 
-import { img } from '../data/series.js'
+import { img, srcset } from '../data/series.js'
 
 // Glavne ugodnosti s fotografijo. Vse trditve so preverljive na klub-kms.si, Facebooku/Instagramu KMŠ ali pri partnerjih.
 const highlights = [
@@ -107,7 +107,7 @@ const openFaq = ref(0)
         </div>
         <div class="highlights">
           <article v-for="h in highlights" :key="h.title" class="hl">
-            <img :src="img(h.image.src)" :width="h.image.w" :height="h.image.h" :alt="h.image.alt" loading="lazy" decoding="async" />
+            <img :src="img(h.image.src)" :srcset="srcset(h.image.src)" sizes="(min-width: 900px) 33vw, 100vw" :width="h.image.w" :height="h.image.h" :alt="h.image.alt" loading="lazy" decoding="async" />
             <div class="hl-body">
               <h3>{{ h.title }}</h3>
               <p>{{ h.text }}</p>

@@ -7,7 +7,7 @@ import JoinPanel from '../components/JoinPanel.vue'
 import { JOIN_URL, stats, contact } from '../data/site.js'
 import { upcoming, formatDate } from '../data/events.js'
 import { news } from '../data/news.js'
-import { series, img } from '../data/series.js'
+import { series, img, srcset } from '../data/series.js'
 
 const next = computed(() => upcoming())
 const heroTickets = computed(() => next.value.slice(0, 2))
@@ -44,7 +44,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
         <figure class="hero-visual">
           <img
             class="hero-photo"
-            :src="img('publika.jpg')"
+            :src="img('publika.jpg')" :srcset="srcset('publika.jpg')" sizes="(min-width: 960px) 55vw, 100vw"
             width="1400"
             height="825"
             alt="Polna dvorana študentov z dvignjenimi rokami na koncertu KMŠ"
@@ -52,7 +52,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
           />
           <div class="hero-tickets" aria-label="Naslednji dogodki">
             <div v-for="e in heroTickets" :key="e.id" class="hero-ticket">
-              <TicketCard :event="e" compact />
+              <TicketCard :event="e" compact title-tag="p" />
             </div>
           </div>
         </figure>
@@ -73,7 +73,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
       <ul class="strip" role="list">
         <li v-for="s in strip" :key="s.slug">
           <RouterLink :to="`/dogodki/${s.slug}`" class="strip-card">
-            <img :src="img(s.image.src)" :width="s.image.w" :height="s.image.h" :alt="s.image.alt" loading="lazy" decoding="async" />
+            <img :src="img(s.image.src)" :srcset="srcset(s.image.src)" sizes="300px" :width="s.image.w" :height="s.image.h" :alt="s.image.alt" loading="lazy" decoding="async" />
             <span class="strip-cap">
               <span class="strip-cat">{{ s.category }}</span>
               <span class="strip-title">{{ s.title }}</span>
@@ -113,8 +113,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
     <section class="section pisarna">
       <div class="wrap pisarna-grid">
         <div class="pisarna-photos">
-          <img :src="img('pisarna-1.jpg')" width="1400" height="933" alt="Notranjost Pisarne z mizami in odrom" loading="lazy" decoding="async" />
-          <img :src="img('pisarna-2.jpg')" width="1400" height="933" alt="Šank v Pisarni" loading="lazy" decoding="async" />
+          <img :src="img('pisarna-1.jpg')" :srcset="srcset('pisarna-1.jpg')" sizes="(min-width: 960px) 32vw, 58vw" width="1400" height="933" alt="Notranjost Pisarne z mizami in odrom" loading="lazy" decoding="async" />
+          <img :src="img('pisarna-2.jpg')" :srcset="srcset('pisarna-2.jpg')" sizes="(min-width: 960px) 23vw, 42vw" width="1400" height="933" alt="Šank v Pisarni" loading="lazy" decoding="async" />
         </div>
         <div class="pisarna-copy">
           <span class="eyebrow">Pisarna</span>

@@ -3,6 +3,13 @@
 
 export const img = (path) => `${import.meta.env.BASE_URL}img/${path}`
 
+// Responsive WebP variants (public/img/w, made by the image-variants workflow) for photos in public/img.
+export const srcset = (path) => {
+  if (!/^[^/]+\.jpg$/.test(path)) return undefined
+  const stem = path.replace(/\.jpg$/, '')
+  return [480, 960, 1440].map((w) => `${import.meta.env.BASE_URL}img/w/${stem}-${w}.webp ${w}w`).join(', ')
+}
+
 export const series = [
   {
     slug: 'koncerti-v-pisarni',

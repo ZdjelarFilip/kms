@@ -5,7 +5,7 @@ import OpenStatus from '../components/OpenStatus.vue'
 import TicketCard from '../components/TicketCard.vue'
 import { contact, hours } from '../data/site.js'
 import { upcoming } from '../data/events.js'
-import { img } from '../data/series.js'
+import { img, srcset } from '../data/series.js'
 
 const atOffice = upcoming().filter((e) => e.place.startsWith('Pisarna')).slice(0, 2)
 
@@ -29,9 +29,9 @@ const uses = [
 
     <section class="photos-section">
       <div class="wrap photos">
-        <img :src="img('pisarna-1.jpg')" width="1400" height="933" alt="Pisarna od znotraj: mize, stoli in oder" fetchpriority="high" />
-        <img :src="img('pisarna-2.jpg')" width="1400" height="933" alt="Šank v Pisarni z napisom Pisarna" loading="lazy" decoding="async" />
-        <img :src="img('koncerti-pisarna.jpg')" width="1030" height="687" alt="Akustični koncert v Pisarni" loading="lazy" decoding="async" />
+        <img :src="img('pisarna-1.jpg')" :srcset="srcset('pisarna-1.jpg')" sizes="(min-width: 900px) 66vw, 100vw" width="1400" height="933" alt="Pisarna od znotraj: mize, stoli in oder" fetchpriority="high" />
+        <img :src="img('pisarna-2.jpg')" :srcset="srcset('pisarna-2.jpg')" sizes="(min-width: 900px) 33vw, 50vw" width="1400" height="933" alt="Šank v Pisarni z napisom Pisarna" loading="lazy" decoding="async" />
+        <img :src="img('koncerti-pisarna.jpg')" :srcset="srcset('koncerti-pisarna.jpg')" sizes="(min-width: 900px) 33vw, 50vw" width="1030" height="687" alt="Akustični koncert v Pisarni" loading="lazy" decoding="async" />
       </div>
     </section>
 

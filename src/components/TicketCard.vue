@@ -9,6 +9,8 @@ const props = defineProps({
   event: { type: Object, required: true },
   compact: { type: Boolean, default: false },
   calendar: { type: Boolean, default: false },
+  // Heading level of the title: a ticket in the hero sits before any h2, so it is no heading there.
+  titleTag: { type: String, default: 'h3' },
 })
 
 const d = computed(() => dateParts(props.event.date))
@@ -18,7 +20,7 @@ const d = computed(() => dateParts(props.event.date))
   <article class="ticket" :class="[`tone-${event.tone || 'paper'}`, { compact }]">
     <div class="main">
       <span class="cat">{{ event.category }}</span>
-      <h3 class="title">{{ event.title }}</h3>
+      <component :is="titleTag" class="title">{{ event.title }}</component>
       <p v-if="event.text && !compact" class="text">{{ event.text }}</p>
       <p class="where">
         <span class="num">{{ event.time }}</span>
@@ -72,6 +74,8 @@ const d = computed(() => dateParts(props.event.date))
 .cat { font-size: 13px; font-weight: 500; color: var(--fg-2); }
 
 .title {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 96;
   font-size: 22px;
   line-height: 1.15;
   letter-spacing: -0.01em;
