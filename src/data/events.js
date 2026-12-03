@@ -4,33 +4,25 @@
 
 export const categories = ['Vse', 'Glasba', 'Izobraževanje', 'Zabava', 'Kultura', 'Dobrodelnost']
 
-export const events = [
-  {
-    id: 'ctrl-create-delavnica',
-    title: 'Delavnica CTRL+CREATE',
-    date: '2026-11-30',
-    time: '16:00–20:00',
-    place: 'Pisarna, Vetrinjska 30',
-    category: 'Izobraževanje',
-    tone: 'red',
-    text: 'Mentor Blendor Sefaj pokaže, kako z AI-orodji narediš spletni prototip. Primerno tudi za začetnike.',
-  },
-  {
-    id: 'ctrl-create-rok',
-    title: 'Rok za oddajo na natečaj CTRL+CREATE',
-    date: '2026-12-14',
-    time: 'Zadnji dan oddaje',
-    place: 'Na spletu',
-    category: 'Izobraževanje',
-    tone: 'paper',
-    text: 'Oddaj prototip nove spletne strani KMŠ in se poteguj za 500 €.',
-  },
+// Enkratni prihajajoči dogodki (decembrski napovednik – dopolni po plakatu z Instagrama KMŠ, 1. 12. 2026).
+export const events = []
+
+// Pretekli dogodki 2026 (vir: Facebook KMŠ, dogodki – stanje 3. 12. 2026).
+export const past = [
+  { title: 'aFTeR 2026 | SK8 contest', date: '2026-11-20', place: 'Štuk', category: 'Zabava' },
+  { title: 'KMŠ Furež na Štuku', date: '2026-11-17', place: 'Štuk', category: 'Zabava' },
+  { title: 'Gusar party na Štuku', date: '2026-10-22', place: 'Štuk', category: 'Zabava' },
+  { title: 'Samo bedak kima – skejt, čevapi & rap', date: '2026-10-17', place: 'Ulica Pohorskega odreda 15', category: 'Glasba' },
+  { title: 'Študentska menjalnica', date: '2026-10-06', place: 'Pisarna, Vetrinjska 30', category: 'Dobrodelnost' },
+  { title: 'Otvoritev Pisarne z Lovro Mori Jazz Quintet', date: '2026-09-18', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'jazz-veceri' },
+  { title: 'KMŠ oder', date: '2026-06-27', place: 'Glavni trg', category: 'Glasba', series: 'kms-oder' },
+  { title: 'Pune ftrgan splav', date: '2026-06-12', place: 'Lent', category: 'Zabava' },
 ]
 
 export const weekly = [
   {
     id: 'torkova-predavanja',
-    title: 'Torkovo predavanje',
+    title: 'Torkovo predavanje v Pisarni',
     weekday: 2,
     when: 'Vsak torek',
     place: 'Pisarna, Vetrinjska 30',
@@ -45,7 +37,8 @@ export const weekly = [
     place: 'Pisarna, Vetrinjska 30',
     category: 'Glasba',
     tone: 'ink',
-    text: 'Mladi glasbeniki na odru v Pisarni.',
+    text: 'Mladi glasbeniki na malem odru v Pisarni.',
+    series: 'koncerti-v-pisarni',
   },
 ]
 

@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import TicketCard from '../components/TicketCard.vue'
 import AppIcon from '../components/AppIcon.vue'
-import { categories, upcoming } from '../data/events.js'
+import { categories, upcoming, past, formatDate } from '../data/events.js'
 import { series, img } from '../data/series.js'
 import { projects } from '../data/projects.js'
 
@@ -12,6 +12,9 @@ const all = upcoming()
 
 const shownEvents = computed(() =>
   active.value === 'Vse' ? all : all.filter((e) => e.category === active.value),
+)
+const shownPast = computed(() =>
+  active.value === 'Vse' ? past : past.filter((e) => e.category === active.value),
 )
 const shownSeries = computed(() =>
   active.value === 'Vse' ? series : series.filter((s) => s.category === active.value),
@@ -51,6 +54,24 @@ const shownSeries = computed(() =>
           V tej kategoriji trenutno ni napovedanih dogodkov.
           <button type="button" class="link" @click="active = 'Vse'">Prikaži vse</button>
         </p>
+      </div>
+    </section>
+
+    <section v-if="shownPast.length" class="section past-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Že bilo v 2026</h2>
+            <p>Da ne bo spet »ja nisem vedo, da je blo to« – prijavi se na novice.</p>
+          </div>
+        </div>
+        <ol class="past">
+          <li v-for="e in shownPast" :key="e.title + e.date">
+            <span class="past-date num">{{ formatDate(e.date) }}</span>
+            <component :is="e.series ? 'RouterLink' : 'span'" :to="e.series ? `/dogodki/${e.series}` : undefined" class="past-title">{{ e.title }}</component>
+            <span class="meta">{{ e.place }}</span>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -115,6 +136,24 @@ const shownSeries = computed(() =>
 .empty .link { background: none; border: 0; padding: 0; cursor: pointer; }
 
 .tinted { background: var(--raised); }
+.past-section { padding-top: 0; }
+.past { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.past li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 2px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.past .meta { grid-column: 2; }
+@media (min-width: 800px) {
+  .past li { grid-template-columns: 120px 1fr 260px; }
+  .past .meta { grid-column: auto; text-align: right; }
+}
+.past-date { font-size: 14px; color: var(--ink-2); }
+.past-title { font-family: var(--font-display); font-size: 19px; font-weight: 500; color: var(--ink); text-decoration: none; }
+a.past-title:hover { color: var(--red); }
 
 .series {
   list-style: none;
