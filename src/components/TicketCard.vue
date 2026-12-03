@@ -31,7 +31,7 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
       <p v-if="event.price && !compact" class="price">{{ event.price }}</p>
       <p class="where">
         <span class="num">{{ event.time }}<template v-if="event.end">–{{ event.end }}</template></span>
-        <span aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">·</span>
         <span>{{ event.place }}</span>
       </p>
       <button v-if="calendar && event.id" type="button" class="cal" @click="downloadIcs(event)">
@@ -57,6 +57,7 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
   --stub-fg: var(--red);
 
   position: relative;
+  container-type: inline-size;
   display: grid;
   grid-template-columns: 1fr var(--stub);
   min-height: 144px;
@@ -114,6 +115,12 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
   padding-top: 8px;
   font-size: 14px;
   color: var(--fg-2);
+}
+
+/* Narrow tickets (phones, the hero): time and place on their own lines instead of a dot left hanging at a wrap. */
+@container (max-width: 420px) {
+  .where { flex-direction: column; gap: 2px; }
+  .where .sep { display: none; }
 }
 
 .stub {

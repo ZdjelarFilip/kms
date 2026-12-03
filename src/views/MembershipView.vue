@@ -24,7 +24,7 @@ const highlights = [
   },
   {
     title: 'Članske cene vstopnic',
-    text: 'Na dogodkih KMŠ plačaš manj. Karta za aFTeR na Štuku je stala 8 € namesto 10 €, prijavnina za turnir Šnops² je 3 € namesto 5 €. Članske karte kupiš v Pisarni.',
+    text: 'Na dogodkih KMŠ plačaš manj. Karta za aFTeR na Štuku je stala 8 € namesto 10 €, prijavnina za turnir Šnops² je 3 € namesto 5 €. Članske karte kupiš v Pisarni.',
     note: 'Cene iz napovedi KMŠ na Instagramu, november 2026.',
     image: { src: 'publika.jpg', w: 1400, h: 825, alt: 'Množica na koncertu KMŠ' },
     to: '/dogodki',

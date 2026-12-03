@@ -14,12 +14,12 @@ export const events = [
   {
     id: 'kvackanje', title: 'Praznično kvačkanje', date: '2026-12-02', time: '17.00', end: '20.00', place: PISARNA, category: 'Kultura', tone: 'paper',
     text: 'Delavnica kvačkanja okraskov za smrečico. Vodi jo Julija iz Zwirka Studia, diplomirana oblikovalka tekstilij in oblačil. Predznanje ni potrebno, zraven kuhanček in domače dobrote.',
-    price: 'Vstopnina 5 €, plačilo v Pisarni. Mesta so omejena.',
+    price: 'Vstopnina 5 €, plačilo v Pisarni. Mesta so omejena.',
   },
   {
     id: 'snops', title: 'Šnops² – turnir v šnopsu', date: '2026-12-03', time: '16.00', end: '21.00', place: PISARNA, category: 'Zabava', tone: 'red',
     text: 'Najprej igre ena na ena, nato glavni del v dvojicah. Če prideš sam, soigralca najdeš na mestu. Za zmagovalce simbolične nagrade.',
-    price: 'Prijavnina 3 € za člane, 5 € za nečlane, vključena dva šilca šnopsa. Prijava samo v Pisarni.',
+    price: 'Prijavnina 3 € za člane, 5 € za nečlane, vključena dva šilca šnopsa. Prijava samo v Pisarni.',
   },
   {
     id: 'benjamin-king', title: 'Benjamin King Trio feat. Lenart De Boeck', date: '2026-12-04', time: '21.00', place: PISARNA, category: 'Glasba', tone: 'ink', series: 'jazz-veceri',

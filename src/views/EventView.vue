@@ -144,6 +144,10 @@ async function share() {
 .facts dd { margin: 0; font-size: 17px; line-height: 1.5; }
 .facts .link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 15px; }
 .cap::first-letter { text-transform: uppercase; }
+/* Phones: label above value, so the value gets the full width. */
+@media (max-width: 599px) {
+  .facts > div { grid-template-columns: 1fr; gap: 4px; }
+}
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 @media (max-width: 599px) { .actions .btn { flex: 1 1 100%; justify-content: center; } }
