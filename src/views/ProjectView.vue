@@ -23,7 +23,10 @@ const others = computed(() => projects.filter((x) => x.slug !== props.slug))
             <p v-for="(b, i) in p.body" :key="i">{{ b }}</p>
           </div>
           <div v-if="p.cta" class="cta">
-            <a :href="p.cta.url" target="_blank" rel="noopener" class="btn btn-primary">
+            <RouterLink v-if="p.cta.to" :to="p.cta.to" class="btn btn-primary">
+              {{ p.cta.label }} <AppIcon name="arrow-right" />
+            </RouterLink>
+            <a v-else :href="p.cta.url" target="_blank" rel="noopener" class="btn btn-primary">
               {{ p.cta.label }} <AppIcon name="arrow-up-right" />
             </a>
             <span class="meta">{{ p.cta.note }}</span>

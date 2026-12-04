@@ -28,9 +28,18 @@ watchEffect(() => {
 const isCapsLabel = (t) => t.length > 4 && t.length <= 40 && !/[.!?:]$/.test(t) && /\p{L}/u.test(t) && t === t.toLocaleUpperCase('sl')
 const sentenceCase = (t) => t.charAt(0) + t.slice(1).toLocaleLowerCase('sl')
 
+// Links in the old posts that pointed at pages now on this site (the text kept "TUKAJ" without its link).
+const INTERNAL = {
+  'ko-leta-niso-ovira-2-2': { match: 'Kviz je namreč dostopen tudi TUKAJ.', label: 'Reši kviz o staranju', to: '/projekti/medgeneracijska-pomoc/kviz' },
+}
+const internal = computed(() => INTERNAL[props.post] || null)
+
 const blocks = computed(() => {
   const out = []
-  for (const raw of story.value?.blocks || []) {
+  for (const src of story.value?.blocks || []) {
+    const raw = internal.value && src.text?.includes(internal.value.match)
+      ? { ...src, text: src.text.replace(internal.value.match, 'Kviz lahko rešiš tudi tukaj na strani.').trim() }
+      : src
     const b = raw.type === 'p' && isCapsLabel(raw.text) ? { type: 'h', text: sentenceCase(raw.text) } : raw
     if (b.type === 'li') {
       const last = out[out.length - 1]
@@ -79,6 +88,10 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
         <a :href="`https://www.klub-kms.si/${post}/`" target="_blank" rel="noopener" class="link">Preberi jo na klub-kms.si <AppIcon name="arrow-up-right" :size="16" /></a>
       </p>
       <div v-else class="loading" aria-busy="true"><span></span><span></span><span></span></div>
+
+      <RouterLink v-if="story && internal" :to="internal.to" class="btn btn-primary internal-cta">
+        {{ internal.label }} <AppIcon name="arrow-right" />
+      </RouterLink>
 
       <div v-if="gallery.length" class="gallery">
         <img v-for="ph in gallery" v-zoom :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 840px) 760px, calc(100vw - 32px)' : '(min-width: 840px) 374px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
@@ -161,4 +174,5 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .pg.next { text-align: right; }
 .pg-title { font-family: var(--font-display); font-size: var(--fs-title); font-weight: 500; }
 .pg:hover .pg-title { color: var(--red); }
+.internal-cta { margin-top: 28px; }
 </style>

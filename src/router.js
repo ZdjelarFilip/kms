@@ -6,6 +6,7 @@ const routes = [
   { path: '/dogodki', name: 'events', component: () => import('./views/EventsView.vue'), meta: { title: 'Dogodki in projekti', description: 'Decembrski napovednik KMŠ, serije dogodkov od Ftrgatve do KMŠ ODRA in dolgoročni projekti kluba.' } },
   { path: '/dogodek/:id', name: 'event', component: () => import('./views/EventView.vue'), props: true, meta: { title: 'Dogodki' } },
   { path: '/dogodki/:slug', name: 'series', component: () => import('./views/SeriesView.vue'), props: true, meta: { title: 'Dogodki' } },
+  { path: '/projekti/medgeneracijska-pomoc/kviz', name: 'quiz', component: () => import('./views/QuizView.vue'), meta: { title: 'Kviz o staranju', description: 'Osem trditev o starejših in staranju iz projekta Medgeneracijska (po)moč. Preveri, katere držijo.' } },
   { path: '/projekti/:slug/:post', name: 'story', component: () => import('./views/StoryView.vue'), props: true, meta: { title: 'Projekti' } },
   { path: '/projekti/:slug', name: 'project', component: () => import('./views/ProjectView.vue'), props: true, meta: { title: 'Projekti' } },
   { path: '/novice', name: 'news', component: () => import('./views/NewsView.vue'), meta: { title: 'Novice', description: 'Razpisi, vabila na skupščino in novice Kluba mariborskih študentov.' } },

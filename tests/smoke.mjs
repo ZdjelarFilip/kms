@@ -67,6 +67,23 @@ await test('photo opens large and Escape closes it', async () => {
   expect(await desktop.locator('dialog.viewer[open]').count() === 0, 'viewer did not close')
 })
 
+await test('aging quiz: eight statements, explanation after each, score at the end', async () => {
+  await desktop.goto(`${base}/projekti/medgeneracijska-pomoc/kviz`, { waitUntil: 'networkidle' })
+  for (let i = 0; i < 8; i++) {
+    await desktop.locator('.choice', { hasText: /^\s*Ne drži\s*$/ }).click()
+    await desktop.locator('.feedback .why').waitFor()
+    await desktop.locator('.feedback .btn').click()
+  }
+  const score = (await desktop.locator('.score .big').textContent()).trim()
+  expect(score === '6', `expected 6 of 8 when every answer is "ne drži", got ${score}`)
+})
+
+await test('past event with photos shows them and credits the photographer', async () => {
+  await desktop.goto(`${base}/dogodek/after-2026`, { waitUntil: 'networkidle' })
+  expect(await desktop.locator('.photo-grid img').count() === 2, 'expected two photos')
+  expect(await desktop.locator('.credit a[href*="mg_sound_visuals"]').count() === 1, 'photographer credit missing')
+})
+
 await test('unknown address shows the not-found page', async () => {
   await desktop.goto(`${base}/ni-te-strani`, { waitUntil: 'networkidle' })
   expect((await desktop.locator('h1').first().textContent()).length > 0, 'no heading')
@@ -93,7 +110,7 @@ await test('phone: no page is wider than the screen', async () => {
 })
 
 // Accessibility: no serious or critical axe violations on the main pages.
-for (const path of ['/', '/dogodki', '/dogodek/benjamin-king', '/clanstvo', '/o-nas', '/sodeluj', '/pisarna', '/kontakt', '/novice']) {
+for (const path of ['/', '/dogodki', '/dogodek/benjamin-king', '/dogodek/after-2026', '/projekti/medgeneracijska-pomoc/kviz', '/clanstvo', '/o-nas', '/sodeluj', '/pisarna', '/kontakt', '/novice']) {
   await test(`axe ${path}`, async () => {
     await desktop.goto(`${base}${path}`, { waitUntil: 'networkidle' })
     await desktop.addScriptTag({ content: axeSource })

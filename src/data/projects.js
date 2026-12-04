@@ -58,7 +58,7 @@ export const projects = [
       { title: 'Ko leta niso ovira', date: '2021-04-27', post: 'ko-leta-niso-ovira' },
       { title: 'Solidarnostni projekt', date: '2021-02-13', post: 'solidarnostni-projekt' },
     ],
-    cta: { label: 'Reši kviz o staranju', url: 'https://www.klub-kms.si/kviz-stereotipi-o-starostnikih/', note: 'Kviz je na obstoječi strani kluba' },
+    cta: { label: 'Reši kviz o staranju', to: '/projekti/medgeneracijska-pomoc/kviz', note: 'Osem trditev, dve minuti' },
   },
   {
     slug: 'za-medije',
