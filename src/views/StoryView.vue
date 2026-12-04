@@ -1,6 +1,6 @@
 <script setup>
 // One story of a long-running project (S KMŠ po svetu, Naše tajne …), moved over from klub-kms.si.
-import { computed, ref, watchEffect } from 'vue'
+import { computed, ref } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
 import { findProject } from '../data/projects.js'
 import { formatDate } from '../data/events.js'
@@ -18,10 +18,6 @@ const entry = computed(() => (index.value >= 0 ? project.value.entries[index.val
 const stories = ref(null)
 import('../data/stories.json').then((m) => { stories.value = m.default })
 const story = computed(() => stories.value?.[props.post] || null)
-
-watchEffect(() => {
-  if (entry.value) document.title = `${entry.value.title} – ${project.value.title} – KMŠ`
-})
 
 // The old posts mark sections with short paragraphs in capitals (POTOVANJE, BIVANJE):
 // those become headings in sentence case. Consecutive list items become one list.

@@ -1,6 +1,6 @@
 <script setup>
 // One event: everything a ticket holds, plus calendar, map and sharing. Reached by tapping a ticket.
-import { computed, ref, watchEffect } from 'vue'
+import { computed, ref } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
 import TicketCard from '../components/TicketCard.vue'
 import PhotoCredit from '../components/PhotoCredit.vue'
@@ -26,10 +26,6 @@ const mapUrl = computed(() => {
   const place = event.value?.place || ''
   if (/Vetrinjska/.test(place)) return contact.mapUrl
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place}, Maribor`)}`
-})
-
-watchEffect(() => {
-  if (event.value) document.title = `${event.value.title} – KMŠ`
 })
 
 // Share sheet on phones, copy the link elsewhere.

@@ -93,6 +93,14 @@ await test('past event with photos shows them and credits the photographer', asy
   expect(await desktop.locator('.credit a[href*="mg_sound_visuals"]').count() === 1, 'photographer credit missing')
 })
 
+await test('a shared event link carries that event in its preview tags (before any JavaScript runs)', async () => {
+  const html = await (await fetch(`${base}/dogodek/after-2026`)).text()
+  expect(html.includes('<title>aFTeR 2026 | SK8 contest – KMŠ</title>'), 'page title not prerendered')
+  expect(/<meta property="og:image" content="[^"]+after-sk8-2\.jpg"/.test(html), 'preview image is not the event photo')
+  const map = await (await fetch(`${base}/sitemap.xml`)).text()
+  expect(map.includes('/projekti/medgeneracijska-pomoc/kviz'), 'sitemap misses the quiz')
+})
+
 await test('unknown address shows the not-found page', async () => {
   await desktop.goto(`${base}/ni-te-strani`, { waitUntil: 'networkidle' })
   expect((await desktop.locator('h1').first().textContent()).length > 0, 'no heading')

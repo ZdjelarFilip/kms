@@ -1,0 +1,36 @@
+name: Render event preview images
+
+# The ticket of every programme event as a 1200x630 link-preview image (public/img/og),
+# re-rendered whenever the programme changes.
+on:
+  push:
+    branches: [main]
+    paths: ['src/data/events.js', 'src/data/series.js', '.github/scripts/og-tickets.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: og-tickets
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node .github/scripts/og-tickets.mjs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/img/og
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Render event preview images"
+          git pull --rebase origin main
+          git push
