@@ -50,7 +50,7 @@ const anchors = [
         </div>
 
         <div class="bodies">
-          <section v-for="b in bodies" :key="b.id" :id="b.id" class="body" :class="{ lead: b.id === 'upravni-odbor' }">
+          <section v-for="b in bodies" :key="b.id" :id="b.id" class="body" :class="{ main: b.id === 'upravni-odbor' }">
             <header>
               <h3>{{ b.title }}</h3>
               <p>{{ b.text }}</p>
@@ -137,7 +137,7 @@ const anchors = [
 .bodies { display: grid; gap: 16px; }
 @media (min-width: 900px) {
   .bodies { grid-template-columns: 1fr 1fr; }
-  .body.lead { grid-row: span 2; }
+  .body.main { grid-row: span 2; }
 }
 .body {
   background: var(--card);
