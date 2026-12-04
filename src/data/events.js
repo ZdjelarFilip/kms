@@ -102,7 +102,35 @@ const WEEKDAYS = ['ned', 'pon', 'tor', 'sre', 'čet', 'pet', 'sob']
 export function dateParts(iso) {
   const [y, m, d] = iso.split('-').map(Number)
   const date = new Date(y, m - 1, d)
-  return { day: String(d), month: MONTHS[m - 1], weekday: WEEKDAYS[date.getDay()], year: y }
+  return { day: String(d), month: MONTHS[m - 1], weekday: WEEKDAYS[date.getDay()], year: y, rel: relativeDay(iso) }
+}
+
+const DAY = 86400000
+const isoToDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d) }
+function startOfToday() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()) }
+
+// »danes« / »jutri« for the next two days, otherwise null.
+export function relativeDay(iso) {
+  const diff = Math.round((isoToDate(iso) - startOfToday()) / DAY)
+  return diff === 0 ? 'danes' : diff === 1 ? 'jutri' : null
+}
+
+// Groups upcoming events by week (weeks start on Monday): this week, next week, later.
+export function byWeek(list) {
+  const today = startOfToday()
+  const monday = new Date(today.getTime() - ((today.getDay() + 6) % 7) * DAY)
+  const nextMonday = new Date(monday.getTime() + 7 * DAY)
+  const afterNext = new Date(monday.getTime() + 14 * DAY)
+  const groups = [
+    { id: 'ta-teden', label: 'Ta teden', items: [] },
+    { id: 'naslednji-teden', label: 'Naslednji teden', items: [] },
+    { id: 'pozneje', label: 'Pozneje', items: [] },
+  ]
+  for (const e of list) {
+    const d = isoToDate(e.date)
+    groups[d < nextMonday ? 0 : d < afterNext ? 1 : 2].items.push(e)
+  }
+  return groups.filter((g) => g.items.length)
 }
 
 export function formatDate(iso) {

@@ -13,6 +13,8 @@ const props = defineProps({
   titleTag: { type: String, default: 'h3' },
   // The whole ticket opens the event page (the title link stretches over the card).
   link: { type: Boolean, default: true },
+  // In lists: the description stops after two lines; the event page has all of it.
+  brief: { type: Boolean, default: false },
 })
 
 const d = computed(() => dateParts(props.event.date))
@@ -20,7 +22,7 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
 </script>
 
 <template>
-  <article class="ticket" :class="[`tone-${toneFor(event.category)}`, { compact, linked: to }]">
+  <article class="ticket" :class="[`tone-${toneFor(event.category)}`, { compact, brief, linked: to }]">
     <div class="main">
       <span class="cat">{{ event.category }}</span>
       <component :is="titleTag" class="title">
@@ -40,8 +42,8 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
         <AppIcon name="calendar" :size="16" /> Dodaj v koledar
       </button>
     </div>
-    <div class="stub" :aria-label="`${d.weekday}, ${d.day}. ${d.month}`">
-      <span class="wd">{{ d.weekday }}</span>
+    <div class="stub" :aria-label="`${d.rel ? d.rel + ', ' : ''}${d.weekday}, ${d.day}. ${d.month}`">
+      <span class="wd" :class="{ rel: d.rel }">{{ d.rel || d.weekday }}</span>
       <span class="day num">{{ d.day }}</span>
       <span class="mo">{{ d.month }}</span>
     </div>
@@ -107,6 +109,8 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
 .cal { position: relative; z-index: 1; }
 
 .text { font-size: var(--fs-small); line-height: 1.5; color: var(--fg-2); max-width: 32rem; }
+.brief .text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wd.rel { font-weight: 600; color: var(--fg); }
 .price { font-size: var(--fs-ui); line-height: 1.45; font-weight: 500; color: var(--fg); max-width: 32rem; }
 
 .where {

@@ -55,6 +55,22 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
       </div>
     </section>
 
+    <!-- Upcoming, right under the hero: the club's tickets are the first thing after the welcome -->
+    <section class="section upcoming-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Prihajajoči dogodki</h2>
+            <p>Kart ne bo neomejeno, pridi ponje pravočasno</p>
+          </div>
+          <RouterLink to="/dogodki" class="link head-link">Vsi dogodki <AppIcon name="arrow-right" :size="16" /></RouterLink>
+        </div>
+        <div class="tickets">
+          <TicketCard v-for="e in more" :key="e.id" :event="e" compact />
+        </div>
+      </div>
+    </section>
+
     <!-- What we do: photo strip of the series instead of an icon grid -->
     <section class="section strip-section" aria-labelledby="strip-title">
       <div class="wrap">
@@ -89,21 +105,6 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
       </div>
     </section>
 
-    <!-- Upcoming -->
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2>Prihajajoči dogodki</h2>
-            <p>Kart ne bo neomejeno, pridi ponje pravočasno</p>
-          </div>
-          <RouterLink to="/dogodki" class="link head-link">Vsi dogodki <AppIcon name="arrow-right" :size="16" /></RouterLink>
-        </div>
-        <div class="tickets">
-          <TicketCard v-for="e in more" :key="e.id" :event="e" />
-        </div>
-      </div>
-    </section>
 
     <!-- Pisarna -->
     <section class="section pisarna">
@@ -257,6 +258,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 .stat-label { font-size: var(--fs-small); color: var(--night-ink-2); max-width: 18ch; }
 
 /* Events */
+/* Same background as the strip below: one section gap between them, not two. */
+.upcoming-section { padding-bottom: 0; }
 .tickets { display: grid; gap: 16px; }
 @media (min-width: 800px) { .tickets { grid-template-columns: 1fr 1fr; } }
 .head-link { flex: none; }

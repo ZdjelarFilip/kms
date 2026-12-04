@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import TicketCard from '../components/TicketCard.vue'
 import AppIcon from '../components/AppIcon.vue'
-import { categories, upcoming, pastEvents, formatDate, toneFor } from '../data/events.js'
+import { categories, upcoming, pastEvents, formatDate, toneFor, byWeek } from '../data/events.js'
 import { series, img, srcset } from '../data/series.js'
 import { projects } from '../data/projects.js'
 
@@ -13,6 +13,7 @@ const all = upcoming()
 const shownEvents = computed(() =>
   active.value === 'Vse' ? all : all.filter((e) => e.category === active.value),
 )
+const groups = computed(() => byWeek(shownEvents.value))
 const past = pastEvents()
 const shownPast = computed(() =>
   active.value === 'Vse' ? past : past.filter((e) => e.category === active.value),
@@ -48,8 +49,14 @@ const shownSeries = computed(() =>
           </div>
         </div>
 
-        <div v-if="shownEvents.length" class="tickets">
-          <TicketCard v-for="e in shownEvents" :key="e.id" :event="e" calendar />
+        <!-- Grouped by week, so this week is on top and the list reads in steps, not one long run -->
+        <div v-if="shownEvents.length" class="weeks">
+          <section v-for="g in groups" :key="g.id" class="week" :aria-labelledby="`wk-${g.id}`">
+            <h3 :id="`wk-${g.id}`" class="week-title">{{ g.label }} <span class="week-count num">{{ g.items.length }}</span></h3>
+            <div class="tickets">
+              <TicketCard v-for="e in g.items" :key="e.id" :event="e" calendar brief />
+            </div>
+          </section>
         </div>
         <p v-else class="empty">
           V tej kategoriji trenutno ni napovedanih dogodkov.
@@ -132,6 +139,21 @@ const shownSeries = computed(() =>
 }
 .h { font-size: var(--fs-h2); }
 
+.weeks { display: grid; gap: 40px; }
+.week-title { display: flex; align-items: center; gap: 10px; font-size: var(--fs-title); margin-bottom: 16px; }
+.week-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--raised);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  color: var(--ink-2);
+}
 .tickets { display: grid; gap: 16px; }
 @media (min-width: 800px) { .tickets { grid-template-columns: 1fr 1fr; } }
 
