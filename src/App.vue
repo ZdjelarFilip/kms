@@ -1,6 +1,7 @@
 <script setup>
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import BackToTop from './components/BackToTop.vue'
 
 // Move focus to the main content, not just the scroll position.
 function skipToMain() {
@@ -21,6 +22,7 @@ function skipToMain() {
     </RouterView>
   </main>
   <SiteFooter />
+  <BackToTop />
 </template>
 
 <style scoped>

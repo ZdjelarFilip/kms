@@ -47,6 +47,10 @@ for (const size of sizes) {
     await page.click('.a11y-btn')
     await page.waitForTimeout(400)
     await page.screenshot({ path: `${out}/mobile-a11y-open.png` })
+    await page.goto(`${base}/dogodki`, { waitUntil: 'networkidle' })
+    await page.evaluate(() => window.scrollTo(0, 3000))
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: `${out}/mobile-scrolled.png` })
   }
   await ctx.close()
 }

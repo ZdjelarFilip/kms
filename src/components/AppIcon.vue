@@ -11,6 +11,7 @@ const ICONS = {
   'arrow-right': ['M5 12h14', 'm12 5 7 7-7 7'],
   'arrow-up-right': ['M7 7h10v10', 'M7 17 17 7'],
   'arrow-left': ['m12 19-7-7 7-7', 'M19 12H5'],
+  'arrow-up': ['m5 12 7-7 7 7', 'M12 19V5'],
   menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
   x: ['M18 6 6 18', 'm6 6 12 12'],
   accessibility: [
