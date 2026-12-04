@@ -7,7 +7,7 @@ const base = process.argv[2] || 'http://localhost:4173'
 const out = process.argv[3] || 'shots'
 fs.mkdirSync(out, { recursive: true })
 
-const routes = ['', 'dogodki', 'dogodki/kms-oder', 'projekti/medgeneracijska-pomoc', 'novice', 'novice/ctrl-create-natecaj', 'o-nas', 'clanstvo', 'sodeluj', 'pisarna', 'kontakt', 'dogodek/snops', 'dogodek/after-2026', 'projekti/s-kms-po-svetu/s-kms-po-svetu-miami']
+const routes = ['', 'dogodki', 'dogodki/kms-oder', 'projekti/medgeneracijska-pomoc', 'novice', 'novice/ctrl-create-natecaj', 'o-nas', 'clanstvo', 'sodeluj', 'pisarna', 'kontakt', 'dogodek/snops', 'dogodek/after-2026', 'projekti/s-kms-po-svetu/s-kms-po-svetu-miami', 'projekti/medgeneracijska-pomoc/kviz', 'dogodki/jazz-veceri']
 const sizes = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'laptop', width: 1280, height: 800, only: ['', 'dogodki'] },
@@ -51,6 +51,15 @@ for (const size of sizes) {
     await page.evaluate(() => window.scrollTo(0, 3000))
     await page.waitForTimeout(600)
     await page.screenshot({ path: `${out}/mobile-scrolled.png` })
+    // Membership check answered, and the quiz after one answer.
+    await page.goto(`${base}/clanstvo`, { waitUntil: 'networkidle' })
+    await page.locator('#pogoji select').selectOption('Ruše')
+    await page.locator('#pogoji label', { hasText: 'Fakulteta' }).click()
+    await page.locator('#pogoji').screenshot({ path: `${out}/mobile-eligibility.png` })
+    await page.goto(`${base}/projekti/medgeneracijska-pomoc/kviz`, { waitUntil: 'networkidle' })
+    await page.locator('.choice', { hasText: /^\s*Drži\s*$/ }).click()
+    await page.waitForTimeout(500)
+    await page.screenshot({ path: `${out}/mobile-quiz-answered.png`, fullPage: true })
     await page.goto(`${base}/pisarna`, { waitUntil: 'networkidle' })
     await page.click('img.zoomable')
     await page.waitForTimeout(500)
