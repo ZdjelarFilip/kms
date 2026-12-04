@@ -110,8 +110,9 @@ await test('installable app: manifest, and the programme opens offline after one
   await p.evaluate(() => navigator.serviceWorker.ready)
   await ctx.setOffline(true)
   await p.goto(`${base}/dogodki`)
-  expect(await p.locator('.ticket').count() > 0, 'no tickets on the programme offline')
-  expect(await p.locator('.offline').isVisible(), 'no offline notice')
+  const shown = await p.locator('.ticket').first().waitFor({ timeout: 10000 }).then(() => true, () => false)
+  expect(shown, `no tickets on the programme offline (page: ${(await p.locator('body').innerText()).slice(0, 120).replace(/\s+/g, ' ')})`)
+  await p.locator('.offline').waitFor({ timeout: 5000 })
   await ctx.close()
 })
 
