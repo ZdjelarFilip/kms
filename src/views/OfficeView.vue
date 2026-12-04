@@ -72,7 +72,7 @@ const uses = [
 </template>
 
 <style scoped>
-.photos-section { padding-top: 32px; }
+.photos-section { padding-top: 0; }
 .photos { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
 .photos img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-card); }
 .photos img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
