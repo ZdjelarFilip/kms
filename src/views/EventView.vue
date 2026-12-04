@@ -56,7 +56,7 @@ async function share() {
       <!-- The price stands in the facts below, so the ticket leaves it out. -->
       <TicketCard :event="{ ...event, price: null }" title-tag="h1" :link="false" class="hero-ticket" />
 
-      <p v-if="past" class="past-note">Ta dogodek je že mimo. Spodaj so naslednji.</p>
+      <p v-if="past" class="past-note"><AppIcon name="calendar" :size="18" /> Ta dogodek je že mimo. Spodaj so naslednji.</p>
 
       <dl class="facts">
         <div>
@@ -129,7 +129,19 @@ async function share() {
 .hero-ticket :deep(.title) { font-size: clamp(26px, 4.4vw, 38px); line-height: 1.08; }
 .hero-ticket :deep(.text) { font-size: 17px; max-width: none; }
 
-.past-note { margin-top: 20px; font-weight: 500; color: var(--ink-2); }
+/* Same 32px step under the ticket as the facts below it; a quiet notice, not a loose line of text. */
+.past-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  padding: 14px 18px;
+  border-radius: var(--r-ctl);
+  background: var(--raised);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.past-note :deep(svg) { flex: none; color: var(--ink-3); }
 
 .facts { display: grid; gap: 0; margin: 32px 0 0; border-top: 1px solid var(--line); }
 .facts > div {
