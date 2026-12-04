@@ -13,7 +13,7 @@ const src = `${import.meta.env.BASE_URL}img/logo-mark.png`
 <style scoped>
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
 .mark { height: 38px; width: auto; }
-.name { font-size: 13px; line-height: 1.15; font-weight: 500; color: var(--ink-2); }
+.name { font-size: var(--fs-meta); line-height: 1.15; font-weight: 500; color: var(--ink-2); }
 @media (max-width: 479px) { .logo:not(.inverse) .name { display: none; } }
 .inverse { color: var(--night-ink); }
 .inverse .mark { height: 44px; }

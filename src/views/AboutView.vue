@@ -130,7 +130,7 @@ const anchors = [
   .values li:first-child { padding-left: 0; border-left: 0; }
 }
 .values h3 { font-size: var(--fs-h3); }
-.values p { color: var(--ink-2); font-size: 15px; }
+.values p { color: var(--ink-2); font-size: var(--fs-small); }
 
 .tinted { background: var(--raised); }
 
@@ -148,8 +148,8 @@ const anchors = [
   gap: 16px;
   align-content: start;
 }
-.body h3 { font-size: 26px; }
-.body header p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.body h3 { font-size: var(--fs-h3); }
+.body header p { color: var(--ink-2); font-size: var(--fs-small); margin-top: 4px; }
 
 .people { list-style: none; margin: 0; padding: 0; display: grid; }
 .person {
@@ -169,12 +169,12 @@ const anchors = [
   border-radius: 50%;
   background: var(--raised);
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--fs-ui);
   font-weight: 600;
 }
 .who { display: grid; }
 .name { font-weight: 500; }
-.role { font-size: 14px; color: var(--ink-3); }
+.role { font-size: var(--fs-ui); color: var(--ink-3); }
 .mail {
   display: grid;
   place-items: center;
@@ -212,7 +212,7 @@ const anchors = [
   gap: 10px;
   padding: 12px 0;
   min-height: 44px;
-  font-size: 15px;
+  font-size: var(--fs-small);
   color: var(--ink);
   text-decoration: none;
 }

@@ -74,7 +74,7 @@ const others = computed(() => projects.filter((x) => x.slug !== props.slug))
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  font-size: 14px;
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--ink-2);
   text-decoration: none;
@@ -87,7 +87,7 @@ h1 { font-size: var(--fs-h1); }
 .years { margin: 12px 0 20px; font-size: var(--fs-small); }
 .body { margin-top: 24px; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; width: fit-content; }
-.list-title { font-family: var(--font-ui); font-size: 14px; font-weight: 500; color: var(--ink-2); margin-bottom: 8px; }
+.list-title { font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); margin-bottom: 8px; }
 .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .entries li { border-bottom: 1px solid var(--line); }
 .entry {
@@ -102,7 +102,7 @@ h1 { font-size: var(--fs-h1); }
 }
 a.entry:hover .e-title { color: var(--red); }
 a.entry:hover .e-arrow { transform: translateX(3px); color: var(--red); }
-.e-title { font-family: var(--font-display); font-size: 19px; font-weight: 500; transition: color var(--t-fast) var(--ease); }
+.e-title { font-family: var(--font-display); font-size: var(--fs-title); font-weight: 500; transition: color var(--t-fast) var(--ease); }
 .e-end { display: inline-flex; align-items: center; gap: 10px; flex: none; }
 .e-arrow { color: var(--ink-3); align-self: center; transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .entries .meta { flex: none; }

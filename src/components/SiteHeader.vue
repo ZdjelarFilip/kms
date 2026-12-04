@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
   height: 36px;
   padding: 0 14px;
   border-radius: var(--r-pill);
-  font-size: 15px;
+  font-size: var(--fs-small);
   font-weight: 500;
   color: var(--ink-2);
   text-decoration: none;
@@ -152,7 +152,7 @@ onBeforeUnmount(() => {
   min-height: 56px;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: var(--fs-h3);
   font-weight: 500;
   text-decoration: none;
   color: var(--ink);

@@ -163,7 +163,7 @@ const openFaq = ref(0)
 }
 @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
 .steps li { display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 1px solid var(--line-strong); }
-.step-n { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.step-n { font-family: var(--font-display); font-size: var(--fs-num); font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
 .steps h3 { font-size: var(--fs-h3); margin-top: 8px; }
 .steps p { color: var(--ink-2); }
 

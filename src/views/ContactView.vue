@@ -82,12 +82,12 @@ import { contact, hours, socials, partners } from '../data/site.js'
 }
 .tile svg { color: var(--ink-3); margin-bottom: 16px; }
 .tile:hover { border-color: var(--line-strong); }
-.label { font-size: 14px; color: var(--ink-3); }
-.value { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.label { font-size: var(--fs-ui); color: var(--ink-3); }
+.value { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 
 .lower { display: grid; gap: 40px; margin-top: 64px; }
 @media (min-width: 900px) { .lower { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
-.h3 { font-size: 22px; margin-bottom: 16px; }
+.h3 { font-size: var(--fs-h3); margin-bottom: 16px; }
 .hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 8px 24px; margin: 0; }
 .hours dt { color: var(--ink-2); }
 .hours dd { margin: 0; font-weight: 500; }

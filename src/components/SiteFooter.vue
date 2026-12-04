@@ -79,7 +79,7 @@ const year = new Date().getFullYear()
   padding-bottom: 48px;
   border-bottom: 1px solid rgba(239, 233, 222, 0.1);
 }
-.newsletter h2 { font-size: clamp(28px, 3.4vw, 40px); }
+.newsletter h2 { font-size: var(--fs-h2); }
 .newsletter p { color: var(--night-ink-2); margin-top: 8px; }
 @media (min-width: 900px) {
   .newsletter { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
@@ -98,8 +98,8 @@ const year = new Date().getFullYear()
 }
 
 /* One rhythm in every column: 24px lines, 6px between items, so the address, the hours and the links line up. */
-.col { display: grid; align-content: start; gap: 6px; font-size: 15px; line-height: 1.6; color: var(--night-ink-2); }
-.col h3 { font-family: var(--font-ui); font-size: 14px; font-weight: 500; line-height: 1.6; color: var(--night-ink); margin-bottom: 8px; }
+.col { display: grid; align-content: start; gap: 6px; font-size: var(--fs-small); line-height: 1.6; color: var(--night-ink-2); }
+.col h3 { font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: 500; line-height: 1.6; color: var(--night-ink); margin-bottom: 8px; }
 .col p { margin: 0; }
 
 .flink { color: var(--night-ink-2); text-decoration: none; transition: color var(--t-fast) var(--ease); width: fit-content; }
@@ -122,7 +122,7 @@ const year = new Date().getFullYear()
 }
 .social:hover { color: var(--night-ink); background: rgba(239, 233, 222, 0.06); }
 
-.small { font-size: 13px; color: var(--night-ink-2); }
+.small { font-size: var(--fs-meta); color: var(--night-ink-2); }
 
 .bottom {
   display: flex;
@@ -135,7 +135,7 @@ const year = new Date().getFullYear()
 .credits { display: grid; gap: 2px; }
 .credits p { margin: 0; }
 @media (min-width: 900px) { .credits { text-align: right; } }
-.partners { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--night-ink-2); }
+.partners { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: var(--fs-ui); color: var(--night-ink-2); }
 .partners span { color: var(--night-ink); font-weight: 500; }
 .partners a { color: var(--night-ink-2); text-decoration: none; }
 .partners a:hover { color: var(--night-ink); }

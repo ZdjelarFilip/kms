@@ -81,12 +81,12 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
 
 .main { display: grid; align-content: start; gap: 8px; padding: 20px 20px 20px 24px; min-width: 0; }
 
-.cat { font-size: 13px; font-weight: 500; color: var(--fg-2); }
+.cat { font-size: var(--fs-meta); font-weight: 500; color: var(--fg-2); }
 
 .title {
   font-family: var(--font-display);
   font-variation-settings: 'opsz' 96;
-  font-size: 22px;
+  font-size: var(--fs-h3);
   line-height: 1.15;
   letter-spacing: -0.01em;
   font-weight: 500;
@@ -106,8 +106,8 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
 .linked:active { transform: scale(0.99); }
 .cal { position: relative; z-index: 1; }
 
-.text { font-size: 15px; line-height: 1.5; color: var(--fg-2); max-width: 32rem; }
-.price { font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--fg); max-width: 32rem; }
+.text { font-size: var(--fs-small); line-height: 1.5; color: var(--fg-2); max-width: 32rem; }
+.price { font-size: var(--fs-ui); line-height: 1.45; font-weight: 500; color: var(--fg); max-width: 32rem; }
 
 .where {
   display: flex;
@@ -115,7 +115,7 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
   gap: 6px;
   margin-top: auto;
   padding-top: 8px;
-  font-size: 14px;
+  font-size: var(--fs-ui);
   color: var(--fg-2);
 }
 
@@ -134,11 +134,11 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
   color: var(--stub-fg);
   padding: 16px 8px;
 }
-.wd, .mo { font-size: 13px; font-weight: 500; }
+.wd, .mo { font-size: var(--fs-meta); font-weight: 500; }
 .wd { color: var(--fg-2); }
 .day {
   font-family: var(--font-display);
-  font-size: 40px;
+  font-size: var(--fs-num);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -156,7 +156,7 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
   border: 1px solid var(--perf);
   background: transparent;
   color: var(--fg);
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 500;
   cursor: pointer;
   transition: background-color var(--t-fast) var(--ease);
@@ -164,6 +164,6 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
 .cal:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); }
 @media (max-width: 999px) { .cal { min-height: 44px; } }
 .compact { min-height: 120px; }
-.compact .title { font-size: 19px; }
-.compact .day { font-size: 34px; }
+.compact .title { font-size: var(--fs-title); }
+.compact .day { font-size: var(--fs-num-s); }
 </style>

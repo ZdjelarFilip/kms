@@ -80,7 +80,7 @@ form { display: grid; gap: 12px; }
 .row .input { flex: 1 1 220px; }
 .row .btn { flex: 0 0 auto; }
 .btn:disabled { opacity: 0.7; cursor: progress; }
-.err { font-size: 13px; color: var(--err); }
+.err { font-size: var(--fs-meta); color: var(--err); }
 .err a { color: inherit; }
 .done { display: flex; gap: 10px; align-items: flex-start; color: var(--ok); }
 .done p { color: var(--ink); }

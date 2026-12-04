@@ -64,8 +64,8 @@ const rest = computed(() => shown.value.slice(1))
 }
 @media (min-width: 900px) { .featured { padding: 48px; } }
 .featured:hover { border-color: var(--line-strong); }
-.featured h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; max-width: 22ch; }
-.featured p { color: var(--ink-2); font-size: 18px; max-width: 40rem; }
+.featured h2 { font-size: var(--fs-h2); letter-spacing: -0.02em; max-width: 22ch; }
+.featured p { color: var(--ink-2); font-size: var(--fs-lead); max-width: 40rem; }
 
 .list { display: grid; border-top: 1px solid var(--line); }
 @media (min-width: 900px) { .list { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
@@ -77,7 +77,7 @@ const rest = computed(() => shown.value.slice(1))
   text-decoration: none;
   color: var(--ink);
 }
-.item h3 { font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; transition: color var(--t-fast) var(--ease); }
+.item h3 { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.01em; transition: color var(--t-fast) var(--ease); }
 .item p { color: var(--ink-2); }
 .item:hover h3 { color: var(--red); }
 </style>

@@ -93,7 +93,7 @@ onBeforeUnmount(() => {
 @media (max-width: 599px) {
   .panel { position: fixed; top: calc(var(--header-h) + 8px); left: 16px; right: 16px; width: auto; }
 }
-.title { font-size: 13px; font-weight: 500; color: var(--ink-3); padding: 8px 10px 4px; }
+.title { font-size: var(--fs-meta); font-weight: 500; color: var(--ink-3); padding: 8px 10px 4px; }
 .opt {
   display: flex;
   align-items: center;
@@ -104,7 +104,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: var(--r-ctl);
   background: transparent;
-  font-size: 15px;
+  font-size: var(--fs-small);
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-top: 1px solid var(--line);
   background: transparent;
-  font-size: 14px;
+  font-size: var(--fs-ui);
   color: var(--ink-2);
   cursor: pointer;
 }

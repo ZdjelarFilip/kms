@@ -118,7 +118,7 @@ async function share() {
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  font-size: 14px;
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--ink-2);
   text-decoration: none;
@@ -126,8 +126,8 @@ async function share() {
 }
 .back:hover { color: var(--ink); }
 
-.hero-ticket :deep(.title) { font-size: clamp(26px, 4.4vw, 38px); line-height: 1.08; }
-.hero-ticket :deep(.text) { font-size: 17px; max-width: none; }
+.hero-ticket :deep(.title) { font-size: var(--fs-h2); line-height: 1.08; }
+.hero-ticket :deep(.text) { font-size: var(--fs-body); max-width: none; }
 
 /* Same 32px step under the ticket as the facts below it; a quiet notice, not a loose line of text. */
 .past-note {
@@ -151,10 +151,10 @@ async function share() {
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
-.facts dt { display: inline-flex; align-items: flex-start; gap: 8px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.facts dt { display: inline-flex; align-items: flex-start; gap: 8px; font-size: var(--fs-small); font-weight: 500; color: var(--ink-2); }
 .facts dt :deep(svg) { margin-top: 2px; flex: none; }
-.facts dd { margin: 0; font-size: 17px; line-height: 1.5; }
-.facts .link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 15px; }
+.facts dd { margin: 0; font-size: var(--fs-body); line-height: 1.5; }
+.facts .link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: var(--fs-small); }
 .cap::first-letter { text-transform: uppercase; }
 /* Phones: label above value, so the value gets the full width. */
 @media (max-width: 599px) {
@@ -163,7 +163,7 @@ async function share() {
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 @media (max-width: 599px) { .actions .btn { flex: 1 1 100%; justify-content: center; } }
-.hint { margin-top: 16px; font-size: 15px; color: var(--ink-2); }
+.hint { margin-top: 16px; font-size: var(--fs-small); color: var(--ink-2); }
 
 .more { margin-top: 64px; }
 .more h2 { font-size: var(--fs-h3); margin-bottom: 16px; }

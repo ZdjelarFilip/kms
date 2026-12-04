@@ -14,7 +14,7 @@
 
 <style scoped>
 .nf { display: grid; gap: 16px; justify-items: start; min-height: 50vh; align-content: center; }
-.code { font-family: var(--font-display); font-size: 96px; font-weight: 600; color: var(--red); line-height: 1; letter-spacing: -0.03em; }
-h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.03em; }
+.code { font-family: var(--font-display); font-size: var(--fs-hero); font-weight: 600; color: var(--red); line-height: 1; letter-spacing: -0.03em; }
+h1 { font-size: var(--fs-h1); letter-spacing: -0.03em; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 </style>

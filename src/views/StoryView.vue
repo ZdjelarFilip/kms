@@ -120,21 +120,21 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  font-size: 14px;
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--ink-2);
   text-decoration: none;
   margin-bottom: 16px;
 }
 .back:hover { color: var(--ink); }
-h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1.06; margin: 12px 0 32px; }
+h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin: 12px 0 32px; }
 
 .cover { margin: 0 0 40px; }
 .cover img, .gallery img { width: 100%; height: auto; border-radius: var(--r-card); background: var(--raised); }
 .cover img { aspect-ratio: auto; max-height: 70vh; object-fit: cover; }
 
 .body { max-width: none; }
-.body h2 { font-size: 24px; margin: 40px 0 12px; }
+.body h2 { font-size: var(--fs-h3); margin: 40px 0 12px; }
 .body ul { padding-left: 1.2em; }
 .body blockquote { margin: 24px 0; padding-left: 20px; border-left: 3px solid var(--red); color: var(--ink-2); font-style: italic; }
 
@@ -159,6 +159,6 @@ h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1.
 }
 .pg { display: grid; gap: 2px; min-height: 44px; text-decoration: none; color: var(--ink); }
 .pg.next { text-align: right; }
-.pg-title { font-family: var(--font-display); font-size: 18px; font-weight: 500; }
+.pg-title { font-family: var(--font-display); font-size: var(--fs-title); font-weight: 500; }
 .pg:hover .pg-title { color: var(--red); }
 </style>

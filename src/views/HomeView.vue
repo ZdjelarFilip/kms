@@ -174,7 +174,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   letter-spacing: -0.03em;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); }
 .badge {
   display: inline-flex;
   align-items: center;
@@ -183,7 +183,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--red) 10%, transparent);
   color: var(--red);
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 600;
 }
 
@@ -227,8 +227,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   padding: 48px 18px 18px;
   background: linear-gradient(180deg, transparent, rgba(31, 27, 22, 0.85));
 }
-.strip-cat { font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.78); }
-.strip-title { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.strip-cat { font-size: var(--fs-meta); font-weight: 500; color: rgba(255, 255, 255, 0.78); }
+.strip-title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.01em; }
 
 /* Stats */
 .stats { background: var(--night); color: var(--night-ink); }
@@ -241,7 +241,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 }
 .stat-value {
   font-family: var(--font-display);
-  font-size: clamp(32px, 7.5vw, 96px);
+  font-size: var(--fs-stat);
   line-height: 0.95;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -252,10 +252,9 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   .stats-grid { grid-template-columns: 1fr; }
   .stat { grid-template-columns: 136px 1fr; align-items: baseline; gap: 12px; padding: 20px 0; }
   .stat + .stat { border-left: 0; border-top: 1px solid rgba(239, 233, 222, 0.12); padding-left: 0; }
-  .stat-value { font-size: 34px; white-space: nowrap; }
+  .stat-value { font-size: var(--fs-num-s); white-space: nowrap; }
 }
-.stat-label { font-size: 14px; color: var(--night-ink-2); max-width: 18ch; }
-@media (min-width: 900px) { .stat-label { font-size: 16px; } }
+.stat-label { font-size: var(--fs-small); color: var(--night-ink-2); max-width: 18ch; }
 
 /* Events */
 .tickets { display: grid; gap: 16px; }

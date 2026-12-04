@@ -91,11 +91,11 @@ const uses = [
 .split { display: grid; gap: 40px; }
 @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } }
 .visit { display: grid; gap: 20px; justify-items: start; }
-.addr { font-size: 20px; line-height: 1.4; }
+.addr { font-size: var(--fs-h3); line-height: 1.4; }
 .hours { display: grid; grid-template-columns: auto auto; gap: 6px 24px; margin: 0; }
 .hours dt { color: var(--ink-2); }
 .hours dd { margin: 0; font-weight: 500; }
 .hours dt, .hours dd { white-space: nowrap; }
 .soon { display: grid; gap: 12px; }
-.soon h3 { font-family: var(--font-ui); font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.soon h3 { font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); }
 </style>

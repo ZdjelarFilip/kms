@@ -179,15 +179,15 @@ function reset() {
 .block { display: grid; gap: 16px; align-content: start; padding: 32px; border-radius: var(--r-panel); }
 .areas { font-size: var(--fs-small); color: var(--ink-2); line-height: 1.6; padding-top: 16px; border-top: 1px solid var(--line); }
 .areas-label { display: block; font-size: var(--fs-meta); font-weight: 500; color: var(--ink-3); margin-bottom: 4px; }
-.block h2 { font-size: 30px; }
+.block h2 { font-size: var(--fs-h3); }
 .block p { color: var(--ink-2); }
 .block .btn { justify-self: start; margin-top: 8px; white-space: normal; text-align: left; }
 
 .tinted { background: var(--raised); }
 .split { display: grid; gap: 32px; }
 @media (min-width: 960px) { .split { grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; } }
-.h2 { font-size: clamp(32px, 4.6vw, 48px); letter-spacing: -0.03em; }
-.sub { color: var(--ink-2); margin-top: 16px; max-width: 30rem; font-size: 17px; }
+.h2 { font-size: var(--fs-h2); letter-spacing: -0.03em; }
+.sub { color: var(--ink-2); margin-top: 16px; max-width: 30rem; font-size: var(--fs-body); }
 
 .form-card { padding: 24px; border-radius: var(--r-panel); }
 @media (min-width: 700px) { .form-card { padding: 32px; } }
@@ -197,7 +197,7 @@ function reset() {
 .opt { color: var(--ink-3); font-weight: 400; }
 
 .topics { border: 0; padding: 0; margin: 0; }
-.topics legend { font-size: 14px; font-weight: 500; margin-bottom: 8px; padding: 0; }
+.topics legend { font-size: var(--fs-ui); font-weight: 500; margin-bottom: 8px; padding: 0; }
 .topic { cursor: pointer; }
 .topic .chip { display: inline-flex; align-items: center; }
 .topic input:focus-visible + .chip { outline: 2px solid var(--red); outline-offset: 2px; }
@@ -217,6 +217,6 @@ function reset() {
   background: var(--raised);
   color: var(--ok);
 }
-.sent h3 { font-size: 26px; }
+.sent h3 { font-size: var(--fs-h3); }
 .sent p { color: var(--ink-2); }
 </style>
