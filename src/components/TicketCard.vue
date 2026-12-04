@@ -1,6 +1,6 @@
 <script setup>
 // Signature: every event is a paper ticket with a perforated date stub.
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { dateParts, toneFor } from '../data/events.js'
 import { downloadIcs } from '../lib/ics.js'
 import AppIcon from './AppIcon.vue'
@@ -18,11 +18,22 @@ const props = defineProps({
 })
 
 const d = computed(() => dateParts(props.event.date))
+
+// »Dodaj v koledar« punches the ticket like a conductor would: a hole appears in the stub
+// and the button says it is done. The .ics file downloads at the same moment.
+const punched = ref(false)
+let punchTimer
+function addToCalendar() {
+  downloadIcs(props.event)
+  punched.value = true
+  clearTimeout(punchTimer)
+  punchTimer = setTimeout(() => { punched.value = false }, 2600)
+}
 const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.event.id}` : null))
 </script>
 
 <template>
-  <article class="ticket" :class="[`tone-${toneFor(event.category)}`, { compact, brief, linked: to }]">
+  <article class="ticket" :class="[`tone-${toneFor(event.category)}`, { compact, brief, linked: to, punched }]">
     <div class="main">
       <span class="cat">{{ event.category }}</span>
       <component :is="titleTag" class="title">
@@ -38,8 +49,9 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
         </template>
         <span>{{ event.place }}</span>
       </p>
-      <button v-if="calendar && event.id" type="button" class="cal" @click="downloadIcs(event)">
-        <AppIcon name="calendar" :size="16" /> Dodaj v koledar
+      <button v-if="calendar && event.id" type="button" class="cal" @click="addToCalendar">
+        <AppIcon :name="punched ? 'check' : 'calendar'" :size="16" />
+        <span aria-live="polite">{{ punched ? 'V koledarju' : 'Dodaj v koledar' }}</span>
       </button>
     </div>
     <div class="stub" :aria-label="`${d.rel ? d.rel + ', ' : ''}${d.weekday}, ${d.day}. ${d.month}`">
@@ -128,6 +140,32 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
   .where { flex-direction: column; gap: 2px; }
   .where .sep { display: none; }
 }
+
+/* The punch: a hole bites into the stub above the date (stays inside the ticket's mask). */
+.stub { position: relative; }
+.stub::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  transform: scale(0);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.punched .stub::before { transform: scale(1); }
+.punched .day { animation: punch-day 420ms var(--ease); }
+@keyframes punch-day { 30% { transform: scale(0.9) rotate(-4deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .stub::before { transition: none; }
+  .punched .day { animation: none; }
+}
+:global(.a11y-still) .stub::before { transition: none; }
+:global(.a11y-still) .punched .day { animation: none; }
 
 .stub {
   display: grid;
