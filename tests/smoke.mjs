@@ -108,10 +108,16 @@ await test('installable app: manifest, and the programme opens offline after one
   const manifest = await (await fetch(`${base}/manifest.webmanifest`)).json()
   expect(manifest.icons?.some((i) => i.purpose === 'maskable'), 'manifest has no maskable icon')
   await p.evaluate(() => navigator.serviceWorker.ready)
+  const cached = await p.evaluate(async () => {
+    const keys = await caches.keys()
+    const main = keys.find((k) => k.startsWith('kms-') && k !== 'kms-runtime')
+    return { keys, n: main ? (await (await caches.open(main)).keys()).length : 0, programme: !!(await caches.match('/dogodki')) }
+  })
+  expect(cached.programme, `programme not precached: ${JSON.stringify(cached)}`)
   await ctx.setOffline(true)
-  await p.goto(`${base}/dogodki`)
+  const res = await p.goto(`${base}/dogodki`).catch((e) => e.message)
   const shown = await p.locator('.ticket').first().waitFor({ timeout: 10000 }).then(() => true, () => false)
-  expect(shown, `no tickets on the programme offline (page: ${(await p.locator('body').innerText()).slice(0, 120).replace(/\s+/g, ' ')})`)
+  expect(shown, `no tickets offline: goto=${typeof res === 'string' ? res.slice(0, 80) : res?.status()} fromSW=${typeof res === 'string' ? '' : res?.fromServiceWorker()} html=${(await p.content()).slice(0, 160).replace(/\s+/g, ' ')}`)
   await p.locator('.offline').waitFor({ timeout: 5000 })
   await ctx.close()
 })
