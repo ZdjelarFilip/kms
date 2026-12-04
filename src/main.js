@@ -3,6 +3,7 @@ import App from './App.vue'
 import router from './router.js'
 import './styles/main.css'
 import { apply as applyA11y } from './lib/a11y.js'
+import { zoom } from './lib/zoom.js'
 
 applyA11y()
 
@@ -11,4 +12,10 @@ if (window.location.hash.startsWith('#/')) {
   window.history.replaceState(null, '', window.location.hash.slice(1))
 }
 
-createApp(App).use(router).mount('#app')
+createApp(App).use(router).directive('zoom', zoom).mount('#app')
+
+// Links that open a new tab say so to screen readers (the ↗ arrow says it to everyone else).
+const markNewTabLinks = () =>
+  document.querySelectorAll('a[target="_blank"]:not([aria-describedby])').forEach((a) => a.setAttribute('aria-describedby', 'new-tab-note'))
+new MutationObserver(markNewTabLinks).observe(document.getElementById('app'), { childList: true, subtree: true })
+markNewTabLinks()

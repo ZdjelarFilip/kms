@@ -43,10 +43,11 @@ const others = computed(() => series.filter((s) => s.slug !== props.slug).slice(
         </ul>
       </div>
 
-      <div v-if="item.gallery?.length" class="wrap gallery">
+      <div v-if="item.gallery?.length" class="wrap gallery" data-gallery>
         <img
           v-for="g in item.gallery"
           :key="g.src"
+          v-zoom
           :src="img(g.src)" :srcset="srcset(g.src)" sizes="(min-width: 900px) 33vw, 100vw"
           :width="g.w"
           :height="g.h"

@@ -2,6 +2,7 @@
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import BackToTop from './components/BackToTop.vue'
+import PhotoViewer from './components/PhotoViewer.vue'
 
 // Move focus to the main content, not just the scroll position.
 function skipToMain() {
@@ -23,6 +24,8 @@ function skipToMain() {
   </main>
   <SiteFooter />
   <BackToTop />
+  <PhotoViewer />
+  <span id="new-tab-note" hidden>Odpre se v novem zavihku.</span>
 </template>
 
 <style scoped>

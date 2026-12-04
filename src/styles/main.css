@@ -310,3 +310,8 @@ html.a11y-still *::after {
   animation-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* Photos that open large (v-zoom): a zoom cursor and a visible focus ring. */
+img.zoomable { cursor: zoom-in; transition: opacity var(--t-fast) var(--ease); }
+img.zoomable:hover { opacity: 0.92; }
+img.zoomable:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }

@@ -51,6 +51,11 @@ for (const size of sizes) {
     await page.evaluate(() => window.scrollTo(0, 3000))
     await page.waitForTimeout(600)
     await page.screenshot({ path: `${out}/mobile-scrolled.png` })
+    await page.goto(`${base}/pisarna`, { waitUntil: 'networkidle' })
+    await page.click('img.zoomable')
+    await page.waitForTimeout(500)
+    await page.screenshot({ path: `${out}/mobile-photo-viewer.png` })
+    await page.keyboard.press('Escape')
   }
   await ctx.close()
 }

@@ -27,10 +27,10 @@ const uses = [
     </PageHeader>
 
     <section class="photos-section">
-      <div class="wrap photos">
-        <img :src="img('pisarna-1.jpg')" :srcset="srcset('pisarna-1.jpg')" sizes="(min-width: 900px) 66vw, 100vw" width="1400" height="933" alt="Pisarna od znotraj: mize, stoli in oder" fetchpriority="high" />
-        <img :src="img('pisarna-2.jpg')" :srcset="srcset('pisarna-2.jpg')" sizes="(min-width: 900px) 33vw, 50vw" width="1400" height="933" alt="Šank v Pisarni z napisom Pisarna" loading="lazy" decoding="async" />
-        <img :src="img('koncerti-pisarna.jpg')" :srcset="srcset('koncerti-pisarna.jpg')" sizes="(min-width: 900px) 33vw, 50vw" width="1030" height="687" alt="Akustični koncert v Pisarni" loading="lazy" decoding="async" />
+      <div class="wrap photos" data-gallery>
+        <img v-zoom :src="img('pisarna-1.jpg')" :srcset="srcset('pisarna-1.jpg')" sizes="(min-width: 900px) 66vw, 100vw" width="1400" height="933" alt="Pisarna od znotraj: mize, stoli in oder" fetchpriority="high" />
+        <img v-zoom :src="img('pisarna-2.jpg')" :srcset="srcset('pisarna-2.jpg')" sizes="(min-width: 900px) 33vw, 50vw" width="1400" height="933" alt="Šank v Pisarni z napisom Pisarna" loading="lazy" decoding="async" />
+        <img v-zoom :src="img('koncerti-pisarna.jpg')" :srcset="srcset('koncerti-pisarna.jpg')" sizes="(min-width: 900px) 33vw, 50vw" width="1030" height="687" alt="Akustični koncert v Pisarni" loading="lazy" decoding="async" />
       </div>
     </section>
 

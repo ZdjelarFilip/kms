@@ -56,14 +56,14 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
 </script>
 
 <template>
-  <article v-if="entry" class="section">
+  <article v-if="entry" class="section" data-gallery>
     <div class="wrap narrow">
       <RouterLink :to="`/projekti/${project.slug}`" class="back"><AppIcon name="arrow-left" :size="16" /> {{ project.title }}</RouterLink>
       <p class="meta num">{{ formatDate(entry.date) }} · {{ project.entriesTitle }}</p>
       <h1>{{ entry.title }}</h1>
 
       <figure v-if="cover" class="cover">
-        <img :src="img(cover.src)" :srcset="srcset(cover)" sizes="(min-width: 840px) 760px, calc(100vw - 32px)" :width="cover.w" :height="cover.h" :alt="entry.title" fetchpriority="high" />
+        <img v-zoom :src="img(cover.src)" :srcset="srcset(cover)" sizes="(min-width: 840px) 760px, calc(100vw - 32px)" :width="cover.w" :height="cover.h" :alt="entry.title" fetchpriority="high" />
       </figure>
 
       <div v-if="story" class="prose body">
@@ -81,7 +81,7 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
       <div v-else class="loading" aria-busy="true"><span></span><span></span><span></span></div>
 
       <div v-if="gallery.length" class="gallery">
-        <img v-for="ph in gallery" :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 840px) 760px, calc(100vw - 32px)' : '(min-width: 840px) 374px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
+        <img v-for="ph in gallery" v-zoom :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 840px) 760px, calc(100vw - 32px)' : '(min-width: 840px) 374px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
       </div>
 
       <p v-if="story" class="source meta">
