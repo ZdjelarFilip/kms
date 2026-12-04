@@ -115,9 +115,11 @@ await test('installable app: manifest, and the programme opens offline after one
   })
   expect(cached.programme, `programme not precached: ${JSON.stringify(cached)}`)
   await ctx.setOffline(true)
+  const failed = []
+  p.on('requestfailed', (r) => failed.push(r.url().replace(base, '')))
   const res = await p.goto(`${base}/dogodki`).catch((e) => e.message)
   const shown = await p.locator('.ticket').first().waitFor({ timeout: 10000 }).then(() => true, () => false)
-  expect(shown, `no tickets offline: goto=${typeof res === 'string' ? res.slice(0, 80) : res?.status()} fromSW=${typeof res === 'string' ? '' : res?.fromServiceWorker()} html=${(await p.content()).slice(0, 160).replace(/\s+/g, ' ')}`)
+  expect(shown, `no tickets offline: goto=${typeof res === 'string' ? res.slice(0, 80) : res?.status()} fromSW=${typeof res === 'string' ? '' : res?.fromServiceWorker()} failed=${failed.slice(0, 4).join(',')}`)
   await p.locator('.offline').waitFor({ timeout: 5000 })
   await ctx.close()
 })

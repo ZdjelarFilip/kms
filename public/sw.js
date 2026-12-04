@@ -4,6 +4,8 @@ const VERSION = 'dev'
 const PRECACHE = []
 const CACHE = `kms-${VERSION}`
 const RUNTIME = 'kms-runtime'
+// A server may answer with Vary: Origin; a module script asks with an Origin, the precache did not.
+const MATCH = { ignoreVary: true, ignoreSearch: false }
 
 // A redirected response cannot answer a navigation, so store the final page under the asked address.
 async function store(cache, url) {
@@ -38,7 +40,7 @@ self.addEventListener('fetch', (event) => {
           if (res.ok) { const copy = res.clone(); caches.open(RUNTIME).then((c) => c.put(url.pathname, copy)) }
           return res
         })
-        .catch(async () => (await caches.match(url.pathname)) || (await caches.match('/'))),
+        .catch(async () => (await caches.match(url.pathname, MATCH)) || (await caches.match('/', MATCH))),
     )
     return
   }
@@ -46,7 +48,7 @@ self.addEventListener('fetch', (event) => {
   // Built files have hashed names and never change: cache first. Photos: cache as they are seen.
   if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/img/') || /\.(png|webmanifest)$/.test(url.pathname)) {
     event.respondWith(
-      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+      caches.match(req, MATCH).then((hit) => hit || fetch(req).then((res) => {
         if (res.ok) { const copy = res.clone(); caches.open(RUNTIME).then((c) => c.put(req, copy)) }
         return res
       })),
