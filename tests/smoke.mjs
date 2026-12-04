@@ -67,6 +67,15 @@ await test('photo opens large and Escape closes it', async () => {
   expect(await desktop.locator('dialog.viewer[open]').count() === 0, 'viewer did not close')
 })
 
+await test('membership check: Ruše is not eligible, Maribor is', async () => {
+  await desktop.goto(`${base}/clanstvo`, { waitUntil: 'networkidle' })
+  await desktop.locator('#pogoji select').selectOption('Ruše')
+  await desktop.locator('#pogoji label', { hasText: 'Fakulteta' }).click()
+  expect((await desktop.locator('#pogoji .answer').textContent()).includes('Upravno enoto Ruše'), 'Ruše should be refused with its unit named')
+  await desktop.locator('#pogoji select').selectOption('Maribor')
+  expect(await desktop.locator('#pogoji .answer a[href*="studentski-klubi.si"]').count() === 1, 'Maribor should get the join link')
+})
+
 await test('aging quiz: eight statements, explanation after each, score at the end', async () => {
   await desktop.goto(`${base}/projekti/medgeneracijska-pomoc/kviz`, { waitUntil: 'networkidle' })
   for (let i = 0; i < 8; i++) {

@@ -16,7 +16,7 @@ const anchors = [
   <div>
     <PageHeader
       title="Skupnost mladih, ki jo vodijo mladi"
-      lead="Smo skupnost mladih, ki popestri in izboljša študentski vsakdan. Z novimi pristopi, povezovanjem in obštudijskimi dejavnostmi, ki pomagajo pri osebni rasti."
+      lead="Že 30 let dijaki in študenti iz Maribora in Pesnice sami delamo program, ki bi ga v mestu sicer pogrešali: koncerte, žure, delavnice in dobrodelne akcije."
     >
       <nav class="anchors" aria-label="Na tej strani">
         <RouterLink v-for="a in anchors" :key="a.hash" :to="{ hash: a.hash }" class="chip anchor">{{ a.label }}</RouterLink>

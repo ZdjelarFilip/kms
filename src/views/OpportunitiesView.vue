@@ -53,12 +53,14 @@ function reset() {
   <div>
     <PageHeader
       title="Program kluba delajo člani"
-      lead="Imaš idejo za dogodek, bi rad pridobil izkušnje ali potrebuješ nasvet glede študija? Tukaj začneš."
-    />
+      lead="Članstvo je tvoj vpis v klub. Tukaj začneš v klubu tudi kaj narediti: kot aktivist, s svojo idejo ali z vprašanjem za študentsko svetovalnico."
+    >
+      <RouterLink to="/clanstvo" class="member-link">Še nisi član? Kako se včlaniš <AppIcon name="arrow-right" :size="16" /></RouterLink>
+    </PageHeader>
 
     <section class="section">
       <div class="wrap two">
-        <article class="card block">
+        <article id="aktivist" class="card block">
           <h2>Postani aktivist</h2>
           <p>Aktivisti pripravljajo dogodke in projekte kluba. V zameno dobiš izkušnje, reference, spodbudno delovno okolje in ekipo.</p>
           <p class="areas"><span class="areas-label">Področja</span>{{ roles }}</p>
@@ -67,7 +69,7 @@ function reset() {
           </a>
         </article>
 
-        <article class="card block">
+        <article id="svetovalnica" class="card block">
           <h2>Študentska svetovalnica</h2>
           <p>Svetovalci odgovarjajo na vprašanja o pravicah in dolžnostih študentov, svetujejo in te usmerijo na prave naslove.</p>
           <p class="areas"><span class="areas-label">Pogosta vprašanja</span>Prepis na drug program, ponavljanje letnika, pavziranje, vpis v višji letnik z manjkajočimi KT, podaljšanje statusa, absolventski staž, plačilo izpitov</p>
@@ -219,4 +221,7 @@ function reset() {
 }
 .sent h3 { font-size: var(--fs-h3); }
 .sent p { color: var(--ink-2); }
+.member-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); }
+.member-link:hover { color: var(--ink); }
+#aktivist, #svetovalnica { scroll-margin-top: calc(var(--header-h) + 16px); }
 </style>

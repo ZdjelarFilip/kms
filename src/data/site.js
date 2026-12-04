@@ -43,10 +43,11 @@ export const stats = [
   { value: '13.000+', label: 'sledilcev na Facebooku in Instagramu' },
 ]
 
+// Vrednote v glasu kluba: vsaka s primeri, ki jih stran res pokaže (serije, projekti, Pisarna).
 export const values = [
-  { title: 'Povezanost', text: 'Mreža mladih iz Maribora in Pesnice, ki se poznajo in si pomagajo.' },
-  { title: 'Druženje in zabava', text: 'Koncerti, stand-up, gledališče in večeri, ki popestrijo teden.' },
-  { title: 'Znanje in izkušnje', text: 'Predavanja, delavnice in delo na projektih, ki gre v življenjepis.' },
-  { title: 'Solidarnost', text: 'Dobrodelne akcije in medgeneracijsko sodelovanje.' },
-  { title: 'Kreativnost', text: 'Prostor za tvoje ideje, od plakata do celega festivala.' },
+  { title: 'Povezanost', text: 'Smo iz Maribora in Pesnice, šolamo pa se po vsej Sloveniji. V Pisarni in na dogodkih se najdemo in si pomagamo.' },
+  { title: 'Druženje in zabava', text: 'Ftrgatev, Cantus, Stand UP in petkovi koncerti v Pisarni. Da teden ni samo učenje.' },
+  { title: 'Znanje in izkušnje', text: 'Delavnice KMŠ Kreativa, študentska svetovalnica in delo na pravih projektih, ki ostane v življenjepisu.' },
+  { title: 'Solidarnost', text: 'KrofeQ za zavetišče za živali, krvodajalske akcije in Medgeneracijska (po)moč. Kjer lahko pomagamo, pomagamo.' },
+  { title: 'Kreativnost', text: 'Tvoja ideja je lahko naslednji dogodek v programu. Od plakata do odra na Festivalu Lent.' },
 ]

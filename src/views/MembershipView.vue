@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import AppIcon from '../components/AppIcon.vue'
+import EligibilityCheck from '../components/EligibilityCheck.vue'
 import { JOIN_URL, contact } from '../data/site.js'
 
 import { img, srcset } from '../data/series.js'
@@ -33,10 +34,10 @@ const highlights = [
 ]
 
 const benefits = [
-  { title: 'Izkušnje za življenjepis', text: 'Kot aktivist delaš na pravih projektih: organizacija, fotografija, video, marketing, PR.' },
-  { title: 'Študentska svetovalnica', text: 'Pomoč pri prepisu, pavziranju, podaljšanju statusa in drugih vprašanjih o študiju.' },
-  { title: 'Tvoja ideja v programu', text: 'Predlagaš dogodek ali projekt, upravni odbor ga pregleda in pomaga pri izvedbi.' },
-  { title: 'Glas v klubu', text: 'Kot redni član glasuješ na skupščini in lahko kandidiraš v organe kluba.' },
+  { title: 'Izkušnje za življenjepis', text: 'Kot aktivist delaš na pravih projektih: organizacija, fotografija, video, marketing, PR.', to: '/sodeluj#aktivist' },
+  { title: 'Študentska svetovalnica', text: 'Pomoč pri prepisu, pavziranju, podaljšanju statusa in drugih vprašanjih o študiju.', to: '/sodeluj#svetovalnica' },
+  { title: 'Tvoja ideja v programu', text: 'Predlagaš dogodek ali projekt, upravni odbor ga pregleda in pomaga pri izvedbi.', to: '/sodeluj#ideja' },
+  { title: 'Glas v klubu', text: 'Kot redni član glasuješ na skupščini in lahko kandidiraš v organe kluba.', to: '/o-nas' },
 ]
 
 const steps = [
@@ -77,7 +78,7 @@ const openFaq = ref(0)
         <a :href="JOIN_URL" target="_blank" rel="noopener" class="btn btn-primary">
           Izpolni pristopnico <AppIcon name="arrow-up-right" />
         </a>
-        <span class="meta">Obrazec se odpre na studentski-klubi.si</span>
+        <a href="#pogoji" class="meta check-link">Ne veš, ali lahko? Preveri pogoje</a>
       </div>
     </PageHeader>
 
@@ -95,6 +96,7 @@ const openFaq = ref(0)
             <p>{{ s.text }}</p>
           </li>
         </ol>
+        <EligibilityCheck />
       </div>
     </section>
 
@@ -118,7 +120,7 @@ const openFaq = ref(0)
         </div>
         <ul class="benefits">
           <li v-for="b in benefits" :key="b.title">
-            <h3>{{ b.title }}</h3>
+            <h3><RouterLink :to="b.to" class="b-link">{{ b.title }} <AppIcon name="arrow-right" :size="16" /></RouterLink></h3>
             <p>{{ b.text }}</p>
           </li>
         </ul>
@@ -152,6 +154,11 @@ const openFaq = ref(0)
 
 <style scoped>
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.check-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-small); color: var(--ink-2); }
+.b-link { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
+.b-link :deep(svg) { color: var(--ink-3); transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.b-link:hover { color: var(--red); }
+.b-link:hover :deep(svg) { color: var(--red); transform: translateX(3px); }
 
 .steps {
   list-style: none;
