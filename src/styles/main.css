@@ -27,7 +27,7 @@
   --err: #b42318;
 
   --font-ui: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
 
   /* One type scale */
   --fs-hero: clamp(48px, 7.2vw, 96px);

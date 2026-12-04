@@ -1,0 +1,113 @@
+// Smoke tests for the built site: the paths a jury member will take, plus an accessibility scan (axe).
+// Run against a preview server: BASE=http://localhost:4173 node tests/smoke.mjs
+// Needs playwright and axe-core (the CI workflow installs both).
+import { createRequire } from 'node:module'
+import { chromium } from 'playwright'
+
+const require = createRequire(import.meta.url)
+const axeSource = require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
+const base = process.env.BASE || 'http://localhost:4173'
+const results = []
+
+async function test(name, fn) {
+  try {
+    await fn()
+    results.push(`ok   ${name}`)
+  } catch (e) {
+    results.push(`FAIL ${name}: ${e.message.split('\n')[0]}`)
+  }
+}
+function expect(cond, msg) {
+  if (!cond) throw new Error(msg)
+}
+
+const browser = await chromium.launch()
+const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } })
+const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+const errors = []
+for (const p of [desktop, phone]) p.on('pageerror', (e) => errors.push(e.message))
+
+await test('home shows the club voice and a join button', async () => {
+  await desktop.goto(`${base}/`, { waitUntil: 'networkidle' })
+  expect((await desktop.locator('h1').first().textContent()).includes('Čuj, ti!'), 'hero title missing')
+  const href = await desktop.locator('a', { hasText: 'Postani član' }).first().getAttribute('href')
+  expect(href.includes('studentski-klubi.si/public-forms'), `join link goes to ${href}`)
+})
+
+await test('events filter shows only the chosen category', async () => {
+  await desktop.goto(`${base}/dogodki`, { waitUntil: 'networkidle' })
+  await desktop.locator('.chip', { hasText: 'Glasba' }).first().click()
+  const cats = await desktop.locator('.tickets .ticket .cat').allTextContents()
+  expect(cats.length > 0, 'no tickets after filtering')
+  expect(cats.every((c) => c.trim() === 'Glasba'), `other categories shown: ${[...new Set(cats)].join(', ')}`)
+})
+
+await test('a ticket opens its event page', async () => {
+  await desktop.goto(`${base}/dogodki`, { waitUntil: 'networkidle' })
+  const link = desktop.locator('.tickets .title-link').first()
+  const title = (await link.textContent()).trim()
+  await link.click()
+  await desktop.waitForURL(/\/dogodek\//)
+  expect((await desktop.locator('h1').first().textContent()).includes(title), 'event title not on the page')
+})
+
+await test('idea form refuses an empty submit and says why', async () => {
+  await desktop.goto(`${base}/sodeluj`, { waitUntil: 'networkidle' })
+  await desktop.locator('form.form button[type="submit"]').click()
+  expect(await desktop.locator('form.form .error').count() > 0, 'no error message shown')
+})
+
+await test('photo opens large and Escape closes it', async () => {
+  await desktop.goto(`${base}/pisarna`, { waitUntil: 'networkidle' })
+  await desktop.locator('img.zoomable').first().click()
+  expect(await desktop.locator('dialog.viewer[open]').count() === 1, 'viewer did not open')
+  await desktop.keyboard.press('Escape')
+  await desktop.waitForTimeout(200)
+  expect(await desktop.locator('dialog.viewer[open]').count() === 0, 'viewer did not close')
+})
+
+await test('unknown address shows the not-found page', async () => {
+  await desktop.goto(`${base}/ni-te-strani`, { waitUntil: 'networkidle' })
+  expect((await desktop.locator('h1').first().textContent()).length > 0, 'no heading')
+  expect(await desktop.locator('a[href="/"]').count() > 0, 'no way home')
+})
+
+await test('phone: menu opens and back-to-top appears on a long page', async () => {
+  await phone.goto(`${base}/dogodki`, { waitUntil: 'networkidle' })
+  await phone.evaluate(() => window.scrollTo(0, 4000))
+  await phone.waitForTimeout(400)
+  expect(await phone.locator('.to-top').count() === 1, 'no back-to-top button')
+  await phone.evaluate(() => window.scrollTo(0, 0))
+  await phone.locator('button[aria-controls="mobile-menu"], .menu-btn').first().click()
+  await phone.waitForTimeout(300)
+  expect(await phone.locator('a', { hasText: 'Kontakt' }).first().isVisible(), 'menu links not visible')
+})
+
+await test('phone: no page is wider than the screen', async () => {
+  for (const path of ['/', '/dogodki', '/clanstvo', '/o-nas', '/sodeluj', '/pisarna', '/kontakt', '/novice']) {
+    await phone.goto(`${base}${path}`, { waitUntil: 'networkidle' })
+    const over = await phone.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(over <= 0, `${path} is ${over}px too wide`)
+  }
+})
+
+// Accessibility: no serious or critical axe violations on the main pages.
+for (const path of ['/', '/dogodki', '/dogodek/benjamin-king', '/clanstvo', '/o-nas', '/sodeluj', '/pisarna', '/kontakt', '/novice']) {
+  await test(`axe ${path}`, async () => {
+    await desktop.goto(`${base}${path}`, { waitUntil: 'networkidle' })
+    await desktop.addScriptTag({ content: axeSource })
+    const v = await desktop.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations)
+    const bad = v.filter((x) => x.impact === 'serious' || x.impact === 'critical')
+    expect(bad.length === 0, bad.map((x) => `${x.id} (${x.nodes.length})`).join(', '))
+  })
+}
+
+await test('no JavaScript errors on any page visited', async () => {
+  expect(errors.length === 0, errors.join(' | '))
+})
+
+await browser.close()
+console.log(results.join('\n'))
+const failed = results.filter((r) => r.startsWith('FAIL')).length
+console.log(`\n${results.length - failed} passed, ${failed} failed`)
+process.exit(failed ? 1 : 0)

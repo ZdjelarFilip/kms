@@ -1,0 +1,47 @@
+name: Test
+
+# Every push: install from the lockfile, build, serve the build, run the smoke tests and the axe scan.
+# Manual run with "lock": (re)writes package-lock.json and commits it.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'assets/**']
+  workflow_dispatch:
+    inputs:
+      lock:
+        description: 'Regenerate package-lock.json'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lockfile
+        if: ${{ inputs.lock }}
+        run: |
+          rm -f package-lock.json
+          npm install --package-lock-only --no-audit --no-fund
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git diff --cached --quiet || git commit -m "Lock dependencies (package-lock.json)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+      - name: Install
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Build
+        run: npm run build
+      - name: Test tools
+        run: npm install --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - name: Smoke tests and accessibility scan
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          npx wait-on -t 30000 http://localhost:4173 2>/dev/null || sleep 5
+          BASE=http://localhost:4173 node tests/smoke.mjs
