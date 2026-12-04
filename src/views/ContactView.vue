@@ -86,7 +86,8 @@ import { contact, hours, socials, partners } from '../data/site.js'
 .value { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 
 .lower { display: grid; gap: 40px; margin-top: 64px; }
-@media (min-width: 900px) { .lower { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+/* Same columns and the same 16px gutter as the cards above, so each block starts under a card. */
+@media (min-width: 900px) { .lower { grid-template-columns: repeat(3, 1fr); column-gap: 16px; row-gap: 48px; } }
 .h3 { font-size: var(--fs-h3); margin-bottom: 16px; }
 .hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 8px 24px; margin: 0; }
 .hours dt { color: var(--ink-2); }
