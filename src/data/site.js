@@ -39,7 +39,8 @@ export const partners = [
 // »30 let KMŠ« je na decembrskem plakatu kluba (2026).
 export const stats = [
   { value: '30', label: 'let kluba' },
-  { value: '753', label: 'članov' },
+  // Števec s klub-kms.si; tam stoji ob »projektih v 2023«, zato je podpis previden. KMŠ naj potrdi aktualno število.
+  { value: '753', label: 'članov po zadnjem štetju' },
   { value: '13.000+', label: 'sledilcev na Facebooku in Instagramu' },
 ]
 
