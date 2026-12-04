@@ -33,6 +33,17 @@ const highlights = [
   },
 ]
 
+// Popusti partnerjev s člansko izkaznico, kot jih je klub objavil na klub-kms.si/clani/ (stanje 2025).
+// Na današnji strani kluba seznama ni več, zato stran pove, naj se aktualne preverijo v Pisarni.
+const partners = [
+  { name: 'Posestvo Sončni raj', what: 'Fontana vin 20\u00a0€ namesto 22\u00a0€, zipline 14\u00a0€ namesto 17\u00a0€' },
+  { name: 'Brivnica El Padre', what: '30\u00a0% popusta na striženje in urejanje brade' },
+  { name: '5PLUS', what: 'Mesečna karta 24,90\u00a0€ namesto 34,90\u00a0€ (z vezavo), skupinska vadba 3\u00a0€' },
+  { name: 'Woop!', what: 'Kupon za 5\u00a0€ v vseh adrenalinskih parkih' },
+  { name: 'Pisarna KMŠ', what: 'Do 100 brezplačnih fotokopij na mesec' },
+  { name: 'Ftrgatev', what: 'Članske vstopnice v predprodaji ceneje' },
+]
+
 const benefits = [
   { title: 'Izkušnje za življenjepis', text: 'Kot aktivist delaš na pravih projektih: organizacija, fotografija, video, marketing, PR.', to: '/sodeluj#aktivist' },
   { title: 'Študentska svetovalnica', text: 'Pomoč pri prepisu, pavziranju, podaljšanju statusa in drugih vprašanjih o študiju.', to: '/sodeluj#svetovalnica' },
@@ -124,6 +135,17 @@ const openFaq = ref(0)
             <p>{{ b.text }}</p>
           </li>
         </ul>
+
+        <div class="partners">
+          <h3 class="partners-title">Popusti s člansko izkaznico</h3>
+          <ul class="partner-list">
+            <li v-for="p in partners" :key="p.name">
+              <span class="p-name">{{ p.name }}</span>
+              <span class="p-what">{{ p.what }}</span>
+            </li>
+          </ul>
+          <p class="note">Ugodnosti, kot jih je klub objavil leta 2025. Katere veljajo zdaj, ti povedo v Pisarni.</p>
+        </div>
       </div>
     </section>
 
@@ -191,6 +213,21 @@ const openFaq = ref(0)
   padding: 20px 0;
   border-bottom: 1px solid var(--line-strong);
 }
+/* Partner discounts: a quiet two-column list under the benefits, same rules and rhythm. */
+.partners { margin-top: 48px; }
+.partners-title { font-size: var(--fs-h3); margin-bottom: 16px; }
+.partner-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.partner-list li {
+  display: grid;
+  gap: 2px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 800px) { .partner-list li { grid-template-columns: 220px 1fr; align-items: baseline; } }
+.p-name { font-weight: 600; }
+.p-what { color: var(--ink-2); }
+.note { margin-top: 12px; font-size: var(--fs-meta); color: var(--ink-3); }
+
 .benefits h3 { font-family: var(--font-ui); font-size: var(--fs-body); font-weight: 600; letter-spacing: 0; }
 .benefits p { color: var(--ink-2); font-size: var(--fs-small); }
 

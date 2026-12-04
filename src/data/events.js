@@ -18,7 +18,7 @@ const PISARNA = 'Pisarna, Vetrinjska 30'
 export const events = [
   {
     id: 'kvackanje', title: 'Praznično kvačkanje', date: '2026-12-02', time: '17.00', end: '20.00', place: PISARNA, category: 'Kultura',
-    text: 'Delavnica kvačkanja okraskov za smrečico. Vodi jo Julija iz Zwirka Studia, diplomirana oblikovalka tekstilij in oblačil. Predznanje ni potrebno, zraven kuhanček in domače dobrote.',
+    text: 'Delavnica kvačkanja okraskov za smrečico z Julijo iz Zwirka Studia, diplomirano oblikovalko tekstilij in oblačil. Nastale so bele omele.',
     price: 'Vstopnina 5 €, plačilo v Pisarni. Mesta so omejena.',
   },
   {
@@ -30,7 +30,10 @@ export const events = [
     id: 'benjamin-king', title: 'Benjamin King Trio feat. Lenart De Boeck', date: '2026-12-04', time: '21.00', place: PISARNA, category: 'Glasba', series: 'jazz-veceri',
     text: 'Benjamin King (klavir), Eren Kutlu (bas) in Bruno Domniter (bobni) z belgijsko-slovenskim saksofonistom Lenartom De Boeckom. Avtorske skladbe Dukea Pearsona, Johna Hicksa, Sama Jonesa in Rona Carterja.',
   },
-  { id: 'sophy', title: 'Sophy & The Engineers', date: '2026-12-11', time: '21.00', place: PISARNA, category: 'Glasba', text: 'Petkov koncert', series: 'koncerti-v-pisarni' },
+  {
+    id: 'sophy', title: 'Sophy & The Engineers', date: '2026-12-11', time: '21.00', place: PISARNA, category: 'Glasba', series: 'koncerti-v-pisarni',
+    text: 'Petkov koncert. Skupina pevke Sofije Črnivec, ki je izdala prvenec Che ratta z desetimi skladbami.',
+  },
   { id: 'lamar-belina', title: 'Lamar Belina', date: '2026-12-12', time: '21.00', place: PISARNA, category: 'Glasba', text: 'Sobotni špil' },
   { id: 'pub-kviz', title: 'Pub kviz', date: '2026-12-15', time: '18.00', place: PISARNA, category: 'Zabava' },
   { id: 'bozicna-trivia', title: 'Božična trivia', date: '2026-12-17', time: '19.00', place: PISARNA, category: 'Zabava' },
