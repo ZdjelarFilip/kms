@@ -162,13 +162,18 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 .hero-grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 960px) { .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 56px; } }
 
-.hero-copy { display: grid; gap: 22px; justify-items: start; }
+/* Hero rhythm: badge → title 32px, title → text 28px, text → buttons 36px (a bit tighter on phones). */
+.hero-copy { display: grid; gap: 24px; justify-items: start; }
+.hero-meta { margin-bottom: 4px; }
+@media (min-width: 960px) {
+  .hero-copy { gap: 28px; }
+}
 .hero-copy h1 {
   font-size: var(--fs-hero);
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 .badge {
   display: inline-flex;
