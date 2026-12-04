@@ -61,7 +61,10 @@ const year = new Date().getFullYear()
           <span>Partnerji</span>
           <a v-for="p in partners" :key="p.label" :href="p.url" target="_blank" rel="noopener">{{ p.label }}</a>
         </div>
-        <p class="small">© {{ year }} Klub mariborskih študentov · Prototip za natečaj CTRL+CREATE</p>
+        <div class="credits small">
+          <p>© {{ year }} Klub mariborskih študentov</p>
+          <p>Prototip za natečaj CTRL+CREATE, izdelal Filip Zdjelar</p>
+        </div>
       </div>
     </div>
   </footer>
@@ -94,17 +97,19 @@ const year = new Date().getFullYear()
   .brand-col, .office-col { grid-column: auto; }
 }
 
-.col { display: grid; align-content: start; gap: 8px; font-size: 15px; color: var(--night-ink-2); }
-.col h3 { font-family: var(--font-ui); font-size: 14px; font-weight: 500; color: var(--night-ink); margin-bottom: 4px; }
+/* One rhythm in every column: 24px lines, 6px between items, so the address, the hours and the links line up. */
+.col { display: grid; align-content: start; gap: 6px; font-size: 15px; line-height: 1.6; color: var(--night-ink-2); }
+.col h3 { font-family: var(--font-ui); font-size: 14px; font-weight: 500; line-height: 1.6; color: var(--night-ink); margin-bottom: 8px; }
+.col p { margin: 0; }
 
 .flink { color: var(--night-ink-2); text-decoration: none; transition: color var(--t-fast) var(--ease); width: fit-content; }
 .flink:hover { color: var(--night-ink); }
 
-.hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 16px; margin: 8px 0 0; }
+.hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 20px; margin: 14px 0 0; }
 .hours dt, .hours dd { white-space: nowrap; }
 .hours dd { margin: 0; color: var(--night-ink); }
 
-.socials { display: flex; gap: 8px; margin-top: 12px; }
+.socials { display: flex; gap: 8px; margin-top: 14px; }
 .social {
   display: inline-grid;
   place-items: center;
@@ -127,6 +132,9 @@ const year = new Date().getFullYear()
   padding-top: 24px;
   border-top: 1px solid rgba(239, 233, 222, 0.1);
 }
+.credits { display: grid; gap: 2px; }
+.credits p { margin: 0; }
+@media (min-width: 900px) { .credits { text-align: right; } }
 .partners { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--night-ink-2); }
 .partners span { color: var(--night-ink); font-weight: 500; }
 .partners a { color: var(--night-ink-2); text-decoration: none; }

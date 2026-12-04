@@ -5,6 +5,10 @@
 // Filtri: samo vrste, ki jih program ali arhiv res imata.
 export const categories = ['Vse', 'Glasba', 'Zabava', 'Kultura', 'Dobrodelnost']
 
+// Barva vstopnice pove vrsto dogodka: glasba je večerna (črna), zabava rdeča,
+// kultura in dobrodelnost bela. Isto pravilo kažejo pike na filtrih.
+export const toneFor = (category) => ({ Glasba: 'ink', Zabava: 'red' })[category] || 'paper'
+
 // Decembrski napovednik 2026 (plakat »Kaj se dogaja v decembru?«, Instagram KMŠ, 1. 12. 2026).
 // Opisi, cene in končne ure samo iz objav organizatorjev (Instagram @klubmariborskihstudentov,
 // @pisarna_, @spankmaribor, stanje 3. 12. 2026). Kjer objave še ni, ostane oznaka s plakata.
@@ -12,35 +16,35 @@ export const categories = ['Vse', 'Glasba', 'Zabava', 'Kultura', 'Dobrodelnost']
 const PISARNA = 'Pisarna, Vetrinjska 30'
 export const events = [
   {
-    id: 'kvackanje', title: 'Praznično kvačkanje', date: '2026-12-02', time: '17.00', end: '20.00', place: PISARNA, category: 'Kultura', tone: 'paper',
+    id: 'kvackanje', title: 'Praznično kvačkanje', date: '2026-12-02', time: '17.00', end: '20.00', place: PISARNA, category: 'Kultura',
     text: 'Delavnica kvačkanja okraskov za smrečico. Vodi jo Julija iz Zwirka Studia, diplomirana oblikovalka tekstilij in oblačil. Predznanje ni potrebno, zraven kuhanček in domače dobrote.',
     price: 'Vstopnina 5 €, plačilo v Pisarni. Mesta so omejena.',
   },
   {
-    id: 'snops', title: 'Šnops² – turnir v šnopsu', date: '2026-12-03', time: '16.00', end: '21.00', place: PISARNA, category: 'Zabava', tone: 'red',
+    id: 'snops', title: 'Šnops² – turnir v šnopsu', date: '2026-12-03', time: '16.00', end: '21.00', place: PISARNA, category: 'Zabava',
     text: 'Najprej igre ena na ena, nato glavni del v dvojicah. Če prideš sam, soigralca najdeš na mestu. Za zmagovalce simbolične nagrade.',
     price: 'Prijavnina 3 € za člane, 5 € za nečlane, vključena dva šilca šnopsa. Prijava samo v Pisarni.',
   },
   {
-    id: 'benjamin-king', title: 'Benjamin King Trio feat. Lenart De Boeck', date: '2026-12-04', time: '21.00', place: PISARNA, category: 'Glasba', tone: 'ink', series: 'jazz-veceri',
+    id: 'benjamin-king', title: 'Benjamin King Trio feat. Lenart De Boeck', date: '2026-12-04', time: '21.00', place: PISARNA, category: 'Glasba', series: 'jazz-veceri',
     text: 'Benjamin King (klavir), Eren Kutlu (bas) in Bruno Domniter (bobni) z belgijsko-slovenskim saksofonistom Lenartom De Boeckom. Avtorske skladbe Dukea Pearsona, Johna Hicksa, Sama Jonesa in Rona Carterja.',
   },
-  { id: 'sophy', title: 'Sophy & The Engineers', date: '2026-12-11', time: '21.00', place: PISARNA, category: 'Glasba', tone: 'ink', text: 'Petkov koncert', series: 'koncerti-v-pisarni' },
-  { id: 'lamar-belina', title: 'Lamar Belina', date: '2026-12-12', time: '21.00', place: PISARNA, category: 'Glasba', tone: 'paper', text: 'Sobotni špil' },
-  { id: 'pub-kviz', title: 'Pub kviz', date: '2026-12-15', time: '18.00', place: PISARNA, category: 'Zabava', tone: 'paper' },
-  { id: 'bozicna-trivia', title: 'Božična trivia', date: '2026-12-17', time: '19.00', place: PISARNA, category: 'Zabava', tone: 'red' },
+  { id: 'sophy', title: 'Sophy & The Engineers', date: '2026-12-11', time: '21.00', place: PISARNA, category: 'Glasba', text: 'Petkov koncert', series: 'koncerti-v-pisarni' },
+  { id: 'lamar-belina', title: 'Lamar Belina', date: '2026-12-12', time: '21.00', place: PISARNA, category: 'Glasba', text: 'Sobotni špil' },
+  { id: 'pub-kviz', title: 'Pub kviz', date: '2026-12-15', time: '18.00', place: PISARNA, category: 'Zabava' },
+  { id: 'bozicna-trivia', title: 'Božična trivia', date: '2026-12-17', time: '19.00', place: PISARNA, category: 'Zabava' },
   {
-    id: 'utrinek-pravljice', title: 'Utrinek pravljice', date: '2026-12-18', time: '17.00', place: PISARNA, category: 'Dobrodelnost', tone: 'paper',
+    id: 'utrinek-pravljice', title: 'Utrinek pravljice', date: '2026-12-18', time: '17.00', place: PISARNA, category: 'Dobrodelnost',
     text: 'Dobrodelni dogodek KMŠ. Na prejšnji izvedbi so izdelovali božične okraske in voščilnice ter jih podarjali v zameno za prispevke za otroka v stiski.',
   },
   {
-    id: 'dzem-session', title: 'Džem session vol. 3', date: '2026-12-18', time: '20.00', place: PISARNA, category: 'Glasba', tone: 'ink',
+    id: 'dzem-session', title: 'Džem session vol. 3', date: '2026-12-18', time: '20.00', place: PISARNA, category: 'Glasba',
     text: 'Odprt oder za vse, ki bi špilali, džemali ali peli. Na prejšnjem so inštrumente priskrbeli v Pisarni. Lahko prideš tudi samo poslušat.',
   },
-  { id: 'blefiraj', title: 'Blefiraj za dnar', date: '2026-12-22', time: '18.00', place: PISARNA, category: 'Zabava', tone: 'paper' },
-  { id: 'mario-kart', title: 'Mario Kart turnir', date: '2026-12-23', time: '20.00', place: PISARNA, category: 'Zabava', tone: 'red' },
+  { id: 'blefiraj', title: 'Blefiraj za dnar', date: '2026-12-22', time: '18.00', place: PISARNA, category: 'Zabava' },
+  { id: 'mario-kart', title: 'Mario Kart turnir', date: '2026-12-23', time: '20.00', place: PISARNA, category: 'Zabava' },
   {
-    id: 'spank-xxx', title: 'KMŠ & Spank XXX / Rotormotor', date: '2026-12-26', time: '20.00', place: 'Spank, Ulica heroja Tomšiča 9', category: 'Glasba', tone: 'ink',
+    id: 'spank-xxx', title: 'KMŠ & Spank XXX / Rotormotor', date: '2026-12-26', time: '20.00', place: 'Spank, Ulica heroja Tomšiča 9', category: 'Glasba',
     text: 'Spank Maribor praznuje 30 let. Snowboard in freeski rail jam s cash for tricks se začne ob 17.00, zvečer afterparty z Rotor Motor. KMŠ je med partnerji.',
     price: 'Vstopnice so v prodaji prek Spank Maribor.',
   },
@@ -71,7 +75,6 @@ export const weekly = [
     when: 'Vsak petek',
     place: 'Pisarna, Vetrinjska 30',
     category: 'Glasba',
-    tone: 'ink',
     text: 'Mladi glasbeniki na malem odru v Pisarni.',
     series: 'koncerti-v-pisarni',
   },

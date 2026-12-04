@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import TicketCard from '../components/TicketCard.vue'
 import AppIcon from '../components/AppIcon.vue'
-import { categories, upcoming, pastEvents, formatDate } from '../data/events.js'
+import { categories, upcoming, pastEvents, formatDate, toneFor } from '../data/events.js'
 import { series, img, srcset } from '../data/series.js'
 import { projects } from '../data/projects.js'
 
@@ -42,6 +42,7 @@ const shownSeries = computed(() =>
               :aria-pressed="active === c"
               @click="active = c"
             >
+              <span v-if="c !== 'Vse'" class="dot" :class="`dot-${toneFor(c)}`" aria-hidden="true"></span>
               {{ c }}
             </button>
           </div>
@@ -183,4 +184,11 @@ a.past-title:hover { color: var(--red); }
 .project:hover h3 { color: var(--red); }
 .project h3 { font-size: var(--fs-h3); }
 .project p { color: var(--ink-2); margin-bottom: 8px; }
+/* The dot on each filter is the colour of that category's tickets. */
+.chip { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot-ink { background: var(--night); }
+.dot-red { background: var(--red); }
+.dot-paper { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.chip[aria-pressed='true'] .dot-ink { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
 </style>

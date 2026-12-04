@@ -10,9 +10,9 @@ import { news } from '../data/news.js'
 import { series, img, srcset } from '../data/series.js'
 
 const next = computed(() => upcoming())
-const heroTickets = computed(() => next.value.slice(0, 2))
-// The hero already pins the next two; the section below continues from there.
-const more = computed(() => (next.value.length > 4 ? next.value.slice(2, 6) : next.value.slice(0, 4)))
+// The hero pins the next event to the photo; the section below continues from the one after it.
+const heroEvent = computed(() => next.value[0] || null)
+const more = computed(() => (next.value.length > 1 ? next.value.slice(1, 5) : next.value.slice(0, 4)))
 const latest = news.slice(0, 3)
 const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrodelnost', 'kms-kreativa']
   .map((slug) => series.find((s) => s.slug === slug))
@@ -21,7 +21,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 
 <template>
   <div>
-    <!-- Hero: the club's own voice, a real crowd, and the next tickets pinned to the photo -->
+    <!-- Hero: the club's own voice, a real crowd, and the next event pinned to the photo -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -52,10 +52,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
             alt="Polna dvorana študentov z dvignjenimi rokami na koncertu KMŠ"
             fetchpriority="high"
           />
-          <div class="hero-tickets" aria-label="Naslednji dogodki">
-            <div v-for="e in heroTickets" :key="e.id" class="hero-ticket">
-              <TicketCard :event="e" compact title-tag="p" />
-            </div>
+          <div v-if="heroEvent" class="hero-ticket" aria-label="Naslednji dogodek">
+            <TicketCard :event="heroEvent" compact title-tag="p" />
           </div>
         </figure>
       </div>
@@ -195,22 +193,26 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   border-radius: var(--r-panel);
   background: var(--night);
 }
-/* Phones: the tickets are pinned over the bottom of the photo, as on desktop, instead of a loose stack under it. */
-.hero-tickets { position: relative; display: grid; gap: 10px; margin: -64px 14px 0; }
-.hero-ticket { filter: drop-shadow(0 10px 24px rgba(31, 27, 22, 0.2)) drop-shadow(0 1px 2px rgba(31, 27, 22, 0.1)); }
-@media (min-width: 960px) {
-  .hero-photo { aspect-ratio: 5 / 4; }
-  .hero-tickets {
+/* The next event is one ticket pinned to the photo. Same idea at every width, nothing sticks out of the photo:
+   phones: it overlaps the bottom edge; tablet and desktop: it sits inside the bottom-left corner. */
+.hero-ticket {
+  position: relative;
+  margin: -56px 14px 0;
+  filter: drop-shadow(0 10px 24px rgba(31, 27, 22, 0.22)) drop-shadow(0 1px 2px rgba(31, 27, 22, 0.1));
+}
+@media (min-width: 600px) {
+  .hero-photo { aspect-ratio: 16 / 9; }
+  .hero-ticket {
     position: absolute;
-    left: -48px;
-    bottom: -40px;
-    width: min(420px, 78%);
-    gap: 10px;
+    left: 20px;
+    bottom: 20px;
+    width: min(440px, calc(100% - 40px));
     margin: 0;
   }
-  .hero-ticket { filter: drop-shadow(0 12px 28px rgba(31, 27, 22, 0.22)) drop-shadow(0 1px 2px rgba(31, 27, 22, 0.1)); }
-  .hero-ticket:nth-child(1) { transform: rotate(-2deg); }
-  .hero-ticket:nth-child(2) { transform: rotate(1.5deg) translateX(24px); }
+}
+@media (min-width: 960px) {
+  .hero-photo { aspect-ratio: 5 / 4; }
+  .hero-ticket { left: 24px; bottom: 24px; width: min(440px, calc(100% - 48px)); }
 }
 
 /* Strip */

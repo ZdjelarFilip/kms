@@ -1,7 +1,7 @@
 <script setup>
 // Signature: every event is a paper ticket with a perforated date stub.
 import { computed } from 'vue'
-import { dateParts } from '../data/events.js'
+import { dateParts, toneFor } from '../data/events.js'
 import { downloadIcs } from '../lib/ics.js'
 import AppIcon from './AppIcon.vue'
 
@@ -20,7 +20,7 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
 </script>
 
 <template>
-  <article class="ticket" :class="[`tone-${event.tone || 'paper'}`, { compact, linked: to }]">
+  <article class="ticket" :class="[`tone-${toneFor(event.category)}`, { compact, linked: to }]">
     <div class="main">
       <span class="cat">{{ event.category }}</span>
       <component :is="titleTag" class="title">

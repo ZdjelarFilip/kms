@@ -10,6 +10,8 @@ fs.mkdirSync(out, { recursive: true })
 const routes = ['', 'dogodki', 'dogodki/kms-oder', 'projekti/medgeneracijska-pomoc', 'novice', 'novice/ctrl-create-natecaj', 'o-nas', 'clanstvo', 'sodeluj', 'pisarna', 'kontakt', 'dogodek/snops', 'projekti/s-kms-po-svetu/s-kms-po-svetu-miami']
 const sizes = [
   { name: 'desktop', width: 1440, height: 900 },
+  { name: 'laptop', width: 1280, height: 800, only: ['', 'dogodki'] },
+  { name: 'tablet', width: 900, height: 1200, only: ['', 'dogodki'] },
   { name: 'mobile', width: 390, height: 844, deviceScaleFactor: 2, isMobile: true },
 ]
 
@@ -20,7 +22,7 @@ for (const size of sizes) {
   const page = await ctx.newPage()
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(`[${size.name}] ${m.type()}: ${m.text()}`) })
   page.on('pageerror', (e) => errors.push(`[${size.name}] pageerror: ${e.message}`))
-  for (const r of routes) {
+  for (const r of size.only || routes) {
     await page.goto(`${base}/${r}`, { waitUntil: 'networkidle' })
     // Scroll through the page so lazy images load, then back to top
     await page.evaluate(async () => {
