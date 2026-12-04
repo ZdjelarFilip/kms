@@ -36,6 +36,7 @@ for (const path of paths) {
   html = setMeta(html, 'property', 'og:image:width', m.image.w)
   html = setMeta(html, 'property', 'og:image:height', m.image.h)
   html = setMeta(html, 'property', 'og:image:alt', m.image.alt)
+  if (m.jsonLd) html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(m.jsonLd).replace(/</g, '\\u003c')}</script>\n  </head>`)
 
   // /dogodki -> dist/dogodki.html, served at /dogodki (no trailing slash) on Cloudflare Pages.
   const file = path === '/' ? join(dist, 'index.html') : join(dist, `${path}.html`)

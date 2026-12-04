@@ -30,6 +30,38 @@ const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 const photo = (p) => p && { src: `/img/${p.src}`, w: p.w, h: p.h, alt: p.alt || '' }
 const full = (title) => (/KMŠ$/.test(title) || title.startsWith('KMŠ – ') ? title : `${title} – KMŠ`)
 
+// schema.org Event for search engines (dates in Ljubljana time; winter +01:00, summer +02:00).
+function eventLd(e, image) {
+  const at = (date, time) => {
+    if (!time || !/^\d{1,2}\.\d{2}$/.test(time)) return date
+    const [h, min] = time.split('.')
+    const [y, m, d] = date.split('-').map(Number)
+    const summer = m > 3 && m < 11
+    return `${date}T${h.padStart(2, '0')}:${min}:00${summer ? '+02:00' : '+01:00'}`
+  }
+  let endDate
+  if (e.end && e.time) {
+    const next = Number(e.end.split('.')[0]) < Number(e.time.split('.')[0])
+    const d = new Date(`${e.date}T12:00:00`)
+    if (next) d.setDate(d.getDate() + 1)
+    endDate = at(d.toISOString().slice(0, 10), e.end)
+  }
+  const [street, ...rest] = e.place.split(', ')
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: e.title,
+    startDate: at(e.date, e.time),
+    ...(endDate && { endDate }),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: { '@type': 'Place', name: rest.length ? street : e.place, address: { '@type': 'PostalAddress', streetAddress: rest.join(', ') || e.place, addressLocality: 'Maribor', addressCountry: 'SI' } },
+    ...(e.text && { description: e.text }),
+    image: [`${SITE}${image.src}`],
+    organizer: { '@type': 'Organization', name: 'Klub mariborskih študentov', url: SITE },
+  }
+}
+
 // `stories`: stories.json, when the caller has it (the prerender does; the browser loads it only on story pages).
 // `ogImages`: names of the rendered event images in public/img/og, when known.
 export function metaFor(path, { stories = null, ogImages = null } = {}) {
@@ -49,7 +81,7 @@ export function metaFor(path, { stories = null, ogImages = null } = {}) {
     const image = rendered
       ? { src: `/img/og/dogodek-${e.id}.jpg`, w: 1200, h: 630, alt: `Vstopnica: ${e.title}, ${longDate(e.date)}` }
       : photo(e.photos?.[0]) || photo(findSeries(e.series)?.image) || DEFAULT_IMAGE
-    return { title: full(e.title), description: clip(`${when} ${e.text || ''}`), image }
+    return { title: full(e.title), description: clip(`${when} ${e.text || ''}`), image, jsonLd: e.when ? null : eventLd(e, image) }
   }
   if ((m = p.match(/^\/dogodki\/([^/]+)$/))) {
     const s = findSeries(m[1])

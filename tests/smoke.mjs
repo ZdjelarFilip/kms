@@ -97,6 +97,8 @@ await test('a shared event link carries that event in its preview tags (before a
   const html = await (await fetch(`${base}/dogodek/after-2026`)).text()
   expect(html.includes('<title>aFTeR 2026 | SK8 contest – KMŠ</title>'), 'page title not prerendered')
   expect(/<meta property="og:image" content="[^"]+after-sk8-2\.jpg"/.test(html), 'preview image is not the event photo')
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1] || '{}')
+  expect(ld['@type'] === 'Event' && ld.startDate === '2026-11-20T18:00:00+01:00', 'no schema.org Event data')
   const map = await (await fetch(`${base}/sitemap.xml`)).text()
   expect(map.includes('/projekti/medgeneracijska-pomoc/kviz'), 'sitemap misses the quiz')
 })
