@@ -156,8 +156,9 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 
 <style scoped>
 /* Hero */
-.hero { padding-block: 32px 56px; }
-@media (min-width: 960px) { .hero { padding-block: 56px 88px; } }
+/* No bottom padding: the next section's own top padding is the gap, the same as between any two sections. */
+.hero { padding-block: 32px 0; }
+@media (min-width: 960px) { .hero { padding-block: 56px 0; } }
 .hero-grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 960px) { .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 56px; } }
 
@@ -193,7 +194,6 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 @media (min-width: 960px) { .hero-photo { aspect-ratio: 5 / 4; } }
 
 /* Strip */
-.strip-section { padding-bottom: 72px; }
 .strip {
   list-style: none;
   margin: 0;
