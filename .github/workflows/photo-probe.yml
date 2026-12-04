@@ -1,0 +1,26 @@
+name: Find candidate photos (to photo-staging)
+
+# Manual. Looks for organ portraits on klub-kms.si and recent event photos on Instagram,
+# and pushes what it finds to the photo-staging branch for review. Nothing goes on the site.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for photos
+        run: python3 assets/probe_photos.py
+      - name: Push to photo-staging
+        run: |
+          cd staging
+          git init -q -b photo-staging
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Candidate photos $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" photo-staging
