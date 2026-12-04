@@ -10,12 +10,31 @@ export const srcset = (path) => {
   return [480, 960, 1440].map((w) => `${import.meta.env.BASE_URL}img/w/${stem}-${w}.webp ${w}w`).join(', ')
 }
 
+// Fotografi novejših fotografij (podpisani v objavah KMŠ in Pisarne na Instagramu, november 2026).
+export const photographers = {
+  '@mg_sound_visuals': 'https://www.instagram.com/mg_sound_visuals/',
+  '@larameolic_creative': 'https://www.instagram.com/larameolic_creative/',
+}
+
+// Photos from recent Instagram posts, shared by the series pages and the event pages.
+export const photos = {
+  dzem1: { src: 'pisarna-dzem-1.jpg', w: 1206, h: 812, alt: 'Pevec s kitaro na Džem sessionu v Pisarni', by: '@mg_sound_visuals' },
+  dzem2: { src: 'pisarna-dzem-2.jpg', w: 1217, h: 812, alt: 'Pevka v krznenem klobuku in kitarist na Džem sessionu', by: '@mg_sound_visuals' },
+  dzem3: { src: 'pisarna-2026.jpg', w: 1217, h: 812, alt: 'Obiskovalci na kavču v Pisarni med Džem sessionom', by: '@mg_sound_visuals' },
+  anomalo: { src: 'pisarna-anomalo.jpg', w: 946, h: 632, alt: 'Zasedba Anomalo igra pred publiko v Pisarni', by: '@larameolic_creative' },
+  sk8a: { src: 'after-sk8-1.jpg', w: 1218, h: 812, alt: 'Skejter v skoku na SK8 contestu na Štuku', by: '@mg_sound_visuals' },
+  sk8b: { src: 'after-sk8-2.jpg', w: 1218, h: 812, alt: 'SK8 contest na Štuku pod transparentom Čuj ti, v Mariboru si', by: '@mg_sound_visuals' },
+  jazzSax: { src: 'pisarna-jazz-saksofon.jpg', w: 1083, h: 812, alt: 'Saksofonist na jazz večeru v Pisarni', by: '@mg_sound_visuals' },
+  jazzCrowd: { src: 'pisarna-jazz-publika.jpg', w: 1085, h: 812, alt: 'Publika na jazz večeru v Pisarni', by: '@mg_sound_visuals' },
+}
+
 export const series = [
   {
     slug: 'koncerti-v-pisarni',
     title: 'Koncerti v Pisarni',
     category: 'Glasba',
     image: { src: 'koncerti-pisarna.jpg', w: 1030, h: 687, alt: 'Akustični koncert mlade zasedbe v Pisarni' },
+    gallery: [photos.anomalo, photos.dzem1, photos.dzem2],
     lead: 'Vsak petek zvečer mali oder v Pisarni za mlade glasbenike.',
     body: [
       'Že ko je nastajala ideja za Pisarno, smo želeli, da del njene zgodbe pišejo mladi glasbeniki. Zato ob petkih zvečer oder v Pisarni pripada tistim, ki šele začenjajo.',
@@ -61,10 +80,11 @@ export const series = [
     title: 'Jazz večeri',
     category: 'Glasba',
     image: { src: 'jazz.jpg', w: 1400, h: 788, alt: 'Jazz trio igra v Pisarni' },
+    gallery: [photos.jazzSax, photos.jazzCrowd],
     lead: 'Jazz za mlade, v živo in od blizu.',
     body: [
       'Z Jazz večeri želimo jazz približati mladim. Večeri združujejo koncert, poslušanje in pogovor z glasbeniki ter pokažejo, od kod ta glasba prihaja.',
-      'Septembra 2026 smo z Lovro Mori Jazz Quintetom odprli Pisarno.',
+      'Septembra 2026 smo z Lovro Mori Jazz Quintetom odprli Pisarno, novembra je v njej igrala zasedba Rene Grajfoner brings fellowship.',
     ],
     facts: ['Večkrat letno', 'Pisarna, Vetrinjska 30'],
   },

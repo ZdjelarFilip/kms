@@ -1,6 +1,7 @@
 // Dogodki. Datumi v obliki YYYY-MM-DD. Tone: 'red' | 'paper' | 'ink' določa barvo vstopnice.
 // Dogodki z datumom so preverjeni (natečajni brief). Serije nimajo objavljenih terminov –
 // ko KMŠ objavi datum, dodaj vnos v `events`.
+import { photos as ph } from './series.js'
 
 // Filtri: samo vrste, ki jih program ali arhiv res imata.
 export const categories = ['Vse', 'Glasba', 'Zabava', 'Kultura', 'Dobrodelnost']
@@ -56,20 +57,24 @@ export const past = [
   {
     id: 'dzem-session-vol-2', title: 'Džem session vol. 2', date: '2026-11-27', time: '20.00', place: 'Pisarna, Vetrinjska 30', category: 'Glasba',
     text: 'Odprt oder za vse, ki so želeli špilati, džemati ali peti. Inštrumente so priskrbeli v Pisarni.',
+    photos: [ph.dzem1, ph.dzem2, ph.dzem3], post: 'https://www.instagram.com/p/DgS-U3VwHAG/',
   },
   {
     id: 'anomalo', title: 'Anomalo', date: '2026-11-21', time: '21.00', place: 'Pisarna, Vetrinjska 30', category: 'Glasba',
     text: 'Sanja, Teodor, Jure, Marko in Gašper: peterica, ki pop prepleta s synthi, elektronskimi ritmi in atmosferično kitaro.',
+    photos: [ph.anomalo], post: 'https://www.instagram.com/p/DgDSL9xQZIc/',
   },
   {
     id: 'after-2026', title: 'aFTeR 2026 | SK8 contest', date: '2026-11-20', time: '18.00', end: '4.00', place: 'Štuk', category: 'Zabava',
     text: 'Najprej SK8 contest, nato aFTeR do štirih zjutraj s 360° DJ seti: Zidane, Rotor Motor ter Minjas × Ajsi.',
     price: 'Karta za aFTeR 10 €, za člane KMŠ 8 € v Pisarni.',
+    photos: [ph.sk8b, ph.sk8a], post: 'https://www.instagram.com/p/DgDTN1fCJMX/',
   },
   { id: 'kms-furez-na-stuku-2026', title: 'KMŠ Furež na Štuku', date: '2026-11-17', place: 'Štuk', category: 'Zabava' },
   {
     id: 'rene-grajfoner', title: 'Rene Grajfoner brings fellowship', date: '2026-11-14', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'jazz-veceri',
     text: 'Mednarodna peterica z avtorskimi komadi, ki jazz prepletajo s progresivnimi in eksperimentalnimi elementi.',
+    photos: [ph.jazzSax, ph.jazzCrowd], post: 'https://www.instagram.com/p/DfwwmJ5EWF4/',
   },
   {
     id: 'dmb-projekt', title: 'DmB Projekt', date: '2026-11-13', time: '21.00', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'koncerti-v-pisarni',

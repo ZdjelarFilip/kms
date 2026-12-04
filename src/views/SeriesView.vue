@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
 import { findSeries, series, img, srcset } from '../data/series.js'
+import PhotoCredit from '../components/PhotoCredit.vue'
 
 const props = defineProps({ slug: { type: String, required: true } })
 const item = computed(() => findSeries(props.slug))
@@ -55,6 +56,9 @@ const others = computed(() => series.filter((s) => s.slug !== props.slug).slice(
           loading="lazy"
           decoding="async"
         />
+      </div>
+      <div v-if="item.gallery?.some((g) => g.by)" class="wrap">
+        <PhotoCredit :photos="item.gallery" />
       </div>
     </section>
 

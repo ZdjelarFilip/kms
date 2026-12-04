@@ -3,8 +3,9 @@
 import { computed, ref, watchEffect } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
 import TicketCard from '../components/TicketCard.vue'
+import PhotoCredit from '../components/PhotoCredit.vue'
 import { findEvent, isPast, longDate, upcoming } from '../data/events.js'
-import { series } from '../data/series.js'
+import { series, img, srcset } from '../data/series.js'
 import { contact } from '../data/site.js'
 import { downloadIcs } from '../lib/ics.js'
 
@@ -56,7 +57,10 @@ async function share() {
       <!-- The price stands in the facts below, so the ticket leaves it out. -->
       <TicketCard :event="{ ...event, price: null }" title-tag="h1" :link="false" class="hero-ticket" />
 
-      <p v-if="past" class="past-note"><AppIcon name="calendar" :size="18" /> Ta dogodek je že mimo. Spodaj so naslednji.</p>
+      <p v-if="past" class="past-note">
+        <AppIcon name="calendar" :size="18" />
+        {{ event.photos?.length ? 'Ta dogodek je že mimo. Spodaj so fotografije in naslednji dogodki.' : 'Ta dogodek je že mimo. Spodaj so naslednji.' }}
+      </p>
 
       <dl class="facts">
         <div>
@@ -79,6 +83,21 @@ async function share() {
           <dd><RouterLink :to="`/dogodki/${inSeries.slug}`" class="link">{{ inSeries.title }} <AppIcon name="arrow-right" :size="14" /></RouterLink></dd>
         </div>
       </dl>
+
+      <section v-if="event.photos?.length" class="photos" aria-labelledby="photos-title">
+        <h2 id="photos-title">Fotografije</h2>
+        <div class="photo-grid" :class="`n${event.photos.length}`" data-gallery>
+          <img
+            v-for="(p, i) in event.photos"
+            :key="p.src"
+            v-zoom
+            :src="img(p.src)" :srcset="srcset(p.src)"
+            :sizes="event.photos.length === 1 || (event.photos.length === 3 && i === 0) ? '(min-width: 840px) 760px, 100vw' : '(min-width: 840px) 374px, 50vw'"
+            :width="p.w" :height="p.h" :alt="p.alt" loading="lazy" decoding="async"
+          />
+        </div>
+        <PhotoCredit :photos="event.photos" :post="event.post" />
+      </section>
 
       <div v-if="!past" class="actions">
         <button type="button" class="btn btn-primary" @click="downloadIcs(event)">
@@ -160,6 +179,12 @@ async function share() {
 @media (max-width: 599px) {
   .facts > div { grid-template-columns: 1fr; gap: 4px; }
 }
+
+.photos { margin-top: 48px; }
+.photos h2 { font-size: var(--fs-h3); margin-bottom: 16px; }
+.photo-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.photo-grid img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-card); }
+.photo-grid.n1 img, .photo-grid.n3 img:first-child { grid-column: 1 / -1; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 @media (max-width: 599px) { .actions .btn { flex: 1 1 100%; justify-content: center; } }

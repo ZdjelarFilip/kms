@@ -25,3 +25,14 @@ OK   team/doroteja-plohl.jpg          300x300    <- https://www.klub-kms.si/wp-c
 OK   team/enej-polanec.jpg            300x300    <- https://www.klub-kms.si/wp-content/uploads/2025/12/Enej01-2-300x300.jpg
 OK   team/eva-polic.jpg               300x300    <- https://www.klub-kms.si/wp-content/uploads/2025/12/Eva02-300x300.jpg
 OK   team/zala-gluk.jpg               300x300    <- https://www.klub-kms.si/wp-content/uploads/2025/12/zala-2-300x300.jpg
+
+# November 2026, posnetki zaslona objav na Instagramu (fotografi podpisani v objavah; na strani pod fotografijami)
+OK   pisarna-dzem-1.jpg               1206x812   <- https://www.instagram.com/p/DgS-U3VwHAG/  Džem session vol. 2, 27. 11. 2026, @mg_sound_visuals
+OK   pisarna-dzem-2.jpg               1217x812   <- https://www.instagram.com/p/DgS-U3VwHAG/  Džem session vol. 2, @mg_sound_visuals
+OK   pisarna-2026.jpg                 1217x812   <- https://www.instagram.com/p/DgS-U3VwHAG/  Džem session vol. 2, @mg_sound_visuals
+OK   pisarna-anomalo.jpg              946x632    <- https://www.instagram.com/p/DgDSL9xQZIc/  Anomalo, 21. 11. 2026, @larameolic_creative
+OK   after-sk8-1.jpg                  1218x812   <- https://www.instagram.com/p/DgDTN1fCJMX/  aFTeR 2026 | SK8 contest, 20. 11. 2026, @mg_sound_visuals
+OK   after-sk8-2.jpg                  1218x812   <- https://www.instagram.com/p/DgDTN1fCJMX/  aFTeR 2026 | SK8 contest, @mg_sound_visuals
+OK   pisarna-jazz-publika.jpg         1085x812   <- https://www.instagram.com/p/DfwwmJ5EWF4/  Rene Grajfoner brings fellowship, 14. 11. 2026, @mg_sound_visuals
+OK   pisarna-jazz-saksofon.jpg        1083x812   <- https://www.instagram.com/p/DfwwmJ5EWF4/  Rene Grajfoner brings fellowship, @mg_sound_visuals
+OK   team/mai-stiglic.jpg             300x300    <- https://www.klub-kms.si/wp-content/uploads/2024/01/Mai-Stiglic-scaled.jpg (izrez)

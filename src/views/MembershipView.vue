@@ -18,7 +18,7 @@ const highlights = [
   {
     title: 'Pisarna na Vetrinjski 30',
     text: 'Prostor za učenje in delo sredi mesta, ob petkih koncerti, med tednom kvizi, delavnice in turnirji.',
-    image: { src: 'pisarna-1.jpg', w: 1400, h: 933, alt: 'Notranjost Pisarne' },
+    image: { src: 'pisarna-2026.jpg', w: 1217, h: 812, alt: 'Člani na kavču v Pisarni' },
     to: '/pisarna',
     link: 'O Pisarni',
   },
@@ -26,7 +26,7 @@ const highlights = [
     title: 'Članske cene vstopnic',
     text: 'Na dogodkih KMŠ plačaš manj. Karta za aFTeR na Štuku je stala 8 € namesto 10 €, prijavnina za turnir Šnops² je 3 € namesto 5 €. Članske karte kupiš v Pisarni.',
     note: 'Cene iz napovedi KMŠ na Instagramu, november 2026.',
-    image: { src: 'publika.jpg', w: 1400, h: 825, alt: 'Množica na koncertu KMŠ' },
+    image: { src: 'after-sk8-2.jpg', w: 1218, h: 812, alt: 'SK8 contest pred aFTeR na Štuku, november 2026' },
     to: '/dogodki',
     link: 'Prihajajoči dogodki',
   },

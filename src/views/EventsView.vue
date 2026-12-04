@@ -77,7 +77,7 @@ const shownSeries = computed(() =>
           <li v-for="e in shownPast" :key="e.id">
             <RouterLink :to="`/dogodek/${e.id}`" class="past-row">
               <span class="past-date num">{{ formatDate(e.date) }}</span>
-              <span class="past-title">{{ e.title }}</span>
+              <span class="past-title">{{ e.title }}<span v-if="e.photos" class="has-photos"><AppIcon name="camera" :size="14" /> fotografije</span></span>
               <span class="meta">{{ e.place }}</span>
               <AppIcon name="arrow-right" :size="18" class="past-arrow" />
             </RouterLink>
@@ -184,6 +184,21 @@ const shownSeries = computed(() =>
 .past-date { font-size: var(--fs-ui); color: var(--ink-2); }
 .past-title { font-family: var(--font-display); font-size: var(--fs-title); font-weight: 500; transition: color var(--t-fast) var(--ease); }
 .past-row:hover .past-title { color: var(--red); }
+.has-photos {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--raised);
+  font-family: var(--font-body);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  color: var(--ink-2);
+  vertical-align: 2px;
+  white-space: nowrap;
+}
 .past-row:hover .past-arrow { color: var(--red); transform: translateX(3px); }
 
 .series {

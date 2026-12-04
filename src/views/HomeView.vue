@@ -110,8 +110,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
     <section class="section pisarna">
       <div class="wrap pisarna-grid">
         <div class="pisarna-photos">
-          <img :src="img('pisarna-1.jpg')" :srcset="srcset('pisarna-1.jpg')" sizes="(min-width: 960px) 32vw, 58vw" width="1400" height="933" alt="Notranjost Pisarne z mizami in odrom" loading="lazy" decoding="async" />
-          <img :src="img('pisarna-2.jpg')" :srcset="srcset('pisarna-2.jpg')" sizes="(min-width: 960px) 23vw, 42vw" width="1400" height="933" alt="Šank v Pisarni" loading="lazy" decoding="async" />
+          <img :src="img('pisarna-jazz-publika.jpg')" :srcset="srcset('pisarna-jazz-publika.jpg')" sizes="(min-width: 960px) 32vw, 58vw" width="1085" height="812" alt="Pisarna polna poslušalcev na jazz večeru" loading="lazy" decoding="async" />
+          <img :src="img('pisarna-dzem-1.jpg')" :srcset="srcset('pisarna-dzem-1.jpg')" sizes="(min-width: 960px) 23vw, 42vw" width="1206" height="812" alt="Pevec s kitaro na petkovem odru v Pisarni" loading="lazy" decoding="async" />
         </div>
         <div class="pisarna-copy">
           <h2>Tvoj prostor na Vetrinjski 30</h2>

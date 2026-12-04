@@ -5,7 +5,13 @@ import OpenStatus from '../components/OpenStatus.vue'
 import TicketCard from '../components/TicketCard.vue'
 import { contact, hours } from '../data/site.js'
 import { upcoming } from '../data/events.js'
-import { img, srcset } from '../data/series.js'
+import { img, srcset, photos } from '../data/series.js'
+import PhotoCredit from '../components/PhotoCredit.vue'
+
+// Pisarna novembra 2026: jazz večer, kavč in oder na Džem sessionu.
+const room = { ...photos.jazzCrowd, alt: 'Pisarna polna poslušalcev na jazz večeru, november 2026' }
+const sofa = photos.dzem3
+const stage = photos.dzem1
 
 const atOffice = upcoming().filter((e) => e.place.startsWith('Pisarna')).slice(0, 2)
 
@@ -28,9 +34,12 @@ const uses = [
 
     <section class="photos-section">
       <div class="wrap photos" data-gallery>
-        <img v-zoom :src="img('pisarna-1.jpg')" :srcset="srcset('pisarna-1.jpg')" sizes="(min-width: 900px) 66vw, 100vw" width="1400" height="933" alt="Pisarna od znotraj: mize, stoli in oder" fetchpriority="high" />
-        <img v-zoom :src="img('pisarna-2.jpg')" :srcset="srcset('pisarna-2.jpg')" sizes="(min-width: 900px) 33vw, 50vw" width="1400" height="933" alt="Šank v Pisarni z napisom Pisarna" loading="lazy" decoding="async" />
-        <img v-zoom :src="img('koncerti-pisarna.jpg')" :srcset="srcset('koncerti-pisarna.jpg')" sizes="(min-width: 900px) 33vw, 50vw" width="1030" height="687" alt="Akustični koncert v Pisarni" loading="lazy" decoding="async" />
+        <img v-zoom :src="img(room.src)" :srcset="srcset(room.src)" sizes="(min-width: 900px) 66vw, 100vw" :width="room.w" :height="room.h" :alt="room.alt" fetchpriority="high" />
+        <img v-zoom :src="img(sofa.src)" :srcset="srcset(sofa.src)" sizes="(min-width: 900px) 33vw, 50vw" :width="sofa.w" :height="sofa.h" :alt="sofa.alt" loading="lazy" decoding="async" />
+        <img v-zoom :src="img(stage.src)" :srcset="srcset(stage.src)" sizes="(min-width: 900px) 33vw, 50vw" :width="stage.w" :height="stage.h" :alt="stage.alt" loading="lazy" decoding="async" />
+      </div>
+      <div class="wrap">
+        <PhotoCredit :photos="[room, sofa, stage]" />
       </div>
     </section>
 
