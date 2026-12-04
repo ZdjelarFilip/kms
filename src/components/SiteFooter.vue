@@ -92,8 +92,10 @@ const year = new Date().getFullYear()
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .brand-col, .office-col { grid-column: 1 / -1; }
+/* Desktop: each column is as wide as its content and the free space is shared equally between them,
+   so logo → Pisarna → Kontakt → Klub are the same distance apart. */
 @media (min-width: 900px) {
-  .grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  .grid { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 48px; }
   .brand-col, .office-col { grid-column: auto; }
 }
 
