@@ -101,6 +101,20 @@ await test('a shared event link carries that event in its preview tags (before a
   expect(map.includes('/projekti/medgeneracijska-pomoc/kviz'), 'sitemap misses the quiz')
 })
 
+await test('installable app: manifest, and the programme opens offline after one visit', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  const p = await ctx.newPage()
+  await p.goto(`${base}/`, { waitUntil: 'networkidle' })
+  const manifest = await (await fetch(`${base}/manifest.webmanifest`)).json()
+  expect(manifest.icons?.some((i) => i.purpose === 'maskable'), 'manifest has no maskable icon')
+  await p.evaluate(() => navigator.serviceWorker.ready)
+  await ctx.setOffline(true)
+  await p.goto(`${base}/dogodki`)
+  expect(await p.locator('.ticket').count() > 0, 'no tickets on the programme offline')
+  expect(await p.locator('.offline').isVisible(), 'no offline notice')
+  await ctx.close()
+})
+
 await test('unknown address shows the not-found page', async () => {
   await desktop.goto(`${base}/ni-te-strani`, { waitUntil: 'networkidle' })
   expect((await desktop.locator('h1').first().textContent()).length > 0, 'no heading')

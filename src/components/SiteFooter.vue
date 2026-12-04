@@ -1,6 +1,7 @@
 <script setup>
 import AppIcon from './AppIcon.vue'
 import KmsLogo from './KmsLogo.vue'
+import InstallApp from './InstallApp.vue'
 import NewsletterForm from './NewsletterForm.vue'
 import { contact, hours, socials, partners } from '../data/site.js'
 
@@ -21,6 +22,7 @@ const year = new Date().getFullYear()
       <div class="grid">
         <div class="col brand-col">
           <KmsLogo inverse />
+          <InstallApp />
         </div>
 
         <div class="col office-col">

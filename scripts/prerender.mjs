@@ -2,6 +2,7 @@
 // image, so a shared link shows the event or story it points to (link previews do not run JavaScript).
 // The app itself is the same on every page. Also writes sitemap.xml from the same list of addresses.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { dirname, join } from 'node:path'
 import { metaFor, allPaths, SITE } from '../src/data/pages.js'
 
@@ -49,4 +50,19 @@ ${paths.map((p) => `  <url><loc>${SITE}${encodeURI(p)}</loc></url>`).join('\n')}
 </urlset>
 `
 writeFileSync(join(dist, 'sitemap.xml'), sitemap)
-console.log(`prerender: ${written} pages, ${[...ogImages].length} rendered preview images, sitemap with ${paths.length} addresses`)
+// Service worker: precache the app (all built files) and the pages people open on the go,
+// so the programme opens without a connection once the site has been visited.
+// Fonts: only the Latin subsets the Slovenian text uses (Fontsource also ships Cyrillic, Greek, Vietnamese).
+const assets = readdirSync(join(dist, 'assets'))
+  .filter((f) => /\.(js|css)$/.test(f) || (/\.woff2$/.test(f) && /-latin(-ext)?-/.test(f)))
+  .map((f) => `/assets/${f}`)
+const precache = ['/', '/dogodki', '/pisarna', '/kontakt', '/clanstvo', '/manifest.webmanifest', '/icon-192.png', '/img/logo-mark.png', ...assets]
+const version = createHash('sha256').update(precache.join('\n') + shell).digest('hex').slice(0, 12)
+const swFile = join(dist, 'sw.js')
+const sw = readFileSync(swFile, 'utf8')
+  .replace("const VERSION = 'dev'", `const VERSION = '${version}'`)
+  .replace('const PRECACHE = []', `const PRECACHE = ${JSON.stringify(precache)}`)
+if (!sw.includes(version)) throw new Error('sw.js placeholders not found')
+writeFileSync(swFile, sw)
+
+console.log(`prerender: ${written} pages, ${[...ogImages].length} rendered preview images, sitemap with ${paths.length} addresses, ${precache.length} files precached (sw ${version})`)
