@@ -89,11 +89,11 @@ function onTouchEnd(e) {
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgba(20, 18, 15, 0.94);
+  background: #14120f;
   color: #f2eee7;
   overflow: hidden;
 }
-.viewer::backdrop { background: rgba(20, 18, 15, 0.6); }
+.viewer::backdrop { background: #14120f; }
 .viewer[open] { animation: fade-in 180ms var(--ease); }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
