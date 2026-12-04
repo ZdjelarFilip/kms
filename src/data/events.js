@@ -34,9 +34,20 @@ export const events = [
     id: 'sophy', title: 'Sophy & The Engineers', date: '2026-12-11', time: '21.00', place: PISARNA, category: 'Glasba', series: 'koncerti-v-pisarni',
     text: 'Petkov koncert. Skupina pevke Sofije Črnivec, ki je izdala prvenec Che ratta z desetimi skladbami.',
   },
-  { id: 'lamar-belina', title: 'Lamar Belina', date: '2026-12-12', time: '21.00', place: PISARNA, category: 'Glasba', text: 'Sobotni špil' },
-  { id: 'pub-kviz', title: 'Pub kviz', date: '2026-12-15', time: '18.00', place: PISARNA, category: 'Zabava' },
-  { id: 'bozicna-trivia', title: 'Božična trivia', date: '2026-12-17', time: '19.00', place: PISARNA, category: 'Zabava' },
+  // Spodnjih pet opisov ni iz objave organizatorja: povedo le, kaj dogodek je, brez cen, nagrad in pravil.
+  // Zamenjaj jih, ko KMŠ ali Pisarna objavi podrobnosti.
+  {
+    id: 'lamar-belina', title: 'Lamar Belina', date: '2026-12-12', time: '21.00', place: PISARNA, category: 'Glasba',
+    text: 'Sobotni špil v Pisarni: Lamar Belina v živo na malem odru. Pridi na pijačo in poslušat.',
+  },
+  {
+    id: 'pub-kviz', title: 'Pub kviz', date: '2026-12-15', time: '18.00', place: PISARNA, category: 'Zabava',
+    text: 'Zberi ekipo in preveri, kdo za mizo res kaj ve. Vprašanja iz vsega malo, zmagovalcem pa slava do naslednjega kviza.',
+  },
+  {
+    id: 'bozicna-trivia', title: 'Božična trivia', date: '2026-12-17', time: '19.00', place: PISARNA, category: 'Zabava',
+    text: 'Kviz v prazničnem duhu, z vprašanji o vsem, kar spada k decembru. Pridi s kolegi, kuhanček je že na šanku.',
+  },
   {
     id: 'utrinek-pravljice', title: 'Utrinek pravljice', date: '2026-12-18', time: '17.00', place: PISARNA, category: 'Dobrodelnost',
     text: 'Dobrodelni dogodek KMŠ. Na prejšnji izvedbi so izdelovali božične okraske in voščilnice ter jih podarjali v zameno za prispevke za otroka v stiski.',
@@ -45,8 +56,14 @@ export const events = [
     id: 'dzem-session', title: 'Džem session vol. 3', date: '2026-12-18', time: '20.00', place: PISARNA, category: 'Glasba',
     text: 'Odprt oder za vse, ki bi špilali, džemali ali peli. Na prejšnjem so inštrumente priskrbeli v Pisarni. Lahko prideš tudi samo poslušat.',
   },
-  { id: 'blefiraj', title: 'Blefiraj za dnar', date: '2026-12-22', time: '18.00', place: PISARNA, category: 'Zabava' },
-  { id: 'mario-kart', title: 'Mario Kart turnir', date: '2026-12-23', time: '20.00', place: PISARNA, category: 'Zabava' },
+  {
+    id: 'blefiraj', title: 'Blefiraj za dnar', date: '2026-12-22', time: '18.00', place: PISARNA, category: 'Zabava',
+    text: 'Večer blefa v Pisarni. Kdo ima najboljši pokerski obraz? Pridi preverit, ali te kolegi preberejo.',
+  },
+  {
+    id: 'mario-kart', title: 'Mario Kart turnir', date: '2026-12-23', time: '20.00', place: PISARNA, category: 'Zabava',
+    text: 'Bananice, želve in zadnji krog, ki odloči vse. Pridi tekmovat ali pa samo navijat s kavča.',
+  },
   {
     id: 'spank-xxx', title: 'KMŠ & Spank XXX / Rotormotor', date: '2026-12-26', time: '20.00', place: 'Spank, Ulica heroja Tomšiča 9', category: 'Glasba',
     text: 'Spank Maribor praznuje 30 let. Snowboard in freeski rail jam s cash for tricks se začne ob 17.00, zvečer afterparty z Rotor Motor. KMŠ je med partnerji.',

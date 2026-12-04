@@ -172,6 +172,14 @@ const anchors = [
   font-size: var(--fs-ui);
   font-weight: 600;
 }
+/* Members without a portrait get a monogram in the club's red, not an invented face. */
+span.avatar {
+  background: color-mix(in srgb, var(--red) 12%, var(--card));
+  color: var(--red);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 22%, transparent);
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
 .who { display: grid; }
 .name { font-weight: 500; }
 .role { font-size: var(--fs-ui); color: var(--ink-3); }
