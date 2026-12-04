@@ -260,9 +260,9 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 /* Narrow phones: three columns would clip »13.000+«, so each figure gets its own row. */
 @media (max-width: 399px) {
   .stats-grid { grid-template-columns: 1fr; }
-  .stat { grid-template-columns: 7ch 1fr; align-items: baseline; gap: 16px; padding: 20px 0; }
+  .stat { grid-template-columns: 136px 1fr; align-items: baseline; gap: 12px; padding: 20px 0; }
   .stat + .stat { border-left: 0; border-top: 1px solid rgba(239, 233, 222, 0.12); padding-left: 0; }
-  .stat-value { font-size: 36px; }
+  .stat-value { font-size: 34px; white-space: nowrap; }
 }
 .stat-label { font-size: 14px; color: var(--night-ink-2); max-width: 18ch; }
 @media (min-width: 900px) { .stat-label { font-size: 16px; } }
