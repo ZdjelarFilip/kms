@@ -17,16 +17,19 @@ import { contact, hours, socials, partners } from '../data/site.js'
           <AppIcon name="mail" />
           <span class="label">E-pošta</span>
           <span class="value">{{ contact.email }}</span>
+          <span class="action">Napiši e-pošto <AppIcon name="arrow-right" :size="16" /></span>
         </a>
         <a :href="contact.phoneHref" class="card tile">
           <AppIcon name="phone" />
           <span class="label">Telefon · {{ contact.phonePerson }}</span>
           <span class="value num">{{ contact.phone }}</span>
+          <span class="action">Pokliči <AppIcon name="arrow-right" :size="16" /></span>
         </a>
         <a :href="contact.mapUrl" target="_blank" rel="noopener" class="card tile">
           <AppIcon name="map-pin" />
           <span class="label">Naslov</span>
           <span class="value">{{ contact.street }}, {{ contact.city }}</span>
+          <span class="action">Odpri v zemljevidu <AppIcon name="arrow-up-right" :size="16" /></span>
         </a>
       </div>
 
@@ -80,8 +83,21 @@ import { contact, hours, socials, partners } from '../data/site.js'
   padding: 24px;
   transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
 }
-.tile svg { color: var(--ink-3); margin-bottom: 16px; }
+.tile > svg { color: var(--ink-3); margin-bottom: 16px; }
+/* Each card says what a tap does: write, call, or open the map (Google Maps opens the Maps app on a phone). */
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  color: var(--ink);
+}
+.action :deep(svg) { margin: 0; color: currentColor; transition: transform var(--t-fast) var(--ease); }
 .tile:hover { border-color: var(--line-strong); }
+.tile:hover .action { color: var(--red); }
+.tile:hover .action :deep(svg) { transform: translateX(3px); }
 .label { font-size: var(--fs-ui); color: var(--ink-3); }
 .value { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 
