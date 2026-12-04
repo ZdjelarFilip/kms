@@ -10,9 +10,8 @@ import { news } from '../data/news.js'
 import { series, img, srcset } from '../data/series.js'
 
 const next = computed(() => upcoming())
-// The hero pins the next event to the photo; the section below continues from the one after it.
-const heroEvent = computed(() => next.value[0] || null)
-const more = computed(() => (next.value.length > 1 ? next.value.slice(1, 5) : next.value.slice(0, 4)))
+// The hero is words and a photo only; the events start in their own section below.
+const more = computed(() => next.value.slice(0, 4))
 const latest = news.slice(0, 3)
 const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrodelnost', 'kms-kreativa']
   .map((slug) => series.find((s) => s.slug === slug))
@@ -21,7 +20,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
 
 <template>
   <div>
-    <!-- Hero: the club's own voice, a real crowd, and the next event pinned to the photo -->
+    <!-- Hero: the club's own voice and a real crowd; nothing laid over the photo -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -52,9 +51,6 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
             alt="Polna dvorana študentov z dvignjenimi rokami na koncertu KMŠ"
             fetchpriority="high"
           />
-          <div v-if="heroEvent" class="hero-ticket" aria-label="Naslednji dogodek">
-            <TicketCard :event="heroEvent" compact title-tag="p" />
-          </div>
         </figure>
       </div>
     </section>
@@ -98,7 +94,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2>Še prihaja</h2>
+            <h2>Prihajajoči dogodki</h2>
             <p>Kart ne bo neomejeno, pridi ponje pravočasno</p>
           </div>
           <RouterLink to="/dogodki" class="link head-link">Vsi dogodki <AppIcon name="arrow-right" :size="16" /></RouterLink>
@@ -193,19 +189,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   border-radius: var(--r-panel);
   background: var(--night);
 }
-/* The next event is one ticket pinned over the bottom edge of the photo, the same way at every width:
-   inset 16px from the left, never wider than 460px, so it never covers the crowd or sticks out of the column. */
-.hero-ticket {
-  position: relative;
-  width: min(460px, calc(100% - 32px));
-  margin: -44px 0 0 16px;
-  filter: drop-shadow(0 6px 14px rgba(31, 27, 22, 0.16)) drop-shadow(0 1px 2px rgba(31, 27, 22, 0.08));
-}
 @media (min-width: 600px) and (max-width: 959px) { .hero-photo { aspect-ratio: 16 / 9; } }
-@media (min-width: 960px) {
-  .hero-photo { aspect-ratio: 5 / 4; }
-  .hero-ticket { margin: -56px 0 0 24px; width: min(460px, calc(100% - 48px)); }
-}
+@media (min-width: 960px) { .hero-photo { aspect-ratio: 5 / 4; } }
 
 /* Strip */
 .strip-section { padding-bottom: 72px; }
