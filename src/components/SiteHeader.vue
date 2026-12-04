@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
 <template>
   <header class="header" :class="{ scrolled: scrolled || open }">
     <div class="wrap bar">
-      <RouterLink to="/" class="brand" aria-label="KMŠ – domov">
+      <RouterLink to="/" class="brand" aria-label="Klub mariborskih študentov, domača stran">
         <KmsLogo />
       </RouterLink>
 

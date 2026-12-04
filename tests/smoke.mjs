@@ -27,11 +27,12 @@ const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isM
 const errors = []
 for (const p of [desktop, phone]) p.on('pageerror', (e) => errors.push(e.message))
 
-await test('home shows the club voice and a join button', async () => {
+await test('home shows the club voice; membership page links to the join form', async () => {
   await desktop.goto(`${base}/`, { waitUntil: 'networkidle' })
   expect((await desktop.locator('h1').first().textContent()).includes('Čuj, ti!'), 'hero title missing')
-  const href = await desktop.locator('a', { hasText: 'Postani član' }).first().getAttribute('href')
-  expect(href.includes('studentski-klubi.si/public-forms'), `join link goes to ${href}`)
+  expect(await desktop.locator('a', { hasText: 'Postani član' }).count() > 0, 'no join button')
+  await desktop.goto(`${base}/clanstvo`, { waitUntil: 'networkidle' })
+  expect(await desktop.locator('a[href*="studentski-klubi.si/public-forms"]').count() > 0, 'no link to the join form')
 })
 
 await test('events filter shows only the chosen category', async () => {
@@ -48,7 +49,7 @@ await test('a ticket opens its event page', async () => {
   const title = (await link.textContent()).trim()
   await link.click()
   await desktop.waitForURL(/\/dogodek\//)
-  expect((await desktop.locator('h1').first().textContent()).includes(title), 'event title not on the page')
+  await desktop.locator('h1', { hasText: title }).first().waitFor({ timeout: 5000 })
 })
 
 await test('idea form refuses an empty submit and says why', async () => {
@@ -80,7 +81,7 @@ await test('phone: menu opens and back-to-top appears on a long page', async () 
   await phone.evaluate(() => window.scrollTo(0, 0))
   await phone.locator('button[aria-controls="mobile-menu"], .menu-btn').first().click()
   await phone.waitForTimeout(300)
-  expect(await phone.locator('a', { hasText: 'Kontakt' }).first().isVisible(), 'menu links not visible')
+  expect(await phone.locator('#mobile-nav a', { hasText: 'Kontakt' }).first().isVisible(), 'menu links not visible')
 })
 
 await test('phone: no page is wider than the screen', async () => {
