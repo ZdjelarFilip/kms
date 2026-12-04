@@ -96,7 +96,7 @@ onBeforeUnmount(() => {
   gap: 24px;
 }
 
-.brand { text-decoration: none; display: flex; align-items: center; }
+.brand { text-decoration: none; display: flex; align-items: center; flex-shrink: 0; }
 
 .nav { display: none; gap: 4px; margin-left: auto; }
 
@@ -116,6 +116,10 @@ onBeforeUnmount(() => {
 .nav-link.on { color: var(--ink); background: var(--raised); }
 
 .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+/* Very narrow phones: the logo keeps its size; »Postani član« stays in the hero and in the menu. */
+@media (max-width: 379px) {
+  .actions .btn-primary { display: none; }
+}
 
 .menu-btn {
   display: inline-grid;

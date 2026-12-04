@@ -12,6 +12,8 @@ const sizes = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'laptop', width: 1280, height: 800, only: ['', 'dogodki'] },
   { name: 'tablet', width: 900, height: 1200, only: ['', 'dogodki'] },
+  { name: 'mid', width: 1000, height: 800, only: [''] },
+  { name: 'small', width: 320, height: 700, only: ['', 'dogodki'] },
   { name: 'mobile', width: 390, height: 844, deviceScaleFactor: 2, isMobile: true },
 ]
 
@@ -30,6 +32,8 @@ for (const size of sizes) {
       window.scrollTo(0, 0)
     })
     await page.waitForTimeout(700)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    if (overflow > 0) errors.push(`[${size.name}] /${r} is ${overflow}px wider than the screen`)
     const file = `${out}/${size.name}-${r.replace(/\//g, '_') || 'home'}.png`
     await page.screenshot({ path: file, fullPage: true })
     console.log('saved', file)

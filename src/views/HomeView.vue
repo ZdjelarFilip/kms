@@ -193,26 +193,18 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   border-radius: var(--r-panel);
   background: var(--night);
 }
-/* The next event is one ticket pinned to the photo. Same idea at every width, nothing sticks out of the photo:
-   phones: it overlaps the bottom edge; tablet and desktop: it sits inside the bottom-left corner. */
+/* The next event is one ticket pinned over the bottom edge of the photo, the same way at every width:
+   inset 16px from the left, never wider than 460px, so it never covers the crowd or sticks out of the column. */
 .hero-ticket {
   position: relative;
-  margin: -56px 14px 0;
-  filter: drop-shadow(0 10px 24px rgba(31, 27, 22, 0.22)) drop-shadow(0 1px 2px rgba(31, 27, 22, 0.1));
+  width: min(460px, calc(100% - 32px));
+  margin: -44px 0 0 16px;
+  filter: drop-shadow(0 6px 14px rgba(31, 27, 22, 0.16)) drop-shadow(0 1px 2px rgba(31, 27, 22, 0.08));
 }
-@media (min-width: 600px) {
-  .hero-photo { aspect-ratio: 16 / 9; }
-  .hero-ticket {
-    position: absolute;
-    left: 20px;
-    bottom: 20px;
-    width: min(440px, calc(100% - 40px));
-    margin: 0;
-  }
-}
+@media (min-width: 600px) and (max-width: 959px) { .hero-photo { aspect-ratio: 16 / 9; } }
 @media (min-width: 960px) {
   .hero-photo { aspect-ratio: 5 / 4; }
-  .hero-ticket { left: 24px; bottom: 24px; width: min(440px, calc(100% - 48px)); }
+  .hero-ticket { margin: -56px 0 0 24px; width: min(460px, calc(100% - 48px)); }
 }
 
 /* Strip */
