@@ -65,8 +65,9 @@ export const documents = [
 ]
 
 
-// Portreti z obstoječe strani (public/img/team). Kdor nima fotografije, dobi začetnice.
-const PHOTOS = {"Urban Kavkler": "urban-kavkler", "Jan Ozvaldič": "jan-ozvaldic", "Doroteja Plohl": "doroteja-plohl", "Gabriela Brodnjak": "gabriela-brodnjak", "Jan Kolbič": "jan-kolbic", "Enej Polanec": "enej-polanec", "Eva Polič": "eva-polic", "Zala Gluk": "zala-gluk"}
+// Portreti z obstoječe strani (public/img/team). Kdor nima fotografije, dobi začetnice
+// (tudi namesto sive silhuete, ki jo ima stara stran pri Janu Kolbiču).
+const PHOTOS = {"Urban Kavkler": "urban-kavkler", "Jan Ozvaldič": "jan-ozvaldic", "Doroteja Plohl": "doroteja-plohl", "Gabriela Brodnjak": "gabriela-brodnjak", "Enej Polanec": "enej-polanec", "Eva Polič": "eva-polic", "Zala Gluk": "zala-gluk", "Mai Štiglic": "mai-stiglic"}
 
 export function photoFor(name) {
   const slug = PHOTOS[name]
