@@ -17,7 +17,7 @@ const others = computed(() => upcoming().filter((e) => e.id !== props.id).slice(
 
 const when = computed(() => {
   const e = event.value
-  if (!e) return ''
+  if (!e || !e.time) return ''
   return e.end ? `${e.time}–${e.end}` : e.time
 })
 
@@ -61,7 +61,7 @@ async function share() {
       <dl class="facts">
         <div>
           <dt><AppIcon name="calendar" :size="18" /> Kdaj</dt>
-          <dd><span class="cap">{{ longDate(event.date) }}</span><br /><span class="num">{{ when }}</span></dd>
+          <dd><span class="cap">{{ longDate(event.date) }}</span><template v-if="when"><br /><span class="num">{{ when }}</span></template></dd>
         </div>
         <div>
           <dt><AppIcon name="map-pin" :size="18" /> Kje</dt>

@@ -30,8 +30,10 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
       <p v-if="event.text && !compact" class="text">{{ event.text }}</p>
       <p v-if="event.price && !compact" class="price">{{ event.price }}</p>
       <p class="where">
-        <span class="num">{{ event.time }}<template v-if="event.end">–{{ event.end }}</template></span>
-        <span class="sep" aria-hidden="true">·</span>
+        <template v-if="event.time">
+          <span class="num">{{ event.time }}<template v-if="event.end">–{{ event.end }}</template></span>
+          <span class="sep" aria-hidden="true">·</span>
+        </template>
         <span>{{ event.place }}</span>
       </p>
       <button v-if="calendar && event.id" type="button" class="cal" @click="downloadIcs(event)">

@@ -53,18 +53,34 @@ export const events = [
 // Pretekli dogodki 2026 (vir: Facebook in Instagram KMŠ, stanje 3. 12. 2026).
 // Pisarna: Instagram @pisarna_ (#pisarniškipetek, #jazzvpisarni, #sobotnišpil).
 export const past = [
-  { title: 'Džem session vol. 2', date: '2026-11-27', place: 'Pisarna, Vetrinjska 30', category: 'Glasba' },
-  { title: 'Anomalo', date: '2026-11-21', place: 'Pisarna, Vetrinjska 30', category: 'Glasba' },
-  { title: 'aFTeR 2026 | SK8 contest', date: '2026-11-20', place: 'Štuk', category: 'Zabava' },
-  { title: 'Rene Grajfoner brings fellowship', date: '2026-11-14', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'jazz-veceri' },
-  { title: 'DmB Projekt', date: '2026-11-13', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'koncerti-v-pisarni' },
-  { title: 'KMŠ Furež na Štuku', date: '2026-11-17', place: 'Štuk', category: 'Zabava' },
-  { title: 'Gusar party na Štuku', date: '2026-10-22', place: 'Štuk', category: 'Zabava' },
-  { title: 'Samo bedak kima – skejt, čevapi & rap', date: '2026-10-17', place: 'Ulica Pohorskega odreda 15', category: 'Glasba' },
-  { title: 'Študentska menjalnica', date: '2026-10-06', place: 'Pisarna, Vetrinjska 30', category: 'Dobrodelnost' },
-  { title: 'Otvoritev Pisarne z Lovro Mori Jazz Quintet', date: '2026-09-18', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'jazz-veceri' },
-  { title: 'KMŠ oder', date: '2026-06-27', place: 'Glavni trg', category: 'Glasba', series: 'kms-oder' },
-  { title: 'Pune ftrgan splav', date: '2026-06-12', place: 'Lent', category: 'Zabava' },
+  {
+    id: 'dzem-session-vol-2', title: 'Džem session vol. 2', date: '2026-11-27', time: '20.00', place: 'Pisarna, Vetrinjska 30', category: 'Glasba',
+    text: 'Odprt oder za vse, ki so želeli špilati, džemati ali peti. Inštrumente so priskrbeli v Pisarni.',
+  },
+  {
+    id: 'anomalo', title: 'Anomalo', date: '2026-11-21', time: '21.00', place: 'Pisarna, Vetrinjska 30', category: 'Glasba',
+    text: 'Sanja, Teodor, Jure, Marko in Gašper: peterica, ki pop prepleta s synthi, elektronskimi ritmi in atmosferično kitaro.',
+  },
+  {
+    id: 'after-2026', title: 'aFTeR 2026 | SK8 contest', date: '2026-11-20', time: '18.00', end: '4.00', place: 'Štuk', category: 'Zabava',
+    text: 'Najprej SK8 contest, nato aFTeR do štirih zjutraj s 360° DJ seti: Zidane, Rotor Motor ter Minjas × Ajsi.',
+    price: 'Karta za aFTeR 10 €, za člane KMŠ 8 € v Pisarni.',
+  },
+  { id: 'kms-furez-na-stuku-2026', title: 'KMŠ Furež na Štuku', date: '2026-11-17', place: 'Štuk', category: 'Zabava' },
+  {
+    id: 'rene-grajfoner', title: 'Rene Grajfoner brings fellowship', date: '2026-11-14', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'jazz-veceri',
+    text: 'Mednarodna peterica z avtorskimi komadi, ki jazz prepletajo s progresivnimi in eksperimentalnimi elementi.',
+  },
+  {
+    id: 'dmb-projekt', title: 'DmB Projekt', date: '2026-11-13', time: '21.00', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'koncerti-v-pisarni',
+    text: 'Vitja in Timotej mešata elektroniko z živimi bobni in kitaro, svoje komade pa s hiti, ki si jih že skoraj pozabil.',
+  },
+  { id: 'gusar-party-2026', title: 'Gusar party na Štuku', date: '2026-10-22', place: 'Štuk', category: 'Zabava' },
+  { id: 'samo-bedak-kima', title: 'Samo bedak kima – skejt, čevapi & rap', date: '2026-10-17', place: 'Ulica Pohorskega odreda 15', category: 'Glasba' },
+  { id: 'studentska-menjalnica-2026', title: 'Študentska menjalnica', date: '2026-10-06', place: 'Pisarna, Vetrinjska 30', category: 'Dobrodelnost' },
+  { id: 'otvoritev-pisarne-2026', title: 'Otvoritev Pisarne z Lovro Mori Jazz Quintet', date: '2026-09-18', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'jazz-veceri' },
+  { id: 'kms-oder-2026', title: 'KMŠ oder', date: '2026-06-27', place: 'Glavni trg', category: 'Glasba', series: 'kms-oder' },
+  { id: 'pune-ftrgan-splav-2026', title: 'Pune ftrgan splav', date: '2026-06-12', place: 'Lent', category: 'Zabava' },
 ]
 
 export const weekly = [
@@ -122,13 +138,13 @@ export function upcoming() {
 // Pretekli dogodki: že minuli iz napovednika + arhiv, najnovejši najprej.
 export function pastEvents() {
   const today = todayIso()
-  const fromProgramme = events.filter((e) => e.date < today).map(({ title, date, place, category, series }) => ({ title, date, place, category, series }))
+  const fromProgramme = events.filter((e) => e.date < today)
   return [...fromProgramme, ...past].sort((a, b) => b.date.localeCompare(a.date))
 }
 
-// En dogodek po id-ju: iz napovednika ali tedenska stalnica z naslednjim terminom.
+// En dogodek po id-ju: iz napovednika, iz arhiva ali tedenska stalnica z naslednjim terminom.
 export function findEvent(id) {
-  const one = events.find((e) => e.id === id)
+  const one = events.find((e) => e.id === id) || past.find((e) => e.id === id)
   if (one) return one
   const w = weekly.find((e) => e.id === id)
   return w ? { ...w, date: nextWeekday(w.weekday), time: w.when } : null

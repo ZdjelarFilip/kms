@@ -67,10 +67,13 @@ const shownSeries = computed(() =>
           </div>
         </div>
         <ol class="past">
-          <li v-for="e in shownPast" :key="e.title + e.date">
-            <span class="past-date num">{{ formatDate(e.date) }}</span>
-            <component :is="e.series ? 'RouterLink' : 'span'" :to="e.series ? `/dogodki/${e.series}` : undefined" class="past-title">{{ e.title }}</component>
-            <span class="meta">{{ e.place }}</span>
+          <li v-for="e in shownPast" :key="e.id">
+            <RouterLink :to="`/dogodek/${e.id}`" class="past-row">
+              <span class="past-date num">{{ formatDate(e.date) }}</span>
+              <span class="past-title">{{ e.title }}</span>
+              <span class="meta">{{ e.place }}</span>
+              <AppIcon name="arrow-right" :size="18" class="past-arrow" />
+            </RouterLink>
           </li>
         </ol>
       </div>
@@ -138,22 +141,28 @@ const shownSeries = computed(() =>
 .tinted { background: var(--raised); }
 .past-section { padding-top: 0; }
 .past { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.past li {
+/* Every row is one link to the event's page, with an arrow so it reads as one. */
+.past li { border-bottom: 1px solid var(--line); }
+.past-row {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: 110px 1fr 18px;
   gap: 2px 16px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--line);
   align-items: baseline;
+  color: var(--ink);
+  text-decoration: none;
 }
-.past .meta { grid-column: 2; }
+.past .meta { grid-column: 2; grid-row: 2; }
+.past-arrow { grid-column: 3; grid-row: 1 / span 2; align-self: center; color: var(--ink-3); transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 @media (min-width: 800px) {
-  .past li { grid-template-columns: 120px 1fr 260px; }
-  .past .meta { grid-column: auto; text-align: right; }
+  .past-row { grid-template-columns: 120px 1fr 260px 18px; }
+  .past .meta { grid-column: 3; grid-row: 1; text-align: right; }
+  .past-arrow { grid-column: 4; grid-row: 1; }
 }
 .past-date { font-size: 14px; color: var(--ink-2); }
-.past-title { font-family: var(--font-display); font-size: 19px; font-weight: 500; color: var(--ink); text-decoration: none; }
-a.past-title:hover { color: var(--red); }
+.past-title { font-family: var(--font-display); font-size: 19px; font-weight: 500; transition: color var(--t-fast) var(--ease); }
+.past-row:hover .past-title { color: var(--red); }
+.past-row:hover .past-arrow { color: var(--red); transform: translateX(3px); }
 
 .series {
   list-style: none;

@@ -46,6 +46,33 @@ for (const size of sizes) {
   }
   await ctx.close()
 }
+// Link check: follow every internal link from every page and report the ones that land on a "not found" page.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+  const page = await ctx.newPage()
+  const seen = new Set()
+  const queue = ['/']
+  const broken = []
+  const notFound = /^(Te strani ni|Tega dogodka ni|Te zgodbe ni|Tega projekta ni|Te objave ni)/
+  while (queue.length && seen.size < 400) {
+    const path = queue.shift()
+    if (seen.has(path)) continue
+    seen.add(path)
+    await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
+    const h1 = ((await page.locator('h1').first().textContent().catch(() => '')) || '').trim()
+    if (notFound.test(h1)) broken.push(`${path} -> "${h1}"`)
+    const hrefs = await page.$$eval('a[href^="/"]', (as) => as.map((a) => a.getAttribute('href')))
+    for (const h of hrefs) {
+      const clean = h.split('#')[0].split('?')[0] || '/'
+      if (!/\.(pdf|png|jpe?g|webp|xml|txt|ics)$/i.test(clean) && !seen.has(clean)) queue.push(clean)
+    }
+  }
+  const report = `checked ${seen.size} internal pages\n` + (broken.length ? broken.join('\n') : 'no broken internal links')
+  fs.writeFileSync(`${out}/links.txt`, report)
+  console.log(report)
+  await ctx.close()
+}
+
 await browser.close()
 fs.writeFileSync(`${out}/console.txt`, errors.join('\n') || 'no console errors')
 console.log(errors.join('\n') || 'no console errors')
