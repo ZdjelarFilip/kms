@@ -79,7 +79,7 @@ const year = new Date().getFullYear()
 
 .grid {
   display: grid;
-  gap: 32px;
+  gap: 32px 24px;
   padding-block: 48px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -87,10 +87,12 @@ const year = new Date().getFullYear()
    the Klub links run in two columns and the install offer closes the block. */
 .brand-col { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .brand-col .socials { margin-top: 0; }
+/* As in the header on a phone, the mark alone: the name would push the icons onto a second line. */
+@media (max-width: 899px) { .brand-col :deep(.name) { display: none; } }
 .klub-col, .install-col { grid-column: 1 / -1; }
 .klub-col { grid-template-columns: 1fr 1fr; column-gap: 24px; }
 .klub-col h3 { grid-column: 1 / -1; }
-@media (max-width: 400px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 359px) { .grid { grid-template-columns: 1fr; } }
 /* Desktop: each column is as wide as its content and the free space is shared equally between them,
    so logo → Pisarna → Kontakt → Klub are the same distance apart. */
 @media (min-width: 900px) {
