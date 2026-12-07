@@ -36,3 +36,9 @@ OK   after-sk8-2.jpg                  1218x812   <- https://www.instagram.com/p/
 OK   pisarna-jazz-publika.jpg         1085x812   <- https://www.instagram.com/p/DfwwmJ5EWF4/  Rene Grajfoner brings fellowship, 14. 11. 2026, @mg_sound_visuals
 OK   pisarna-jazz-saksofon.jpg        1083x812   <- https://www.instagram.com/p/DfwwmJ5EWF4/  Rene Grajfoner brings fellowship, @mg_sound_visuals
 OK   team/mai-stiglic.jpg             300x300    <- https://www.klub-kms.si/wp-content/uploads/2024/01/Mai-Stiglic-scaled.jpg (izrez)
+OK   pisarna-kvackanje-1.jpg          1083x812   <- https://www.instagram.com/p/DgiUQp4CKZj/  Praznično kvačkanje, 2. 12. 2026, @mg_sound_visuals
+OK   pisarna-kvackanje-2.jpg          1083x812   <- https://www.instagram.com/p/DgiUQp4CKZj/  Praznično kvačkanje, @mg_sound_visuals
+OK   pisarna-kvackanje-3.jpg          1083x812   <- https://www.instagram.com/p/DgiUQp4CKZj/  Praznično kvačkanje, @mg_sound_visuals
+OK   pisarna-benjamin-king-1.jpg      1150x812   <- https://www.instagram.com/p/Dgm9h37hPLz/  Benjamin King Trio feat. Lenart De Bock, 4. 12. 2026, @mg_sound_visuals
+OK   pisarna-benjamin-king-2.jpg      1150x812   <- https://www.instagram.com/p/Dgm9h37hPLz/  Benjamin King Trio, @mg_sound_visuals
+OK   pisarna-benjamin-king-3.jpg      1150x812   <- https://www.instagram.com/p/Dgm9h37hPLz/  Benjamin King Trio, @mg_sound_visuals

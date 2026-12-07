@@ -20,6 +20,7 @@ export const events = [
     id: 'kvackanje', title: 'Praznično kvačkanje', date: '2026-12-02', time: '17.00', end: '20.00', place: PISARNA, category: 'Kultura',
     text: 'Delavnica kvačkanja okraskov za smrečico z Julijo iz Zwirka Studia, diplomirano oblikovalko tekstilij in oblačil. Nastale so bele omele.',
     price: 'Vstopnina 5 €, plačilo v Pisarni. Mesta so omejena.',
+    photos: [ph.kvackanje1, ph.kvackanje2, ph.kvackanje3], post: 'https://www.instagram.com/p/DgiUQp4CKZj/',
   },
   {
     id: 'snops', title: 'Šnops² – turnir v šnopsu', date: '2026-12-03', time: '16.00', end: '21.00', place: PISARNA, category: 'Zabava',
@@ -27,14 +28,15 @@ export const events = [
     price: 'Prijavnina 3 € za člane, 5 € za nečlane, vključena dva šilca šnopsa. Prijava samo v Pisarni.',
   },
   {
-    id: 'benjamin-king', title: 'Benjamin King Trio feat. Lenart De Boeck', date: '2026-12-04', time: '21.00', place: PISARNA, category: 'Glasba', series: 'jazz-veceri',
-    text: 'Benjamin King (klavir), Eren Kutlu (bas) in Bruno Domniter (bobni) z belgijsko-slovenskim saksofonistom Lenartom De Boeckom. Avtorske skladbe Dukea Pearsona, Johna Hicksa, Sama Jonesa in Rona Carterja.',
+    id: 'benjamin-king', title: 'Benjamin King Trio feat. Lenart De Bock', date: '2026-12-04', time: '21.00', place: PISARNA, category: 'Glasba', series: 'jazz-veceri',
+    text: 'Benjamin King (klavir), Eren Kutlu (bas) in Bruno Domniter (bobni) z belgijsko-slovenskim saksofonistom Lenartom De Bockom. Avtorske skladbe Dukea Pearsona, Johna Hicksa, Sama Jonesa in Rona Carterja.',
+    photos: [ph.king1, ph.king2, ph.king3], post: 'https://www.instagram.com/p/Dgm9h37hPLz/',
   },
   {
     id: 'sophy', title: 'Sophy & The Engineers', date: '2026-12-11', time: '21.00', place: PISARNA, category: 'Glasba', series: 'koncerti-v-pisarni',
-    text: 'Petkov koncert. Skupina pevke Sofije Črnivec, ki je izdala prvenec Che ratta z desetimi skladbami.',
+    text: 'Petkov koncert. Zasedbo vodi Sophy, mlada avtorica, ki je leta 2024 izdala prvenec Che ratta, pred kratkim pa še skladbo Despret: mešanica jazza, popa in rocka. Z njo igrajo Blaž Avsenik (klaviature), Nejc Kunej (bas), Eva Ipavec (spremljevalni vokal), Maks Koren (bobni), Anže Kos (kitara) in Nino Fleischman (saksofon).',
   },
-  // Spodnjih pet opisov ni iz objave organizatorja: povedo le, kaj dogodek je, brez cen, nagrad in pravil.
+  // Opisi za Lamar Belina, Pub kviz in Mario Kart niso iz objave organizatorja: povedo le, kaj dogodek je, brez cen, nagrad in pravil.
   // Zamenjaj jih, ko KMŠ ali Pisarna objavi podrobnosti.
   {
     id: 'lamar-belina', title: 'Lamar Belina', date: '2026-12-12', time: '21.00', place: PISARNA, category: 'Glasba',
@@ -46,7 +48,8 @@ export const events = [
   },
   {
     id: 'bozicna-trivia', title: 'Božična trivia', date: '2026-12-17', time: '19.00', place: PISARNA, category: 'Zabava',
-    text: 'Kviz v prazničnem duhu, z vprašanji o vsem, kar spada k decembru. Pridi s kolegi, kuhanček je že na šanku.',
+    text: 'Kviz o vsem, kar spada k božiču. Ekipe imajo tri ali štiri člane, sodeluje lahko največ devet ekip, prve tri dobijo nagrade. Pridi praznično oblečen.',
+    price: 'Vstop prost. Ekipe se prijavijo do 16. 12. prek obrazca, povezava je v opisu Instagram profila KMŠ.',
   },
   {
     id: 'utrinek-pravljice', title: 'Utrinek pravljice', date: '2026-12-18', time: '17.00', place: PISARNA, category: 'Dobrodelnost',
@@ -57,8 +60,9 @@ export const events = [
     text: 'Odprt oder za vse, ki bi špilali, džemali ali peli. Na prejšnjem so inštrumente priskrbeli v Pisarni. Lahko prideš tudi samo poslušat.',
   },
   {
-    id: 'blefiraj', title: 'Blefiraj za dnar', date: '2026-12-22', time: '18.00', place: PISARNA, category: 'Zabava',
-    text: 'Večer blefa v Pisarni. Kdo ima najboljši pokerski obraz? Pridi preverit, ali te kolegi preberejo.',
+    id: 'blefiraj', title: 'Blefiraj za dnar', date: '2026-12-22', time: '17.00', end: '20.00', place: PISARNA, category: 'Zabava',
+    text: 'Pokerski večer v Pisarni. Za denar se ne igra, najboljši pa domov odnesejo nagrade. Pripelji tudi kolege, ki pokra še ne znajo. Mest je 24.',
+    price: '3 € za člane, 5 € za nečlane. Karte so vsak dan v Pisarni med 7.00 in 14.00, na dan dogodka pa, če jih še kaj ostane. Povezava do prijave je v opisu Instagram profila KMŠ.',
   },
   {
     id: 'mario-kart', title: 'Mario Kart turnir', date: '2026-12-23', time: '20.00', place: PISARNA, category: 'Zabava',
@@ -71,7 +75,7 @@ export const events = [
   },
 ]
 
-// Pretekli dogodki 2026 (vir: Facebook in Instagram KMŠ, stanje 3. 12. 2026).
+// Pretekli dogodki 2026 (vir: Facebook in Instagram KMŠ, stanje 7. 12. 2026).
 // Pisarna: Instagram @pisarna_ (#pisarniškipetek, #jazzvpisarni, #sobotnišpil).
 export const past = [
   {

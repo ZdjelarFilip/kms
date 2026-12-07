@@ -26,6 +26,12 @@ export const photos = {
   sk8b: { src: 'after-sk8-2.jpg', w: 1218, h: 812, alt: 'SK8 contest na Štuku pod transparentom Čuj ti, v Mariboru si', by: '@mg_sound_visuals' },
   jazzSax: { src: 'pisarna-jazz-saksofon.jpg', w: 1083, h: 812, alt: 'Saksofonist na jazz večeru v Pisarni', by: '@mg_sound_visuals' },
   jazzCrowd: { src: 'pisarna-jazz-publika.jpg', w: 1085, h: 812, alt: 'Publika na jazz večeru v Pisarni', by: '@mg_sound_visuals' },
+  kvackanje1: { src: 'pisarna-kvackanje-1.jpg', w: 1083, h: 812, alt: 'Udeleženke kvačkajo za mizo z rdečo in zeleno prejo v Pisarni', by: '@mg_sound_visuals' },
+  kvackanje2: { src: 'pisarna-kvackanje-2.jpg', w: 1083, h: 812, alt: 'Praznično kvačkanje v Pisarni, na zaslonu gori kamin', by: '@mg_sound_visuals' },
+  kvackanje3: { src: 'pisarna-kvackanje-3.jpg', w: 1083, h: 812, alt: 'Tri udeleženke kvačkajo okraske za smrečico', by: '@mg_sound_visuals' },
+  king1: { src: 'pisarna-benjamin-king-1.jpg', w: 1150, h: 812, alt: 'Benjamin King Trio z Lenartom De Bockom igra pred publiko v Pisarni', by: '@mg_sound_visuals' },
+  king2: { src: 'pisarna-benjamin-king-2.jpg', w: 1150, h: 812, alt: 'Saksofonist Lenart De Bock na jazz večeru v Pisarni', by: '@mg_sound_visuals' },
+  king3: { src: 'pisarna-benjamin-king-3.jpg', w: 1150, h: 812, alt: 'Kontrabasist na jazz večeru z Benjamin King Triom', by: '@mg_sound_visuals' },
 }
 
 export const series = [
