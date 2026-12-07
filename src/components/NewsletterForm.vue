@@ -64,7 +64,7 @@ async function submit() {
       <p v-if="errors.email" :id="`${id}-email-err`" class="err">{{ errors.email }}</p>
       <label class="check">
         <input v-model="consent" type="checkbox" :aria-invalid="!!errors.consent" />
-        <span>Strinjam se, da KMŠ hrani moj e-naslov za pošiljanje novic v skladu z Uredbo (EU) 2016/679</span>
+        <span>Strinjam se, da KMŠ hrani moj e-naslov za pošiljanje novic.</span>
       </label>
       <p v-if="errors.consent" class="err">{{ errors.consent }}</p>
       <p v-if="state === 'failed'" class="err" role="alert">

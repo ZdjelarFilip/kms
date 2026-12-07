@@ -59,7 +59,7 @@ import { contact, hours, socials, partners } from '../data/site.js'
           </ul>
         </div>
         <div>
-          <h2 class="h3">Partnerji</h2>
+          <h2 id="partnerji" class="h3">Partnerji</h2>
           <ul class="list">
             <li v-for="p in partners" :key="p.label">
               <a :href="p.url" target="_blank" rel="noopener" class="row">

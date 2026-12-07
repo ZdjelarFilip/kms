@@ -34,20 +34,23 @@ async function install() {
 </template>
 
 <style scoped>
-.install { margin-top: 20px; }
+.install { margin-top: 8px; }
+/* A quiet text button under the social icons: still a 44px tap target, but no second outlined pill in the footer. */
 .btn-install {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid rgba(239, 233, 222, 0.3);
-  border-radius: var(--r-pill);
+  padding: 0;
+  border: 0;
   background: transparent;
-  color: var(--night-ink);
+  color: var(--night-ink-2);
   font-size: var(--fs-ui);
   font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(239, 233, 222, 0.3);
+  text-underline-offset: 4px;
   cursor: pointer;
 }
-.btn-install:hover { background: rgba(239, 233, 222, 0.08); }
+.btn-install:hover { color: var(--night-ink); text-decoration-color: currentColor; }
 .note { max-width: 18rem; font-size: var(--fs-meta); line-height: 1.5; color: var(--night-ink-2); }
 </style>
