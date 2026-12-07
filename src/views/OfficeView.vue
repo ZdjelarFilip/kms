@@ -112,7 +112,7 @@ const uses = [
 /* Both columns open with the same small label, so the card and the tickets start on one line
    and, being the same height, end on one line too. */
 .col { display: grid; grid-template-rows: auto 1fr; gap: 12px; align-content: start; }
-.label { font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); }
+.label { font-family: var(--font-ui); font-size: var(--fs-body); font-weight: 500; color: var(--ink-2); }
 .visit { display: flex; flex-direction: column; gap: 20px; }
 .addr { font-size: var(--fs-h3); line-height: 1.4; }
 .hours { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; margin: 0; }
@@ -131,7 +131,8 @@ const uses = [
 .map-row .go { margin-left: auto; transition: transform 0.2s; }
 .map-row:hover { background: var(--raised); color: var(--red); }
 .map-row:hover .go { transform: translate(2px, -2px); }
-.soon { display: grid; gap: 12px; align-content: start; }
+/* The tickets share the column's height, so their bottom edge meets the card's bottom edge exactly. */
+.soon { display: grid; gap: 12px; grid-auto-rows: 1fr; }
 @media (max-width: 400px) {
   .card.visit { padding: 20px; }
   .map-row { margin: auto -20px -20px; padding: 0 20px; }

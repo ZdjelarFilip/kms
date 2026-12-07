@@ -35,6 +35,8 @@ async function install() {
 
 <style scoped>
 .install { margin-top: 8px; }
+/* Installing the club as an app is a phone thing; on a computer the offer is left out. */
+@media (min-width: 900px) { .install { display: none; } }
 /* A quiet text button under the social icons: still a 44px tap target, but no second outlined pill in the footer. */
 .btn-install {
   display: inline-flex;

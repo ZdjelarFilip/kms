@@ -70,8 +70,8 @@ export const series = [
     category: 'Zabava',
     image: { src: 'ftrgatev-1.jpg', w: 1030, h: 687, alt: 'Nastop na Ftrgatvi v dimu in rdeči luči' },
     gallery: [
-      { src: 'hero-ftrgatev.jpg', w: 1800, h: 1200, alt: 'Publika pred odrom na Ftrgatvi' },
-      { src: 'ftrgatev-2.jpg', w: 1030, h: 687, alt: 'Pevec s klobukom in kitaro na Ftrgatvi' },
+      { src: 'hero-ftrgatev.jpg', w: 1800, h: 1200, alt: 'Publika pred odrom med nastopom skupine S.A.R.S. na Ftrgatvi' },
+      { src: 'ftrgatev-2.jpg', w: 1030, h: 687, alt: 'Vlado Kreslin na Ftrgatvi' },
       { src: 'ftrgatev-3.jpg', w: 1030, h: 686, alt: 'Pevec z mikrofonom v siluetah' },
     ],
     lead: 'Jesenski koncert in žur kluba, po štajersko.',
