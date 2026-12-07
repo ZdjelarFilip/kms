@@ -55,25 +55,35 @@ const uses = [
     </section>
 
     <section class="section tinted">
-      <div class="wrap split">
-        <div class="visit">
-          <h2 class="h2">Pridi mimo</h2>
-          <p class="addr">{{ contact.street }}<br />{{ contact.city }}</p>
-          <dl class="hours">
-            <template v-for="h in hours" :key="h.label">
-              <dt>{{ h.long }}</dt>
-              <dd class="num">{{ h.open }}–{{ h.close }}</dd>
-            </template>
-            <dt>Sobota in nedelja</dt>
-            <dd>zaprto</dd>
-          </dl>
-          <a :href="contact.mapUrl" target="_blank" rel="noopener" class="btn btn-secondary">
-            <AppIcon name="map-pin" /> Odpri v zemljevidu
-          </a>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Pridi mimo</h2>
         </div>
-        <div class="soon">
-          <h3>Naslednje v Pisarni</h3>
-          <TicketCard v-for="e in atOffice" :key="e.id" :event="e" compact />
+        <div class="split">
+          <div class="col">
+            <h3 class="label">Kje in kdaj</h3>
+            <div class="card visit">
+              <p class="addr">{{ contact.street }}<br />{{ contact.city }}</p>
+              <dl class="hours">
+                <template v-for="h in hours" :key="h.label">
+                  <dt>{{ h.long }}</dt>
+                  <dd class="num">{{ h.open }}–{{ h.close }}</dd>
+                </template>
+                <dt>Sobota in nedelja</dt>
+                <dd>zaprto</dd>
+              </dl>
+              <a :href="contact.mapUrl" target="_blank" rel="noopener" class="map-row">
+                <AppIcon name="map-pin" /> Odpri v zemljevidu
+                <AppIcon name="arrow-up-right" :size="16" class="go" />
+              </a>
+            </div>
+          </div>
+          <div v-if="atOffice.length" class="col">
+            <h3 class="label">Naslednje v Pisarni</h3>
+            <div class="soon">
+              <TicketCard v-for="e in atOffice" :key="e.id" :event="e" compact />
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -98,13 +108,33 @@ const uses = [
 
 .tinted { background: var(--raised); }
 .split { display: grid; gap: 40px; }
-@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } }
-.visit { display: grid; gap: 20px; justify-items: start; }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 64px; } }
+/* Both columns open with the same small label, so the card and the tickets start on one line
+   and, being the same height, end on one line too. */
+.col { display: grid; grid-template-rows: auto 1fr; gap: 12px; align-content: start; }
+.label { font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); }
+.visit { display: flex; flex-direction: column; gap: 20px; }
 .addr { font-size: var(--fs-h3); line-height: 1.4; }
-.hours { display: grid; grid-template-columns: auto auto; gap: 6px 24px; margin: 0; }
+.hours { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; margin: 0; }
 .hours dt { color: var(--ink-2); }
 .hours dd { margin: 0; font-weight: 500; }
 .hours dt, .hours dd { white-space: nowrap; }
-.soon { display: grid; gap: 12px; }
-.soon h3 { font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); }
+/* The map link is the card's last row, like the rows on the Kontakt page. */
+.map-row {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 56px; margin: auto -28px -28px; padding: 0 28px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--r-card) var(--r-card);
+  font-weight: 500; color: var(--ink);
+}
+.map-row :deep(svg) { color: var(--ink-3); flex: none; }
+.map-row .go { margin-left: auto; transition: transform 0.2s; }
+.map-row:hover { background: var(--raised); color: var(--red); }
+.map-row:hover .go { transform: translate(2px, -2px); }
+.soon { display: grid; gap: 12px; align-content: start; }
+@media (max-width: 400px) {
+  .card.visit { padding: 20px; }
+  .map-row { margin: auto -20px -20px; padding: 0 20px; }
+  .hours { gap: 6px 16px; font-size: var(--fs-small); }
+}
 </style>
