@@ -236,5 +236,6 @@ const shownSeries = computed(() =>
 .dot-ink { background: var(--night); }
 .dot-red { background: var(--red); }
 .dot-paper { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
-.chip[aria-pressed='true'] .dot-ink { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
+/* On the red chosen filter every dot gets a light ring, so the red Zabava dot stays visible too. */
+.chip[aria-pressed='true'] .dot { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
 </style>

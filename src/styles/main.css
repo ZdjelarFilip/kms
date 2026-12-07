@@ -199,7 +199,7 @@ p { margin: 0; }
   text-decoration: none;
   transition: color var(--t-fast) var(--ease);
 }
-.link svg { transition: transform var(--t-fast) var(--ease); }
+.link svg { color: var(--red); transition: transform var(--t-fast) var(--ease); }
 .link:hover { color: var(--red); }
 .link:hover svg { transform: translateX(2px); }
 
@@ -227,9 +227,12 @@ p { margin: 0; }
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
     border-color var(--t-fast) var(--ease);
 }
-.chip:hover { background: var(--raised); color: var(--ink); }
+/* KMŠ colours on filters: a soft red on hover, the club red when chosen (as the KMŠ monograms and the main button). */
+.chip:hover { background: var(--red-soft); border-color: var(--red-soft); color: var(--red); }
 .chip[aria-pressed='true'],
-.chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip.on { background: var(--red); border-color: var(--red); color: #fff; }
+.chip[aria-pressed='true']:hover,
+.chip.on:hover { background: var(--red-hover); border-color: var(--red-hover); color: #fff; }
 
 /* Touch screens: every tappable control at least 44px tall */
 @media (max-width: 999px) {
