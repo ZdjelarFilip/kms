@@ -85,21 +85,21 @@ const year = new Date().getFullYear()
 }
 /* Phones: logo and social icons share one row, Pisarna and Kontakt sit side by side,
    the Klub links run in two columns and the install offer closes the block. */
-.brand-col { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.col.brand-col { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .brand-col .socials { margin-top: 0; }
 /* As in the header on a phone, the mark alone: the name would push the icons onto a second line. */
 @media (max-width: 899px) { .brand-col :deep(.name) { display: none; } }
 .klub-col, .install-col { grid-column: 1 / -1; }
-.klub-col { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.col.klub-col { grid-template-columns: 1fr 1fr; column-gap: 24px; }
 .klub-col h3 { grid-column: 1 / -1; }
 @media (max-width: 359px) { .grid { grid-template-columns: 1fr; } }
 /* Desktop: each column is as wide as its content and the free space is shared equally between them,
    so logo → Pisarna → Kontakt → Klub are the same distance apart. */
 @media (min-width: 900px) {
   .grid { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 48px; }
-  .brand-col { grid-column: auto; display: grid; justify-content: start; align-content: start; gap: 6px; }
+  .col.brand-col { grid-column: auto; display: grid; justify-content: start; align-content: start; gap: 6px; }
   .brand-col .socials { margin-top: 20px; }
-  .klub-col { grid-column: auto; grid-template-columns: auto; }
+  .col.klub-col { grid-column: auto; grid-template-columns: auto; }
   .klub-col h3 { grid-column: auto; }
   .install-col { display: none; }
 }
