@@ -106,7 +106,9 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
   .glance dl > div { grid-template-columns: 1fr; gap: 4px; }
 }
 
-.body { max-width: none; margin-top: 8px; }
+/* One step between the blocks of an article: 32px after the stand-first, the card, the text and the button. */
+.body { max-width: none; margin-top: 32px; }
+.body > h2:first-child { margin-top: 0; }
 .body h2 { font-size: var(--fs-h3); color: var(--ink); margin: 40px 0 12px; }
 .body h2 + p, .body h2 + ul { margin-top: 0; }
 .body ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
@@ -114,14 +116,14 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .body li { position: relative; padding-left: 20px; }
 .body li::before { content: ''; position: absolute; left: 2px; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
 
-.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 32px; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 32px; }
 .ask .btn { gap: 8px; }
 .ask-mail { font-size: var(--fs-small); color: var(--ink-2); }
 .docs { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 4px; }
 .docs li { min-height: 44px; display: flex; align-items: center; }
 .missing { margin: 16px 0 24px; }
 
-.more { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.more { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .more h2 { font-size: var(--fs-h3); margin-bottom: 12px; }
 .more-row {
   display: grid;
