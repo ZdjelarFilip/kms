@@ -89,7 +89,8 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 
 /* "Na kratko": the dates and numbers someone skimming came for, in the rows used on event pages. */
 .glance { margin-top: 32px; padding: 8px 28px; }
-.glance-title { font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); padding: 16px 0 4px; }
+/* The card's title in club red and a step above the row labels, so it reads as the heading it is. */
+.glance-title { font-family: var(--font-ui); font-size: var(--fs-body); font-weight: 600; color: var(--red); padding: 18px 0 10px; }
 .glance dl { margin: 0; }
 .glance dl > div {
   display: grid;
