@@ -28,7 +28,6 @@ const year = new Date().getFullYear()
               <span class="sr-only">{{ s.label }}</span>
             </a>
           </div>
-          <InstallApp />
         </div>
         <div class="col">
           <h3>Pisarna</h3>
@@ -45,7 +44,7 @@ const year = new Date().getFullYear()
           <a :href="`mailto:${contact.email}`" class="flink">{{ contact.email }}</a>
           <a :href="contact.phoneHref" class="flink num">{{ contact.phone }}</a>
         </div>
-        <div class="col">
+        <div class="col klub-col">
           <h3>Klub</h3>
           <RouterLink to="/clanstvo" class="flink">Članstvo</RouterLink>
           <RouterLink to="/o-nas" class="flink">Organi društva</RouterLink>
@@ -53,6 +52,7 @@ const year = new Date().getFullYear()
           <RouterLink :to="{ path: '/o-nas', hash: '#dokumenti' }" class="flink">Klubski dokumenti</RouterLink>
           <RouterLink :to="{ path: '/kontakt', hash: '#partnerji' }" class="flink">Partnerji</RouterLink>
         </div>
+        <InstallApp class="install-col" />
       </div>
       <div class="bottom small">
         <p>© {{ year }} Klub mariborskih študentov</p>
@@ -83,12 +83,23 @@ const year = new Date().getFullYear()
   padding-block: 48px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.brand-col { grid-column: 1 / -1; }
+/* Phones: logo and social icons share one row, Pisarna and Kontakt sit side by side,
+   the Klub links run in two columns and the install offer closes the block. */
+.brand-col { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.brand-col .socials { margin-top: 0; }
+.klub-col, .install-col { grid-column: 1 / -1; }
+.klub-col { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.klub-col h3 { grid-column: 1 / -1; }
+@media (max-width: 400px) { .grid { grid-template-columns: 1fr; } }
 /* Desktop: each column is as wide as its content and the free space is shared equally between them,
    so logo → Pisarna → Kontakt → Klub are the same distance apart. */
 @media (min-width: 900px) {
   .grid { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 48px; }
-  .brand-col { grid-column: auto; }
+  .brand-col { grid-column: auto; display: grid; justify-content: start; align-content: start; gap: 6px; }
+  .brand-col .socials { margin-top: 20px; }
+  .klub-col { grid-column: auto; grid-template-columns: auto; }
+  .klub-col h3 { grid-column: auto; }
+  .install-col { display: none; }
 }
 
 /* One rhythm in every column: 24px lines, 6px between items, so the address, the hours and the links line up. */

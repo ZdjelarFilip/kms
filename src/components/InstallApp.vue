@@ -29,30 +29,34 @@ async function install() {
   <div v-if="offer || ios || done" class="install">
     <button v-if="offer" type="button" class="btn-install" @click="install">Namesti KMŠ na telefon</button>
     <p v-else-if="done" class="note">KMŠ je nameščen. Program se odpre tudi brez povezave.</p>
-    <p v-else class="note">Na iPhonu: Deli, nato Dodaj na začetni zaslon. Program se odpre tudi brez povezave.</p>
+    <!-- iPhone has no install prompt: the button opens the two steps instead of showing them all the time. -->
+    <details v-else class="ios">
+      <summary class="btn-install">Namesti KMŠ na telefon</summary>
+      <p class="note">Tapni Deli, nato Dodaj na začetni zaslon. Program se odpre tudi brez povezave.</p>
+    </details>
   </div>
 </template>
 
 <style scoped>
-.install { margin-top: 8px; }
+.install { margin-top: 0; }
 /* Installing the club as an app is a phone thing; on a computer the offer is left out. */
 @media (min-width: 900px) { .install { display: none; } }
-/* A quiet text button under the social icons: still a 44px tap target, but no second outlined pill in the footer. */
 .btn-install {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0;
-  border: 0;
+  padding: 0 18px;
+  border: 1px solid rgba(239, 233, 222, 0.24);
+  border-radius: var(--r-pill);
   background: transparent;
-  color: var(--night-ink-2);
+  color: var(--night-ink);
   font-size: var(--fs-ui);
   font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: rgba(239, 233, 222, 0.3);
-  text-underline-offset: 4px;
   cursor: pointer;
+  list-style: none;
 }
-.btn-install:hover { color: var(--night-ink); text-decoration-color: currentColor; }
-.note { max-width: 18rem; font-size: var(--fs-meta); line-height: 1.5; color: var(--night-ink-2); }
+.btn-install::-webkit-details-marker { display: none; }
+.btn-install:hover { background: rgba(239, 233, 222, 0.08); }
+.ios[open] .btn-install { border-color: rgba(239, 233, 222, 0.5); }
+.note { max-width: 20rem; margin-top: 12px; font-size: var(--fs-meta); line-height: 1.5; color: var(--night-ink-2); }
 </style>
