@@ -13,7 +13,8 @@ const next = computed(() => upcoming())
 // The hero is words and a photo only; the events start in their own section below.
 const more = computed(() => next.value.slice(0, 4))
 const latest = news.slice(0, 3)
-const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrodelnost', 'kms-kreativa']
+// All eight series, as the subtitle says: a swipe strip on phones, a 4 × 2 grid on a computer.
+const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'stand-up', 'cantus', 'dobrodelnost', 'kms-kreativa']
   .map((slug) => series.find((s) => s.slug === slug))
   .filter(Boolean)
 </script>
@@ -213,8 +214,20 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'stand-up', 'dobrod
   scroll-padding-inline: var(--gutter);
   scrollbar-width: thin;
 }
-@media (min-width: 1264px) {
-  .strip { padding-inline: calc((100vw - var(--page)) / 2); scroll-padding-inline: calc((100vw - var(--page)) / 2); }
+/* Computer: no sideways scrolling. The eight series sit in a 4 × 2 grid inside the page column,
+   lined up with the heading and the tickets above. */
+@media (min-width: 900px) {
+  .strip {
+    max-width: calc(var(--page) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding: 0 var(--gutter);
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .strip-card img { aspect-ratio: 4 / 5; }
 }
 .strip li { scroll-snap-align: start; }
 .strip-card { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; color: #fff; text-decoration: none; }
