@@ -37,12 +37,14 @@ import { contact, hours, socials, partners } from '../data/site.js'
         <div>
           <h2 class="h3">Uradne ure</h2>
           <dl class="hours">
-            <template v-for="h in hours" :key="h.label">
+            <div v-for="h in hours" :key="h.label" class="hrow">
               <dt>{{ h.long }}</dt>
               <dd class="num">{{ h.open }}–{{ h.close }}</dd>
-            </template>
-            <dt>Sobota in nedelja</dt>
-            <dd>zaprto</dd>
+            </div>
+            <div class="hrow">
+              <dt>Sobota in nedelja</dt>
+              <dd>zaprto</dd>
+            </div>
           </dl>
         </div>
         <div>
@@ -105,10 +107,11 @@ import { contact, hours, socials, partners } from '../data/site.js'
 /* Same columns and the same 16px gutter as the cards above, so each block starts under a card. */
 @media (min-width: 900px) { .lower { grid-template-columns: repeat(3, 1fr); column-gap: 16px; row-gap: 48px; } }
 .h3 { font-size: var(--fs-h3); margin-bottom: 16px; }
-.hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 8px 24px; margin: 0; }
-.hours dt { color: var(--ink-2); }
-.hours dd { margin: 0; font-weight: 500; }
-.hours dt, .hours dd { white-space: nowrap; }
+/* Hours use the same 48px rows and hairlines as the two lists beside them: day at the start, time at the end. */
+.hours { margin: 0; border-top: 1px solid var(--line); }
+.hrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid var(--line); }
+.hrow dt { color: var(--ink-2); }
+.hrow dd { margin: 0; font-weight: 500; white-space: nowrap; }
 .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .row {
   display: grid;

@@ -122,10 +122,10 @@ const uses = [
 /* The map link is the card's last row, like the rows on the Kontakt page. */
 .map-row {
   display: flex; align-items: center; gap: 10px;
-  min-height: 56px; margin: auto -28px -28px; padding: 0 28px;
+  min-height: 52px; margin: auto -28px -28px; padding: 0 28px;
   border-top: 1px solid var(--line);
   border-radius: 0 0 var(--r-card) var(--r-card);
-  font-weight: 500; color: var(--ink);
+  font-weight: 500; color: var(--ink); text-decoration: none;
 }
 .map-row :deep(svg) { color: var(--ink-3); flex: none; }
 .map-row .go { margin-left: auto; transition: transform 0.2s; }
