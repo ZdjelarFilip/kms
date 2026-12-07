@@ -18,7 +18,7 @@ export const bodies = [
     title: 'Nadzorna komisija',
     text: 'Nadzoruje delo upravnega odbora in porabo sredstev.',
     members: [
-      { name: 'Mai Štiglic', role: 'Članica' },
+      { name: 'Mai Štiglic', role: 'Član' },
       { name: 'Katja Jarc', role: 'Članica' },
       { name: 'Lazar Marić', role: 'Član' },
     ],
