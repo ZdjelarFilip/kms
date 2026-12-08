@@ -52,7 +52,7 @@ const months = computed(() => {
           <ul class="list">
             <li v-for="n in m.items" :key="n.slug">
               <RouterLink :to="`/novice/${n.slug}`" class="item">
-                <span class="meta num">{{ formatDate(n.date) }} · {{ n.category }}</span>
+                <span class="meta num"><span class="cat">{{ n.category }}</span> · {{ formatDate(n.date) }}</span>
                 <span class="title">{{ n.title }}</span>
                 <span class="excerpt">{{ n.excerpt }}</span>
                 <span class="more">Preberi <AppIcon name="arrow-right" :size="16" /></span>
@@ -85,4 +85,5 @@ const months = computed(() => {
 .item .more :deep(svg) { color: var(--red); transition: transform var(--t-fast) var(--ease); }
 .item:hover .title { color: var(--red); }
 .item:hover .more :deep(svg) { transform: translateX(2px); }
+.cat { color: var(--red); font-weight: 600; }
 </style>

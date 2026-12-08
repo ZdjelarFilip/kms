@@ -1,5 +1,6 @@
 // Objave. Najnovejše na vrhu.
-// `lead` je uvodni odstavek, `facts` ključni podatki pod njim (datumi, roki, kraj),
+// `lead` je uvodni odstavek, `key` datum, ki ga bralec išče (pokaže se v rdeči kartici z odštevanjem;
+// vrstica podatkov z istim imenom se zato skrije), `facts` ostali ključni podatki (datumi, roki, kraj),
 // `body` so odstavki, { h } podnaslovi in { list } seznami (e-naslovi v besedilu postanejo povezave),
 // `links` neposredne povezave na dokumente in obrazce. Vir: objave na klub-kms.si/novice.
 
@@ -12,6 +13,7 @@ export const news = [
     author: 'Anja Hojsak',
     excerpt: 'Volimo člane upravnega odbora, nadzorne komisije in dva člana častnega razsodišča. Volitve bodo na 4. redni skupščini 19. decembra.',
     lead: 'Upravni odbor KMŠ razpisuje volitve v upravni odbor, nadzorno komisijo in častno razsodišče. Kandidira lahko vsak član kluba, volitve pa bodo na 4. redni skupščini.',
+    key: { label: 'Volitve', date: '2026-12-19', title: 'Volitve na 4. redni skupščini', detail: 'Sobota ob 16.00, Vetrinjska ulica 30' },
     facts: [
       { label: 'Volimo', value: 'Člane upravnega odbora in nadzorne komisije ter dva člana častnega razsodišča' },
       { label: 'Rok za kandidature', value: '5. december 2026 (prispele na naslov kluba)' },
@@ -37,6 +39,7 @@ export const news = [
     category: 'Natečaj',
     excerpt: 'Nena rabiš bit genij, da nardiš kaj genialnega. Zasnuj prototip nove spletne strani kluba in osvoji 500 €.',
     lead: 'Kako bi bila spletna stran Kluba mariborskih študentov bolj pregledna, privlačna in uporabna za mlade? Na natečaju CTRL+CREATE iščemo tvojo idejo v obliki delujočega spletnega prototipa.',
+    key: { label: 'Rok za oddajo', date: '2026-12-14', title: 'Rok za oddajo prototipa', detail: 'Ponedeljek · prototip, opis ideje in seznam orodij' },
     facts: [
       { icon: 'calendar', label: 'Rok za oddajo', value: '14. december 2026' },
       { icon: 'award', label: 'Nagrada', value: '500 €' },
@@ -63,6 +66,7 @@ export const news = [
     author: 'Anja Hojsak',
     excerpt: 'Volimo podpredsednika in dva člana upravnega odbora. Volitve bodo na 3. redni skupščini 26. septembra.',
     lead: 'Upravni odbor KMŠ razpisuje volitve za podpredsednika in dva člana upravnega odbora. Kandidira lahko vsak član kluba, volitve pa bodo na 3. redni skupščini.',
+    key: { label: 'Volitve', date: '2026-09-26', title: 'Volitve na 3. redni skupščini', detail: 'Sobota ob 16.00, Vetrinjska ulica 30' },
     facts: [
       { label: 'Volimo', value: 'Podpredsednika in dva člana upravnega odbora' },
       { label: 'Rok za kandidature', value: '12. september 2026 (prispele na naslov kluba)' },
@@ -89,6 +93,7 @@ export const news = [
     author: 'Anja Hojsak',
     excerpt: 'Iščemo kandidate za svetnika KMŠ v Svetu ŠOLS. Volitve bodo na 3. redni skupščini 26. septembra.',
     lead: 'KMŠ voli svojega svetnika v Svetu ŠOLS, kjer se srečujejo predstavniki lokalnih študentskih klubov iz vse Slovenije. Kandidira lahko vsak član kluba s statusom študenta.',
+    key: { label: 'Volitve', date: '2026-09-26', title: 'Volitve na 3. redni skupščini', detail: 'Sobota ob 16.00, Vetrinjska ulica 30' },
     facts: [
       { label: 'Volimo', value: 'Svetnika KMŠ v Svetu ŠOLS' },
       { label: 'Rok za kandidature', value: '12. september 2026 (prispele na naslov kluba)' },
@@ -115,6 +120,7 @@ export const news = [
     author: 'Anja Hojsak',
     excerpt: 'Iščemo kandidate za svetnika KMŠ v Zvezi ŠKIS. Volitve bodo na 3. redni skupščini 26. septembra.',
     lead: 'KMŠ voli svojega svetnika v Zvezi ŠKIS, zvezi študentskih klubov Slovenije. Kandidira lahko vsak član kluba s statusom študenta.',
+    key: { label: 'Volitve', date: '2026-09-26', title: 'Volitve na 3. redni skupščini', detail: 'Sobota ob 16.00, Vetrinjska ulica 30' },
     facts: [
       { label: 'Volimo', value: 'Svetnika KMŠ v Zvezi ŠKIS' },
       { label: 'Rok za kandidature', value: '12. september 2026 (prispele na naslov kluba)' },
@@ -141,6 +147,7 @@ export const news = [
     author: 'Anja Hojsak',
     excerpt: 'Skupščina je najvišji organ kluba. Sestavljajo jo vsi redni člani. Tokrat volimo tudi svetnika Zveze ŠKIS, svetnika Sveta ŠOLS in organe kluba.',
     lead: 'Upravni odbor vabi vse redne člane na 3. redno skupščino kluba v letu 2026. Skupščina je najvišji organ društva: sestavljajo jo vsi redni člani in voli ostale organe.',
+    key: { label: 'Kdaj', date: '2026-09-26', title: '3. redna skupščina', detail: 'Sobota ob 16.00, Vetrinjska ulica 30' },
     facts: [
       { label: 'Kdaj', value: 'Sobota, 26. september 2026, ob 16.00' },
       { label: 'Kje', value: 'Vetrinjska ulica 30, Maribor' },
