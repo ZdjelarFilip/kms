@@ -42,3 +42,11 @@ OK   pisarna-kvackanje-3.jpg          1083x812   <- https://www.instagram.com/p/
 OK   pisarna-benjamin-king-1.jpg      1150x812   <- https://www.instagram.com/p/Dgm9h37hPLz/  Benjamin King Trio feat. Lenart De Bock, 4. 12. 2026, @mg_sound_visuals
 OK   pisarna-benjamin-king-2.jpg      1150x812   <- https://www.instagram.com/p/Dgm9h37hPLz/  Benjamin King Trio, @mg_sound_visuals
 OK   pisarna-benjamin-king-3.jpg      1150x812   <- https://www.instagram.com/p/Dgm9h37hPLz/  Benjamin King Trio, @mg_sound_visuals
+OK   cantus-2026-1.jpg                1800x1200   <- Facebook KMŠ, album Crazy Circus Cantus 2026 (vodni znak KMŠ)
+OK   cantus-2026-2.jpg                1800x1245   <- Facebook KMŠ, album Crazy Circus Cantus 2026 (vodni znak KMŠ)
+OK   cantus-2026-3.jpg                1800x1200   <- Facebook KMŠ, album Crazy Circus Cantus 2026 (vodni znak KMŠ)
+OK   cantus-2026-4.jpg                1229x1800   <- Facebook KMŠ, album Crazy Circus Cantus 2026 (vodni znak KMŠ)
+OK   krofeq-2026-1.jpg                1800x1198   <- Facebook KMŠ, album Krofeq 2026 (vodni znak KMŠ)
+OK   krofeq-2026-2.jpg                1198x1800   <- Facebook KMŠ, album Krofeq 2026 (vodni znak KMŠ)
+OK   krofeq-2026-3.jpg                1800x1198   <- Facebook KMŠ, album Krofeq 2026 (vodni znak KMŠ)
+NOTE pisarna-kvackanje-* in pisarna-benjamin-king-* ponovno izvožene v 1800 px iz izvirnikov z Instagrama (8. 12. 2026).

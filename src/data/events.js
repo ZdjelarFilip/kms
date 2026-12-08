@@ -17,7 +17,7 @@ export const toneFor = (category) => ({ Glasba: 'ink', Zabava: 'red' })[category
 const PISARNA = 'Pisarna, Vetrinjska 30'
 export const events = [
   {
-    id: 'kvackanje', title: 'Praznično kvačkanje', date: '2026-12-02', time: '17.00', end: '20.00', place: PISARNA, category: 'Kultura',
+    id: 'kvackanje', title: 'Praznično kvačkanje', date: '2026-12-02', time: '17.00', end: '20.00', place: PISARNA, category: 'Kultura', series: 'kms-kreativa',
     text: 'Delavnica kvačkanja okraskov za smrečico z Julijo iz Zwirka Studia, diplomirano oblikovalko tekstilij in oblačil. Nastale so bele omele.',
     price: 'Vstopnina 5 €, plačilo v Pisarni. Mesta so omejena.',
     photos: [ph.kvackanje1, ph.kvackanje2, ph.kvackanje3], post: 'https://www.instagram.com/p/DgiUQp4CKZj/',
@@ -39,7 +39,7 @@ export const events = [
   // Opisi za Lamar Belina, Pub kviz in Mario Kart niso iz objave organizatorja: povedo le, kaj dogodek je, brez cen, nagrad in pravil.
   // Zamenjaj jih, ko KMŠ ali Pisarna objavi podrobnosti.
   {
-    id: 'lamar-belina', title: 'Lamar Belina', date: '2026-12-12', time: '21.00', place: PISARNA, category: 'Glasba',
+    id: 'lamar-belina', title: 'Lamar Belina', date: '2026-12-12', time: '21.00', place: PISARNA, category: 'Glasba', series: 'koncerti-v-pisarni',
     text: 'Sobotni špil v Pisarni: Lamar Belina v živo na malem odru. Pridi na pijačo in poslušat.',
   },
   {
@@ -52,11 +52,11 @@ export const events = [
     price: 'Vstop prost. Ekipe se prijavijo do 16. 12. prek obrazca, povezava je v opisu Instagram profila KMŠ.',
   },
   {
-    id: 'utrinek-pravljice', title: 'Utrinek pravljice', date: '2026-12-18', time: '17.00', place: PISARNA, category: 'Dobrodelnost',
+    id: 'utrinek-pravljice', title: 'Utrinek pravljice', date: '2026-12-18', time: '17.00', place: PISARNA, category: 'Dobrodelnost', series: 'dobrodelnost',
     text: 'Dobrodelni dogodek KMŠ. Na prejšnji izvedbi so izdelovali božične okraske in voščilnice ter jih podarjali v zameno za prispevke za otroka v stiski.',
   },
   {
-    id: 'dzem-session', title: 'Džem session vol. 3', date: '2026-12-18', time: '20.00', place: PISARNA, category: 'Glasba',
+    id: 'dzem-session', title: 'Džem session vol. 3', date: '2026-12-18', time: '20.00', place: PISARNA, category: 'Glasba', series: 'koncerti-v-pisarni',
     text: 'Odprt oder za vse, ki bi špilali, džemali ali peli. Na prejšnjem so inštrumente priskrbeli v Pisarni. Lahko prideš tudi samo poslušat.',
   },
   {
@@ -79,12 +79,12 @@ export const events = [
 // Pisarna: Instagram @pisarna_ (#pisarniškipetek, #jazzvpisarni, #sobotnišpil).
 export const past = [
   {
-    id: 'dzem-session-vol-2', title: 'Džem session vol. 2', date: '2026-11-27', time: '20.00', place: 'Pisarna, Vetrinjska 30', category: 'Glasba',
+    id: 'dzem-session-vol-2', title: 'Džem session vol. 2', date: '2026-11-27', time: '20.00', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'koncerti-v-pisarni',
     text: 'Odprt oder za vse, ki so želeli špilati, džemati ali peti. Inštrumente so priskrbeli v Pisarni.',
     photos: [ph.dzem1, ph.dzem2, ph.dzem3], post: 'https://www.instagram.com/p/DgS-U3VwHAG/',
   },
   {
-    id: 'anomalo', title: 'Anomalo', date: '2026-11-21', time: '21.00', place: 'Pisarna, Vetrinjska 30', category: 'Glasba',
+    id: 'anomalo', title: 'Anomalo', date: '2026-11-21', time: '21.00', place: 'Pisarna, Vetrinjska 30', category: 'Glasba', series: 'koncerti-v-pisarni',
     text: 'Sanja, Teodor, Jure, Marko in Gašper: peterica, ki pop prepleta s synthi, elektronskimi ritmi in atmosferično kitaro.',
     photos: [ph.anomalo], post: 'https://www.instagram.com/p/DgDSL9xQZIc/',
   },
