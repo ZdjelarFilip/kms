@@ -7,7 +7,7 @@ export const img = (path) => `${import.meta.env.BASE_URL}img/${path}`
 export const srcset = (path) => {
   if (!/^[^/]+\.jpg$/.test(path)) return undefined
   const stem = path.replace(/\.jpg$/, '')
-  return [480, 960, 1440].map((w) => `${import.meta.env.BASE_URL}img/w/${stem}-${w}.webp ${w}w`).join(', ')
+  return [480, 960, 1440, 2048].map((w) => `${import.meta.env.BASE_URL}img/w/${stem}-${w}.webp ${w}w`).join(', ')
 }
 
 // Fotografi novejših fotografij (podpisani v objavah KMŠ in Pisarne na Instagramu, november 2026).
