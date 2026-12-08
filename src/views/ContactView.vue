@@ -1,130 +1,105 @@
 <script setup>
+// Contact in the site's calm reading style: a sentence on how to reach us, the details as plain rows,
+// a short guide to who answers what, and the social and partner links as sentences.
 import PageHeader from '../components/PageHeader.vue'
 import AppIcon from '../components/AppIcon.vue'
 import OpenStatus from '../components/OpenStatus.vue'
 import { contact, hours, socials, partners } from '../data/site.js'
+
+const who = [
+  { topic: 'Članstvo', text: 'Pristopnico izpolniš na spletu, pogoje in ugodnosti najdeš na strani Članstvo.', to: '/clanstvo', link: 'Članstvo' },
+  { topic: 'Ideja za dogodek', text: 'Opiši jo v obrazcu, pregleda jo upravni odbor.', to: '/sodeluj#ideja', link: 'Predlagaj idejo' },
+  { topic: 'Postati aktivist', text: 'Piši Mai Štiglic.', mail: contact.activistEmail },
+  { topic: 'Mediji in vse ostalo', text: 'Piši na splošni naslov kluba.', mail: contact.email },
+]
+
+// "Instagram, Facebook in YouTube": a list read as a sentence.
+const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 </script>
 
 <template>
   <div>
-    <PageHeader title="Piši, pokliči ali pridi v Pisarno">
+    <PageHeader
+      title="Piši, pokliči ali pridi v Pisarno"
+      lead="Najhitreje nas ujameš v Pisarni na Vetrinjski 30 med uradnimi urami. Kadar te ni v bližini, piši ali pokliči."
+    >
       <OpenStatus />
     </PageHeader>
 
     <section class="section">
-      <div class="wrap grid">
-        <a :href="`mailto:${contact.email}`" class="card tile">
-          <AppIcon name="mail" />
-          <span class="label">E-pošta</span>
-          <span class="value">{{ contact.email }}</span>
-          <span class="action">Napiši e-pošto <AppIcon name="arrow-right" :size="16" /></span>
-        </a>
-        <a :href="contact.phoneHref" class="card tile">
-          <AppIcon name="phone" />
-          <span class="label">Telefon · {{ contact.phonePerson }}</span>
-          <span class="value num">{{ contact.phone }}</span>
-          <span class="action">Pokliči <AppIcon name="arrow-right" :size="16" /></span>
-        </a>
-        <a :href="contact.mapUrl" target="_blank" rel="noopener" class="card tile">
-          <AppIcon name="map-pin" />
-          <span class="label">Naslov</span>
-          <span class="value">{{ contact.street }}, {{ contact.city }}</span>
-          <span class="action">Odpri v zemljevidu <AppIcon name="arrow-up-right" :size="16" /></span>
-        </a>
-      </div>
+      <div class="wrap column">
+        <dl class="rows" aria-label="Kontaktni podatki">
+          <div>
+            <dt>E-pošta</dt>
+            <dd><a :href="`mailto:${contact.email}`">{{ contact.email }}</a></dd>
+          </div>
+          <div>
+            <dt>Telefon</dt>
+            <dd>
+              <a :href="contact.phoneHref" class="num">{{ contact.phone }}</a>
+              <span class="aside">{{ contact.phonePerson }}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Naslov</dt>
+            <dd>
+              {{ contact.street }}, {{ contact.city }}
+              <a :href="contact.mapUrl" target="_blank" rel="noopener" class="aside-link">Odpri v zemljevidu <AppIcon name="arrow-up-right" :size="14" /></a>
+            </dd>
+          </div>
+          <div>
+            <dt>Uradne ure</dt>
+            <dd>
+              <span v-for="h in hours" :key="h.label" class="line"><span class="day">{{ h.long }}</span> <span class="num">{{ h.open }}–{{ h.close }}</span></span>
+              <span class="line"><span class="day">Sobota in nedelja</span> zaprto</span>
+            </dd>
+          </div>
+        </dl>
 
-      <div class="wrap lower">
-        <div>
-          <h2 class="h3">Uradne ure</h2>
-          <dl class="hours">
-            <div v-for="h in hours" :key="h.label" class="hrow">
-              <dt>{{ h.long }}</dt>
-              <dd class="num">{{ h.open }}–{{ h.close }}</dd>
-            </div>
-            <div class="hrow">
-              <dt>Sobota in nedelja</dt>
-              <dd>zaprto</dd>
-            </div>
-          </dl>
-        </div>
-        <div>
-          <h2 class="h3">Družbena omrežja</h2>
-          <ul class="list">
-            <li v-for="s in socials" :key="s.id">
-              <a :href="s.url" target="_blank" rel="noopener" class="row">
-                <AppIcon :name="s.id" /> {{ s.label }}
-                <AppIcon name="arrow-up-right" :size="16" class="end" />
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h2 id="partnerji" class="h3">Partnerji</h2>
-          <ul class="list">
-            <li v-for="p in partners" :key="p.label">
-              <a :href="p.url" target="_blank" rel="noopener" class="row">
-                <AppIcon name="globe" /> {{ p.label }}
-                <AppIcon name="arrow-up-right" :size="16" class="end" />
-              </a>
-            </li>
-          </ul>
-        </div>
+        <h2 class="sub-title">Komu pisati</h2>
+        <dl class="rows">
+          <div v-for="w in who" :key="w.topic">
+            <dt>{{ w.topic }}</dt>
+            <dd>
+              {{ w.text }}
+              <RouterLink v-if="w.to" :to="w.to" class="aside-link">{{ w.link }} <AppIcon name="arrow-right" :size="14" /></RouterLink>
+              <a v-else :href="`mailto:${w.mail}`" class="aside-link">{{ w.mail }}</a>
+            </dd>
+          </div>
+        </dl>
+
+        <p class="sentence">
+          Sledi nam na
+          <template v-for="(s, i) in socials" :key="s.id"><a :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a>{{ joined(socials.length, i) }}</template>.
+        </p>
+        <p id="partnerji" class="sentence">
+          Sodelujemo s partnerji
+          <template v-for="(p, i) in partners" :key="p.label"><a :href="p.url" target="_blank" rel="noopener">{{ p.label }}</a>{{ joined(partners.length, i) }}</template>.
+        </p>
       </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.grid { display: grid; gap: 16px; }
-@media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-.tile {
-  display: grid;
-  gap: 4px;
-  text-decoration: none;
-  color: var(--ink);
-  padding: 24px;
-  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
-}
-.tile > svg { color: var(--ink-3); margin-bottom: 16px; }
-/* Each card says what a tap does: write, call, or open the map (Google Maps opens the Maps app on a phone). */
-.action {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 14px;
-  font-size: var(--fs-ui);
-  font-weight: 500;
-  color: var(--ink);
-}
-.action :deep(svg) { margin: 0; color: currentColor; transition: transform var(--t-fast) var(--ease); }
-.tile:hover { border-color: var(--line-strong); }
-.tile:hover .action { color: var(--red); }
-.tile:hover .action :deep(svg) { transform: translateX(3px); }
-.label { font-size: var(--fs-ui); color: var(--ink-3); }
-.value { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+/* One column at an article's measure, starting at the page's left edge. */
+.column > * { max-width: 760px; }
 
-.lower { display: grid; gap: 40px; margin-top: 64px; }
-/* Same columns and the same 16px gutter as the cards above, so each block starts under a card. */
-@media (min-width: 900px) { .lower { grid-template-columns: repeat(3, 1fr); column-gap: 16px; row-gap: 48px; } }
-.h3 { font-size: var(--fs-h3); margin-bottom: 16px; }
-/* Hours use the same 48px rows and hairlines as the two lists beside them: day at the start, time at the end. */
-.hours { margin: 0; border-top: 1px solid var(--line); }
-.hrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid var(--line); }
-.hrow dt { color: var(--ink-2); }
-.hrow dd { margin: 0; font-weight: 500; white-space: nowrap; }
-.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.row {
-  display: grid;
-  grid-template-columns: 18px 1fr 16px;
-  gap: 10px;
-  align-items: center;
-  min-height: 48px;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  color: var(--ink);
-  font-weight: 500;
-}
-.row svg { color: var(--ink-3); }
-.row:hover { color: var(--red); }
-.end { justify-self: end; }
+.rows { margin: 0; border-top: 1px solid var(--line-strong); }
+.rows > div { display: grid; grid-template-columns: 10em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rows dt { color: var(--ink-3); }
+.rows dd { margin: 0; color: var(--ink); }
+@media (max-width: 559px) { .rows > div { grid-template-columns: 1fr; gap: 4px; } }
+
+.rows a, .sentence a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.rows a:hover, .sentence a:hover { color: var(--red-hover); }
+.aside { display: block; font-size: var(--fs-small); color: var(--ink-3); }
+.aside-link { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: var(--fs-small); white-space: nowrap; }
+.line { display: block; }
+.day { display: inline-block; min-width: 11em; color: var(--ink-2); }
+@media (max-width: 559px) { .day { min-width: 0; margin-right: 8px; } }
+
+.sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: 56px 0 16px; }
+.sentence { margin-top: 24px; color: var(--ink); }
+.sentence + .sentence { margin-top: 8px; }
 </style>
