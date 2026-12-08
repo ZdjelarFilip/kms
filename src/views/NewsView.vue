@@ -1,4 +1,6 @@
 <script setup>
+// All posts in one column of equal rows, newest first, grouped under month headings,
+// so the page reads as one archive rather than a highlight plus "the rest".
 import { ref, computed } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import AppIcon from '../components/AppIcon.vue'
@@ -7,8 +9,22 @@ import { formatDate } from '../data/events.js'
 
 const active = ref('Vse')
 const shown = computed(() => (active.value === 'Vse' ? news : news.filter((n) => n.category === active.value)))
-const featured = computed(() => shown.value[0])
-const rest = computed(() => shown.value.slice(1))
+
+const monthName = (iso) => {
+  const [y, m] = iso.split('-').map(Number)
+  const name = new Intl.DateTimeFormat('sl-SI', { month: 'long' }).format(new Date(y, m - 1, 1))
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${y}`
+}
+const months = computed(() => {
+  const groups = []
+  for (const n of [...shown.value].sort((a, b) => b.date.localeCompare(a.date))) {
+    const key = n.date.slice(0, 7)
+    const last = groups[groups.length - 1]
+    if (last && last.key === key) last.items.push(n)
+    else groups.push({ key, label: monthName(n.date), items: [n] })
+  }
+  return groups
+})
 </script>
 
 <template>
@@ -29,55 +45,50 @@ const rest = computed(() => shown.value.slice(1))
     </PageHeader>
 
     <section class="section">
-      <div class="wrap">
-        <RouterLink v-if="featured" :to="`/novice/${featured.slug}`" class="featured">
-          <span class="meta num">{{ formatDate(featured.date) }} · {{ featured.category }}</span>
-          <h2>{{ featured.title }}</h2>
-          <p>{{ featured.excerpt }}</p>
-          <span class="link">Preberi <AppIcon name="arrow-right" :size="16" /></span>
-        </RouterLink>
-
-        <div class="list">
-          <RouterLink v-for="n in rest" :key="n.slug" :to="`/novice/${n.slug}`" class="item">
-            <span class="meta num">{{ formatDate(n.date) }} · {{ n.category }}</span>
-            <h3>{{ n.title }}</h3>
-            <p>{{ n.excerpt }}</p>
-          </RouterLink>
-        </div>
+      <div class="wrap archive">
+        <p class="count" aria-live="polite">{{ shown.length }} {{ shown.length === 1 ? 'objava' : shown.length === 2 ? 'objavi' : shown.length < 5 ? 'objave' : 'objav' }}</p>
+        <section v-for="m in months" :key="m.key" class="month" :aria-labelledby="`m-${m.key}`">
+          <h2 :id="`m-${m.key}`" class="month-title">{{ m.label }}</h2>
+          <ul class="list">
+            <li v-for="n in m.items" :key="n.slug">
+              <RouterLink :to="`/novice/${n.slug}`" class="item">
+                <span class="meta num">{{ formatDate(n.date) }} · {{ n.category }}</span>
+                <span class="title">{{ n.title }}</span>
+                <span class="excerpt">{{ n.excerpt }}</span>
+                <span class="more">Preberi <AppIcon name="arrow-right" :size="16" /></span>
+              </RouterLink>
+            </li>
+          </ul>
+        </section>
       </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.featured {
-  display: grid;
-  gap: 12px;
-  padding: 32px;
-  border-radius: var(--r-panel);
-  background: var(--card);
-  border: 1px solid var(--line);
-  text-decoration: none;
-  color: var(--ink);
-  margin-bottom: 32px;
-  transition: border-color var(--t-fast) var(--ease);
-}
-@media (min-width: 900px) { .featured { padding: 48px; } }
-.featured:hover { border-color: var(--line-strong); }
-.featured h2 { font-size: var(--fs-h2); letter-spacing: -0.02em; max-width: 22ch; }
-.featured p { color: var(--ink-2); font-size: var(--fs-lead); max-width: 40rem; }
+/* One reading column, the same measure as an article. */
+.archive { max-width: calc(760px + var(--gutter) * 2); }
+.count { font-size: var(--fs-small); color: var(--ink-3); margin-bottom: 8px; }
 
-.list { display: grid; border-top: 1px solid var(--line); }
-@media (min-width: 900px) { .list { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
-.item {
-  display: grid;
-  gap: 8px;
-  padding-block: 24px;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
+.month + .month { margin-top: 48px; }
+.month-title {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--ink);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
 }
-.item h3 { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.01em; transition: color var(--t-fast) var(--ease); }
-.item p { color: var(--ink-2); }
-.item:hover h3 { color: var(--red); }
+.count + .month .month-title { margin-top: 16px; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-bottom: 1px solid var(--line); }
+.item { display: grid; gap: 6px; padding-block: 24px; text-decoration: none; color: var(--ink); }
+.item .title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; transition: color var(--t-fast) var(--ease); }
+.item .excerpt { color: var(--ink-2); max-width: 38em; }
+.item .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: var(--fs-ui); font-weight: 500; }
+.item .more :deep(svg) { color: var(--red); transition: transform var(--t-fast) var(--ease); }
+.item:hover .title { color: var(--red); }
+.item:hover .more :deep(svg) { transform: translateX(2px); }
 </style>
