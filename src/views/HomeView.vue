@@ -86,7 +86,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
       <ul class="strip" role="list">
         <li v-for="s in strip" :key="s.slug">
           <RouterLink :to="`/dogodki/${s.slug}`" class="strip-card">
-            <img :src="img(s.image.src)" :srcset="srcset(s.image.src)" sizes="300px" :width="s.image.w" :height="s.image.h" :alt="s.image.alt" loading="lazy" decoding="async" />
+            <img :src="img(s.image.src)" :srcset="srcset(s.image.src)" sizes="(min-width: 900px) 560px, min(156vw, 600px)" :width="s.image.w" :height="s.image.h" :alt="s.image.alt" loading="lazy" decoding="async" />
             <span class="strip-cap">
               <span class="strip-cat">{{ s.category }}</span>
               <span class="strip-title">{{ s.title }}</span>
@@ -231,6 +231,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
 }
 .strip li { scroll-snap-align: start; }
 .strip-card { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; color: #fff; text-decoration: none; }
+/* The landscape photos are cropped into tall cards, so `sizes` asks for the width the photo is drawn at
+   (about twice the card's width), not the card's own width; otherwise the browser picked the 480px file. */
 .strip-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: opacity var(--t-fast) var(--ease); }
 .strip-card:hover img { opacity: 0.88; }
 .strip-cap {
