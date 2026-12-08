@@ -8,6 +8,10 @@ on:
       urls:
         description: 'One URL per line'
         required: true
+      find:
+        description: 'Optional: pages to search for file links (one URL per line); every wp-content/uploads address on them is printed'
+        required: false
+        default: ''
 
 jobs:
   check:
@@ -22,6 +26,17 @@ jobs:
             [ -z "$url" ] && continue
             out=$(curl -sS -L -A "$UA" --max-time 25 -o /tmp/body -w '%{http_code}|%{content_type}|%{size_download}|%{url_effective}' "$url" 2>&1) || out="ERR|$out"
             dim=""
-            case "$out" in *'|image/'*) dim=$(identify -format '%wx%h' /tmp/body 2>/dev/null);; esac
+            case "$out" in *'|image/'*) dim=$(file -b /tmp/body | grep -oE '[0-9]{3,5}x[0-9]{3,5}' | tail -1 || true);; esac
             echo "RESULT|$out|$dim|$url"
+          done
+      - name: Find file links
+        if: inputs.find != ''
+        env:
+          FIND: ${{ inputs.find }}
+        run: |
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          printf '%s\n' "$FIND" | while read -r url; do
+            [ -z "$url" ] && continue
+            echo "PAGE|$url"
+            curl -sS -L -A "$UA" --max-time 25 "$url" | sed 's#\\/#/#g' | grep -oE 'https?://www\.klub-kms\.si/wp-content/uploads/[^"<> ]+\.(pdf|docx?|jpe?g|png)' | sort -u | sed 's/^/FOUND|/' || true
           done
