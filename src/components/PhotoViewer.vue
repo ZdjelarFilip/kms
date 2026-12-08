@@ -101,15 +101,22 @@ function onTouchEnd(e) {
 .viewer[open] { animation: fade-in 180ms var(--ease); }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
+/* Flex, not grid: in a grid cell the photo's max-height: 100% had nothing definite to measure against,
+   so tall (portrait) photos ran below the window and under the caption. */
 .stage {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   padding: 64px 16px 88px;
 }
 @media (min-width: 900px) { .stage { padding: 72px 96px 96px; } }
 .photo {
+  display: block;
+  min-width: 0;
+  min-height: 0;
   max-width: 100%;
   max-height: 100%;
   width: auto;
