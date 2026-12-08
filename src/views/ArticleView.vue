@@ -90,7 +90,7 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .facts dd { margin: 0; color: var(--ink); }
 @media (max-width: 479px) { .facts > div { grid-template-columns: 1fr; gap: 2px; } }
 
-.body { margin-top: 40px; max-width: 38em; font-size: 1.125rem; line-height: 1.7; color: var(--ink); }
+.body { margin-top: 40px; max-width: 38em; font-size: var(--fs-body); line-height: 1.7; color: var(--ink); }
 .body p { margin: 0 0 1em; }
 .body h2 { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; line-height: 1.35; color: var(--ink); margin: 2em 0 0.5em; }
 .body > h2:first-child { margin-top: 0; }

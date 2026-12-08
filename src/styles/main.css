@@ -35,7 +35,7 @@
   --fs-h2: clamp(30px, 3.8vw, 44px);
   --fs-h3: 22px;
   --fs-lead: clamp(19px, 1.6vw, 21px);
-  --fs-body: 17px;
+  --fs-body: 18px;
   --fs-small: 15px;
   --fs-meta: 13px;
   /* The rest of the scale, so no component sets a size of its own */
@@ -151,7 +151,8 @@ p { margin: 0; }
 }
 .section-head h2,
 .h2 { font-size: var(--fs-h2); }
-.section-head p { color: var(--ink-2); max-width: 36rem; margin-top: 12px; font-size: var(--fs-small); }
+/* Section subtitles: a step under the text, never above it. */
+.section-head p { color: var(--ink-2); max-width: 36rem; margin-top: 12px; font-size: calc(var(--fs-body) - 1px); line-height: 1.5; }
 
 .lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-2); max-width: 38rem; }
 
