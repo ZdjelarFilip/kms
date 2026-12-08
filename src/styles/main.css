@@ -139,6 +139,8 @@ p { margin: 0; }
 .section { padding-block: var(--section); }
 /* Right after a page title the gap is already the heading gap (PageHeader), so no second padding on top. */
 .page-header + .section { padding-top: 0; }
+/* ...unless that section opens with a title of its own: then the usual gap between sections, counted from the header. */
+.page-header + .section:has(> .wrap:first-child > .section-head:first-child) { padding-top: calc(var(--section) - var(--head-gap)); }
 
 /* Section heading: title, optional one-line note, optional link at the right */
 .section-head {
