@@ -50,3 +50,8 @@ OK   krofeq-2026-1.jpg                1800x1198   <- Facebook KMŠ, album Krofeq
 OK   krofeq-2026-2.jpg                1198x1800   <- Facebook KMŠ, album Krofeq 2026 (vodni znak KMŠ)
 OK   krofeq-2026-3.jpg                1800x1198   <- Facebook KMŠ, album Krofeq 2026 (vodni znak KMŠ)
 NOTE pisarna-kvackanje-* in pisarna-benjamin-king-* ponovno izvožene v 1800 px iz izvirnikov z Instagrama (8. 12. 2026).
+
+# 8. 12. 2026: višja ločljivost
+NOTE pisarna-dzem-1, pisarna-dzem-2, pisarna-2026, after-sk8-1, after-sk8-2, pisarna-jazz-publika, pisarna-jazz-saksofon: izvirniki iz istih objav na Instagramu (2048 px) namesto posnetkov zaslona; after-sk8-2 je zdaj druga fotografija iz iste objave.
+NOTE pisarna-anomalo: izvirnik iz objave (1200 px, največ, kar je objavljeno).
+NOTE oder, oder-2, oder-3, ftrgatev-1..3, koncerti-pisarna, standup, jazz, kreativa, dobrodelnost, pisarna-1, pisarna-2, publika, cantus, hero-ftrgatev: znova izvoženo v 2048 px iz izvirnikov na klub-kms.si (brez pripone -1030x687; FtrgatevKramberger-13.jpg, -47.jpg, Ftrgatev_2019_080.jpg, Koncerti-v-Pisarni.jpg, *_o.jpg).

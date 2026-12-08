@@ -44,21 +44,22 @@ export const sections = [
   { name: 'Jan Ozvaldič', role: 'Svetnik Sveta ŠOLS in Zveze ŠKIS' },
 ]
 
-// Neposredne povezave na PDF-je (vir: klub-kms.si/o-nas, dec. 2026).
-// Pravilnik za svetnika Zveze ŠKIS na obstoječi strani kaže na napačno datoteko, zato je brez povezave.
+// Neposredne povezave na PDF-je (vir: klub-kms.si/o-nas in knjižnica datotek kluba, dec. 2026).
+// Strežnik hrani šumnike v imenih datotek razstavljene (S + strešica, %CC%8C), zato so tako zapisani tudi tu;
+// zapis z enim znakom (Š, č) vrne 404. Vse povezave preverjene 8. 12. 2026 (workflow link-check).
 const UP = 'https://www.klub-kms.si/wp-content/uploads/'
 export const documents = [
-  { title: 'Statut društva KMŠ', url: UP + '2021/02/Statut-Klub-mariborskih-študentov.pdf' },
-  { title: 'Volilni pravilnik Kluba mariborskih študentov', url: UP + '2020/11/Volilni-Pravilnik-KMŠ-2020-PDF.pdf' },
-  { title: 'Volilni pravilnik o volitvah za svetnika Zveze ŠKIS', url: null },
+  { title: 'Statut društva KMŠ', url: UP + '2021/02/Statut-Klub-mariborskih-s%CC%8Ctudentov.pdf' },
+  { title: 'Volilni pravilnik Kluba mariborskih študentov', url: UP + '2020/11/Volilni-Pravilnik-KMS%CC%8C-2020-PDF.pdf' },
+  { title: 'Volilni pravilnik o volitvah za svetnika Zveze ŠKIS', url: UP + '2021/01/Volilni_pravilnik_za_volitve_svetnikov_Sveta_Zveze_S%CC%8CKIS_2020_c%CC%8Cistopis.pdf' },
   { title: 'Volilni pravilnik o volitvah za svetnika Sveta ŠOLS', url: UP + '2024/01/Volilni-pravilnik-za-volitve-svetnikov-Sveta-SOLS.pdf' },
-  { title: 'Pravilnik o izplačevanju honorarjev in povrnitvi potnih stroškov', url: UP + '2024/12/Pravilnik-o-izplačilu-honorarjev-in-povrnitvi-stroškov.pdf' },
+  { title: 'Pravilnik o izplačevanju honorarjev in povrnitvi potnih stroškov', url: UP + '2024/12/Pravilnik-o-izplac%CC%8Cilu-honorarjev-in-povrnitvi-stros%CC%8Ckov.pdf' },
   { title: 'Pravilnik o nabavi', url: UP + '2024/01/Pravilnik-o-nabavi.pdf' },
   { title: 'Pravilnik o varovanju osebnih podatkov', url: UP + '2024/12/Pravilnik-o-varovanju-osebnih-podatkov.pdf' },
-  { title: 'Pravilnik o finančnem načrtu', url: UP + '2025/01/Pravilnik-o-finančnem-načrtu.pdf' },
+  { title: 'Pravilnik o finančnem načrtu', url: UP + '2025/01/Pravilnik-o-financ%CC%8Cnem-nac%CC%8Crtu.pdf' },
   { title: 'Finančni načrt za leto 2026', url: UP + '2026/07/Financni-nacrt-2026-koncni.pdf' },
-  { title: 'Pravilnik o namenski in gospodarni porabi sredstev ŠOS in njenih OO', url: UP + '2021/01/Pravilnik-o-namenski-in-gospodarni-porabi-sredstev-ŠOS-in-OO-scan.pdf' },
-  { title: 'Akt o izvajanju posredovanja informacij javnega značaja', url: UP + '2020/05/Akt-o-posredovanju-inforamcij-javnega-značaja-2019.pdf' },
+  { title: 'Pravilnik o namenski in gospodarni porabi sredstev ŠOS in njenih OO', url: UP + '2021/01/Pravilnik-o-namenski-in-gospodarni-porabi-sredstev-S%CC%8COS-in-OO-scan.pdf' },
+  { title: 'Akt o izvajanju posredovanja informacij javnega značaja', url: UP + '2020/05/Akt-o-posredovanju-inforamcij-javnega-znac%CC%8Caja-2019.pdf' },
   { title: 'Katalog informacij javnega značaja', url: UP + '2026/07/Katalog-informacij-javnega-znacaja_Urban.pdf' },
   { title: 'Študentska ustava', url: UP + '2023/04/s__u-4-upb-1.pdf' },
   { title: 'Politika zasebnosti in pravna obvestila', url: UP + '2024/12/Politika-zasebnosti-in-pravna-obvestila.pdf' },

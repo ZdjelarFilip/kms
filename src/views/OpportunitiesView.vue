@@ -193,8 +193,16 @@ function reset() {
 .tinted { background: var(--raised); }
 .idea > * { max-width: 760px; }
 .idea .section-head { margin-bottom: 24px; }
-.flow { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.flow li { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--ink); }
+/* The three steps span the form card's width: the first starts at its left edge, the last ends at its
+   right edge, and a hairline runs between them. On narrow screens they stack. */
+.flow { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 12px; }
+.flow li { display: flex; align-items: center; gap: 10px; font-weight: 500; color: var(--ink); }
+@media (min-width: 800px) {
+  .flow { display: flex; align-items: center; }
+  .flow li { flex: 1 1 auto; white-space: nowrap; }
+  .flow li:last-child { flex: 0 0 auto; }
+  .flow li:not(:last-child)::after { content: ''; flex: 1; min-width: 24px; height: 1px; margin: 0 16px 0 6px; background: var(--line-strong); }
+}
 .flow-n {
   display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
   background: var(--red-soft); color: var(--red); font-size: var(--fs-ui); font-weight: 600;

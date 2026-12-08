@@ -18,14 +18,14 @@ export const photographers = {
 
 // Photos from recent Instagram posts, shared by the series pages and the event pages.
 export const photos = {
-  dzem1: { src: 'pisarna-dzem-1.jpg', w: 1206, h: 812, alt: 'Pevec s kitaro na Džem sessionu v Pisarni', by: '@mg_sound_visuals' },
-  dzem2: { src: 'pisarna-dzem-2.jpg', w: 1217, h: 812, alt: 'Pevka v krznenem klobuku in kitarist na Džem sessionu', by: '@mg_sound_visuals' },
-  dzem3: { src: 'pisarna-2026.jpg', w: 1217, h: 812, alt: 'Obiskovalci na kavču v Pisarni med Džem sessionom', by: '@mg_sound_visuals' },
-  anomalo: { src: 'pisarna-anomalo.jpg', w: 946, h: 632, alt: 'Zasedba Anomalo igra pred publiko v Pisarni', by: '@larameolic_creative' },
-  sk8a: { src: 'after-sk8-1.jpg', w: 1218, h: 812, alt: 'Skejter v skoku na SK8 contestu na Štuku', by: '@mg_sound_visuals' },
-  sk8b: { src: 'after-sk8-2.jpg', w: 1218, h: 812, alt: 'SK8 contest na Štuku pod transparentom Čuj ti, v Mariboru si', by: '@mg_sound_visuals' },
-  jazzSax: { src: 'pisarna-jazz-saksofon.jpg', w: 1083, h: 812, alt: 'Saksofonist na jazz večeru v Pisarni', by: '@mg_sound_visuals' },
-  jazzCrowd: { src: 'pisarna-jazz-publika.jpg', w: 1085, h: 812, alt: 'Publika na jazz večeru v Pisarni', by: '@mg_sound_visuals' },
+  dzem1: { src: 'pisarna-dzem-1.jpg', w: 2048, h: 1367, alt: 'Pevec s kitaro na Džem sessionu v Pisarni', by: '@mg_sound_visuals' },
+  dzem2: { src: 'pisarna-dzem-2.jpg', w: 2048, h: 1367, alt: 'Pevka v krznenem klobuku in kitarist na Džem sessionu', by: '@mg_sound_visuals' },
+  dzem3: { src: 'pisarna-2026.jpg', w: 2048, h: 1367, alt: 'Obiskovalci na kavču v Pisarni med Džem sessionom', by: '@mg_sound_visuals' },
+  anomalo: { src: 'pisarna-anomalo.jpg', w: 1200, h: 800, alt: 'Zasedba Anomalo igra pred publiko v Pisarni', by: '@larameolic_creative' },
+  sk8a: { src: 'after-sk8-1.jpg', w: 2048, h: 1367, alt: 'Skejter v skoku na SK8 contestu na Štuku', by: '@mg_sound_visuals' },
+  sk8b: { src: 'after-sk8-2.jpg', w: 2048, h: 1367, alt: 'Skejter drsi po ograji na SK8 contestu pod transparentom Štuk 40 let', by: '@mg_sound_visuals' },
+  jazzSax: { src: 'pisarna-jazz-saksofon.jpg', w: 2048, h: 1536, alt: 'Saksofonist na jazz večeru v Pisarni', by: '@mg_sound_visuals' },
+  jazzCrowd: { src: 'pisarna-jazz-publika.jpg', w: 2048, h: 1536, alt: 'Publika na jazz večeru v Pisarni', by: '@mg_sound_visuals' },
   kvackanje1: { src: 'pisarna-kvackanje-1.jpg', w: 1800, h: 1350, alt: 'Udeleženke kvačkajo za mizo z rdečo in zeleno prejo v Pisarni', by: '@mg_sound_visuals' },
   kvackanje2: { src: 'pisarna-kvackanje-2.jpg', w: 1800, h: 1350, alt: 'Praznično kvačkanje v Pisarni, na zaslonu gori kamin', by: '@mg_sound_visuals' },
   kvackanje3: { src: 'pisarna-kvackanje-3.jpg', w: 1800, h: 1350, alt: 'Tri udeleženke kvačkajo okraske za smrečico', by: '@mg_sound_visuals' },
@@ -49,7 +49,7 @@ export const series = [
     slug: 'koncerti-v-pisarni',
     title: 'Koncerti v Pisarni',
     category: 'Glasba',
-    image: { src: 'koncerti-pisarna.jpg', w: 1030, h: 687, alt: 'Akustični koncert mlade zasedbe v Pisarni' },
+    image: { src: 'koncerti-pisarna.jpg', w: 2048, h: 1365, alt: 'Akustični koncert mlade zasedbe v Pisarni' },
     gallery: [photos.anomalo, photos.dzem1, photos.dzem2],
     lead: 'Petkovi in sobotni koncerti na malem odru v Pisarni.',
     body: [
@@ -75,10 +75,10 @@ export const series = [
     slug: 'kms-oder',
     title: 'KMŠ ODER',
     category: 'Glasba',
-    image: { src: 'oder.jpg', w: 1400, h: 933, alt: 'KMŠ ODER zvečer na Festivalu Lent' },
+    image: { src: 'oder.jpg', w: 2048, h: 1365, alt: 'KMŠ ODER zvečer na Festivalu Lent' },
     gallery: [
-      { src: 'oder-2.jpg', w: 1030, h: 686, alt: 'Pevka in kitaristi na KMŠ ODRU' },
-      { src: 'oder-3.jpg', w: 1030, h: 686, alt: 'Polna publika pred odrom' },
+      { src: 'oder-2.jpg', w: 2048, h: 1365, alt: 'Pevka in kitaristi na KMŠ ODRU' },
+      { src: 'oder-3.jpg', w: 2048, h: 1365, alt: 'Polna publika pred odrom' },
     ],
     lead: 'Naš oder na Festivalu Lent. Od leta 2015 za mlade, manj znane glasbenike.',
     body: [
@@ -104,11 +104,11 @@ export const series = [
     slug: 'ftrgatev',
     title: 'Ftrgatev',
     category: 'Zabava',
-    image: { src: 'ftrgatev-1.jpg', w: 1030, h: 687, alt: 'Nastop na Ftrgatvi v dimu in rdeči luči' },
+    image: { src: 'ftrgatev-1.jpg', w: 2048, h: 1365, alt: 'Nastop na Ftrgatvi v dimu in rdeči luči' },
     gallery: [
-      { src: 'hero-ftrgatev.jpg', w: 1800, h: 1200, alt: 'Publika pred odrom med nastopom skupine S.A.R.S. na Ftrgatvi' },
-      { src: 'ftrgatev-2.jpg', w: 1030, h: 687, alt: 'Vlado Kreslin na Ftrgatvi' },
-      { src: 'ftrgatev-3.jpg', w: 1030, h: 686, alt: 'Pevec z mikrofonom v siluetah' },
+      { src: 'hero-ftrgatev.jpg', w: 2048, h: 1366, alt: 'Publika pred odrom med nastopom skupine S.A.R.S. na Ftrgatvi' },
+      { src: 'ftrgatev-2.jpg', w: 2048, h: 1365, alt: 'Vlado Kreslin na Ftrgatvi' },
+      { src: 'ftrgatev-3.jpg', w: 2048, h: 1365, alt: 'Pevec z mikrofonom v siluetah' },
     ],
     lead: 'Jesenski koncert in žur kluba, po štajersko.',
     body: [
@@ -128,7 +128,7 @@ export const series = [
     slug: 'jazz-veceri',
     title: 'Jazz večeri',
     category: 'Glasba',
-    image: { src: 'jazz.jpg', w: 1400, h: 788, alt: 'Jazz trio igra v Pisarni' },
+    image: { src: 'jazz.jpg', w: 2048, h: 1153, alt: 'Jazz trio igra v Pisarni' },
     gallery: [photos.king1, photos.jazzSax, photos.king2],
     lead: 'Jazz za mlade, v živo in od blizu.',
     body: [
@@ -152,7 +152,7 @@ export const series = [
     slug: 'stand-up',
     title: 'Stand UP',
     category: 'Zabava',
-    image: { src: 'standup.jpg', w: 1400, h: 788, alt: 'Publika se smeji na Stand UP večeru' },
+    image: { src: 'standup.jpg', w: 2048, h: 1153, alt: 'Publika se smeji na Stand UP večeru' },
     lead: 'Stand-up komedija v Pisarni, večkrat na leto.',
     body: [
       'Stand UP smo začeli leta 2018 z idejo, da petkove večere v Pisarni poleg dobre glasbe napolnimo še s humorjem.',
@@ -195,7 +195,7 @@ export const series = [
     slug: 'kms-kreativa',
     title: 'KMŠ Kreativa',
     category: 'Kultura',
-    image: { src: 'kreativa.jpg', w: 1400, h: 935, alt: 'Risanje na delavnici KMŠ Kreativa' },
+    image: { src: 'kreativa.jpg', w: 2048, h: 1367, alt: 'Risanje na delavnici KMŠ Kreativa' },
     gallery: [photos.kvackanje1, photos.kvackanje2, photos.kvackanje3],
     lead: 'Delavnice znanja, ki ga v šoli ne dobiš.',
     body: [
@@ -221,7 +221,7 @@ export const series = [
     slug: 'dobrodelnost',
     title: 'Dobrodelnost',
     category: 'Dobrodelnost',
-    image: { src: 'dobrodelnost.jpg', w: 1400, h: 934, alt: 'Aktivisti KMŠ s stojnico KrofeQ' },
+    image: { src: 'dobrodelnost.jpg', w: 2048, h: 1366, alt: 'Aktivisti KMŠ s stojnico KrofeQ' },
     gallery: [photos.krofeq1, photos.krofeq2, photos.krofeq3],
     lead: 'Kot največje mladinsko društvo v Mariboru imamo moč in odgovornost.',
     body: [

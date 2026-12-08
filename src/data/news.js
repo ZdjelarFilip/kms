@@ -28,7 +28,7 @@ export const news = [
       'Razpis je upravni odbor sprejel na 12. redni seji 1. decembra 2026 (sklep št. 3), na podlagi 53., 75. in 76. člena statuta.',
       'Statut in volilni pravilnik si lahko ogledaš v Pisarni med uradnimi urami (ponedeljek–četrtek 7.00–14.00, petek 6.00–12.00), izven njih pa po dogovoru na 040 985 088. Vprašanja pošlji na info@klub-kms.si.',
     ],
-    links: [{ label: 'Obrazec za kandidaturo (Word)', url: 'https://www.klub-kms.si/wp-content/uploads/2026/09/Obrazec-2023-KMŠ-2.docx' }, { label: 'Volilni pravilnik KMŠ (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2020/11/Volilni-Pravilnik-KMŠ-2020-PDF.pdf' }, { label: 'Statut društva (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2021/02/Statut-Klub-mariborskih-študentov.pdf' }],
+    links: [{ label: 'Obrazec za kandidaturo (Word)', url: 'https://www.klub-kms.si/wp-content/uploads/2026/09/Obrazec-2023-KMS%CC%8C-2.docx' }, { label: 'Volilni pravilnik KMŠ (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2020/11/Volilni-Pravilnik-KMS%CC%8C-2020-PDF.pdf' }, { label: 'Statut društva (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2021/02/Statut-Klub-mariborskih-s%CC%8Ctudentov.pdf' }],
   },
   {
     slug: 'ctrl-create-natecaj',
@@ -79,7 +79,7 @@ export const news = [
       'Razpis je upravni odbor sprejel na 9. redni seji 3. septembra 2026 (sklep št. 7), na podlagi 53., 75. in 76. člena statuta.',
       'Statut in volilni pravilnik si lahko ogledaš v Pisarni med uradnimi urami (ponedeljek–četrtek 7.00–14.00, petek 6.00–12.00), izven njih pa po dogovoru na 040 985 088. Vprašanja pošlji na info@klub-kms.si.',
     ],
-    links: [{ label: 'Obrazec za kandidaturo (Word)', url: 'https://www.klub-kms.si/wp-content/uploads/2026/09/Obrazec-2023-KMŠ-2.docx' }, { label: 'Volilni pravilnik KMŠ (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2020/11/Volilni-Pravilnik-KMŠ-2020-PDF.pdf' }, { label: 'Statut društva (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2021/02/Statut-Klub-mariborskih-študentov.pdf' }],
+    links: [{ label: 'Obrazec za kandidaturo (Word)', url: 'https://www.klub-kms.si/wp-content/uploads/2026/09/Obrazec-2023-KMS%CC%8C-2.docx' }, { label: 'Volilni pravilnik KMŠ (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2020/11/Volilni-Pravilnik-KMS%CC%8C-2020-PDF.pdf' }, { label: 'Statut društva (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2021/02/Statut-Klub-mariborskih-s%CC%8Ctudentov.pdf' }],
   },
   {
     slug: 'razpis-svetnik-sols-2026',
@@ -160,7 +160,7 @@ export const news = [
       'Vabilo je podpisal predsednik Urban Kavkler, upravni odbor pa ga je sprejel na 9. redni seji 3. septembra 2026 (sklep št. 7).',
       'Gradivo in dnevni red dobiš v Pisarni, vprašanja pa pošlji na info@klub-kms.si.',
     ],
-    links: [{ label: 'Statut društva (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2021/02/Statut-Klub-mariborskih-študentov.pdf' }],
+    links: [{ label: 'Statut društva (PDF)', url: 'https://www.klub-kms.si/wp-content/uploads/2021/02/Statut-Klub-mariborskih-s%CC%8Ctudentov.pdf' }],
   },
 ]
 

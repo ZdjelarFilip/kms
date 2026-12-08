@@ -1,5 +1,5 @@
 """Make responsive WebP variants of every photo in public/img (not team portraits or logos).
-public/img/w/<name>-480.webp, -960.webp, -1440.webp (never upscaled).
+public/img/w/<name>-480.webp, -960.webp, -1440.webp, -2048.webp (never upscaled).
 Project story photos (public/img/stories) get public/img/w/stories/<name>-480.webp, -960.webp and one at
 their own width, so the srcset widths are true. Runs in GitHub Actions (ImageMagick)."""
 import pathlib, subprocess
@@ -11,7 +11,7 @@ out.mkdir(exist_ok=True)
 for jpg in sorted(src_dir.glob('*.jpg')):
     if jpg.name == 'og.jpg':
         continue
-    for w in (480, 960, 1440):
+    for w in (480, 960, 1440, 2048):
         dest = out / f'{jpg.stem}-{w}.webp'
         subprocess.run(['convert', str(jpg), '-resize', f'{w}x>', '-strip', '-quality', '82', str(dest)], check=True)
         print(dest.relative_to(root), dest.stat().st_size // 1024, 'KB')

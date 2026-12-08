@@ -15,7 +15,7 @@ export const staticPages = {
   '/o-nas': { title: 'O nas', description: 'Vrednote, upravni odbor, nadzorna komisija, častno razsodišče, sekcije in dokumenti KMŠ.' },
   '/clanstvo': { title: 'Članstvo', description: 'Kdo se lahko včlani v KMŠ, preverjanje pogojev, kako poteka včlanitev in kaj dobiš kot član. Spletna pristopnica.' },
   '/sodeluj': { title: 'Sodeluj', description: 'Postani aktivist KMŠ, predlagaj idejo za dogodek ali vprašaj študentsko svetovalnico.' },
-  '/pisarna': { title: 'Pisarna', description: 'Pisarna na Vetrinjski 30: prostor za učenje in delo, kvizi, delavnice in koncerti. Odpiralni čas.', image: { src: '/img/pisarna-jazz-publika.jpg', w: 1085, h: 812, alt: 'Pisarna polna poslušalcev na jazz večeru' } },
+  '/pisarna': { title: 'Pisarna', description: 'Pisarna na Vetrinjski 30: prostor za učenje in delo, kvizi, delavnice in koncerti. Odpiralni čas.', image: { src: '/img/pisarna-jazz-publika.jpg', w: 2048, h: 1536, alt: 'Pisarna polna poslušalcev na jazz večeru' } },
   '/kontakt': { title: 'Kontakt', description: 'Naslov, odpiralni čas, telefon, e-pošta in družbena omrežja Kluba mariborskih študentov.' },
   '/projekti/medgeneracijska-pomoc/kviz': { title: 'Kviz o staranju', description: 'Osem trditev o starejših in staranju iz projekta Medgeneracijska (po)moč. Preveri, katere držijo.' },
 }

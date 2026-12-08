@@ -47,8 +47,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
           <img
             class="hero-photo"
             :src="img('publika.jpg')" :srcset="srcset('publika.jpg')" sizes="(min-width: 960px) 55vw, 100vw"
-            width="1400"
-            height="825"
+            width="2048"
+            height="1207"
             alt="Polna dvorana študentov z dvignjenimi rokami na koncertu KMŠ"
             fetchpriority="high"
           />
@@ -111,8 +111,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
     <section class="section pisarna">
       <div class="wrap pisarna-grid">
         <div class="pisarna-photos">
-          <img :src="img('pisarna-jazz-publika.jpg')" :srcset="srcset('pisarna-jazz-publika.jpg')" sizes="(min-width: 960px) 32vw, 58vw" width="1085" height="812" alt="Pisarna polna poslušalcev na jazz večeru" loading="lazy" decoding="async" />
-          <img :src="img('pisarna-dzem-1.jpg')" :srcset="srcset('pisarna-dzem-1.jpg')" sizes="(min-width: 960px) 23vw, 42vw" width="1206" height="812" alt="Pevec s kitaro na petkovem odru v Pisarni" loading="lazy" decoding="async" />
+          <img :src="img('pisarna-jazz-publika.jpg')" :srcset="srcset('pisarna-jazz-publika.jpg')" sizes="(min-width: 960px) 32vw, 58vw" width="2048" height="1536" alt="Pisarna polna poslušalcev na jazz večeru" loading="lazy" decoding="async" />
+          <img :src="img('pisarna-dzem-1.jpg')" :srcset="srcset('pisarna-dzem-1.jpg')" sizes="(min-width: 960px) 23vw, 42vw" width="2048" height="1367" alt="Pevec s kitaro na petkovem odru v Pisarni" loading="lazy" decoding="async" />
         </div>
         <div class="pisarna-copy">
           <h2>Tvoj prostor na Vetrinjski 30</h2>

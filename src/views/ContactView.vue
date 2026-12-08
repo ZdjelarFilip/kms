@@ -7,8 +7,8 @@ import OpenStatus from '../components/OpenStatus.vue'
 import { contact, hours, socials, partners } from '../data/site.js'
 
 const who = [
-  { topic: 'Članstvo', text: 'Pristopnico izpolniš na spletu, pogoje in ugodnosti najdeš na strani Članstvo.', to: '/clanstvo', link: 'Članstvo' },
-  { topic: 'Ideja za dogodek', text: 'Opiši jo v obrazcu, pregleda jo upravni odbor.', to: '/sodeluj#ideja', link: 'Predlagaj idejo' },
+  { topic: 'Članstvo', text: 'Pristopnica, pogoji in ugodnosti.', to: '/clanstvo', link: 'Postani član' },
+  { topic: 'Ideja za dogodek', text: 'Pregleda jo upravni odbor.', to: '/sodeluj#ideja', link: 'Predlagaj idejo' },
   { topic: 'Postati aktivist', text: 'Piši Mai Štiglic.', mail: contact.activistEmail },
   { topic: 'Mediji in vse ostalo', text: 'Piši na splošni naslov kluba.', mail: contact.email },
 ]
@@ -42,9 +42,9 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
           </div>
           <div>
             <dt>Naslov</dt>
-            <dd>
-              {{ contact.street }}, {{ contact.city }}
-              <a :href="contact.mapUrl" target="_blank" rel="noopener" class="aside-link">Odpri v zemljevidu <AppIcon name="arrow-up-right" :size="14" /></a>
+            <dd>{{ contact.street }}, {{ contact.city }}</dd>
+            <dd class="act">
+              <a :href="contact.mapUrl" target="_blank" rel="noopener">Zemljevid <AppIcon name="arrow-up-right" :size="14" /></a>
             </dd>
           </div>
           <div>
@@ -60,10 +60,10 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
         <dl class="rows">
           <div v-for="w in who" :key="w.topic">
             <dt>{{ w.topic }}</dt>
-            <dd>
-              {{ w.text }}
-              <RouterLink v-if="w.to" :to="w.to" class="aside-link">{{ w.link }} <AppIcon name="arrow-right" :size="14" /></RouterLink>
-              <a v-else :href="`mailto:${w.mail}`" class="aside-link">{{ w.mail }}</a>
+            <dd>{{ w.text }}</dd>
+            <dd class="act">
+              <RouterLink v-if="w.to" :to="w.to">{{ w.link }} <AppIcon name="arrow-right" :size="14" /></RouterLink>
+              <a v-else :href="`mailto:${w.mail}`">{{ w.mail }}</a>
             </dd>
           </div>
         </dl>
@@ -85,19 +85,27 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 /* One column at an article's measure, starting at the page's left edge. */
 .column > * { max-width: 760px; }
 
+/* Every row is label | text | action. The actions share one column on the right in both lists,
+   so each starts at the same place and no text has to wrap around a link. A row without an
+   action lets its text run across both columns. */
 .rows { margin: 0; border-top: 1px solid var(--line-strong); }
-.rows > div { display: grid; grid-template-columns: 10em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rows > div { display: grid; grid-template-columns: 10em minmax(0, 1fr) 11em; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .rows dt { color: var(--ink-3); }
 .rows dd { margin: 0; color: var(--ink); }
-@media (max-width: 559px) { .rows > div { grid-template-columns: 1fr; gap: 4px; } }
+.rows dd:last-child:not(.act) { grid-column: 2 / -1; }
+.act { font-size: var(--fs-small); white-space: nowrap; }
+.act a { display: inline-flex; align-items: center; gap: 4px; }
+@media (max-width: 639px) {
+  .rows > div { grid-template-columns: 1fr; gap: 4px; }
+  .rows dd:last-child:not(.act) { grid-column: auto; }
+}
 
 .rows a, .sentence a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .rows a:hover, .sentence a:hover { color: var(--red-hover); }
 .aside { display: block; font-size: var(--fs-small); color: var(--ink-3); }
-.aside-link { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: var(--fs-small); white-space: nowrap; }
 .line { display: block; }
 .day { display: inline-block; min-width: 11em; color: var(--ink-2); }
-@media (max-width: 559px) { .day { min-width: 0; margin-right: 8px; } }
+@media (max-width: 639px) { .day { min-width: 0; margin-right: 8px; } }
 
 .sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: 56px 0 16px; }
 .sentence { margin-top: 24px; color: var(--ink); }
