@@ -147,7 +147,7 @@ export const news = [
     author: 'Anja Hojsak',
     excerpt: 'Skupščina je najvišji organ kluba. Sestavljajo jo vsi redni člani. Tokrat volimo tudi svetnika Zveze ŠKIS, svetnika Sveta ŠOLS in organe kluba.',
     lead: 'Upravni odbor vabi vse redne člane na 3. redno skupščino kluba v letu 2026. Skupščina je najvišji organ društva: sestavljajo jo vsi redni člani in voli ostale organe.',
-    key: { label: 'Kdaj', date: '2026-09-26', title: '3. redna skupščina', detail: 'Sobota ob 16.00, Vetrinjska ulica 30' },
+    key: { label: 'Kdaj', date: '2026-09-26', title: '3. redna skupščina', detail: 'Sobota ob 16.00' },
     facts: [
       { label: 'Kdaj', value: 'Sobota, 26. september 2026, ob 16.00' },
       { label: 'Kje', value: 'Vetrinjska ulica 30, Maribor' },
