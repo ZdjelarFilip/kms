@@ -1,0 +1,27 @@
+name: Check links (report in the log)
+
+# Manual. Requests every URL given as one line each and prints the HTTP status, the final
+# address after redirects, the type and size; for images also the pixel size. Nothing is committed.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'One URL per line'
+        required: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          printf '%s\n' "$URLS" | while read -r url; do
+            [ -z "$url" ] && continue
+            out=$(curl -sS -L -A "$UA" --max-time 25 -o /tmp/body -w '%{http_code}|%{content_type}|%{size_download}|%{url_effective}' "$url" 2>&1) || out="ERR|$out"
+            dim=""
+            case "$out" in *'|image/'*) dim=$(identify -format '%wx%h' /tmp/body 2>/dev/null);; esac
+            echo "RESULT|$out|$dim|$url"
+          done
