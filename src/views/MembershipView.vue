@@ -93,25 +93,8 @@ const openFaq = ref(0)
       </div>
     </PageHeader>
 
+    <!-- What you get comes first: it is why you would join; how to join follows. -->
     <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2>Kako poteka včlanitev</h2>
-          </div>
-        </div>
-        <ol class="steps">
-          <li v-for="(s, i) in steps" :key="s.title">
-            <span class="step-n num">{{ i + 1 }}</span>
-            <h3>{{ s.title }}</h3>
-            <p>{{ s.text }}</p>
-          </li>
-        </ol>
-        <EligibilityCheck />
-      </div>
-    </section>
-
-    <section class="section tinted">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -146,6 +129,24 @@ const openFaq = ref(0)
           </ul>
           <p class="note">Ugodnosti, kot jih je klub objavil leta 2025. Katere veljajo zdaj, ti povedo v Pisarni.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="section tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Kako poteka včlanitev</h2>
+          </div>
+        </div>
+        <ol class="steps">
+          <li v-for="(s, i) in steps" :key="s.title">
+            <span class="step-n num">{{ i + 1 }}</span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </li>
+        </ol>
+        <EligibilityCheck />
       </div>
     </section>
 
