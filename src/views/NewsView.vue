@@ -70,17 +70,11 @@ const months = computed(() => {
 .archive > * { max-width: 760px; }
 .count { font-size: var(--fs-small); color: var(--ink-3); margin-bottom: 8px; }
 
-.month + .month { margin-top: 48px; }
-.month-title {
-  font-family: var(--font-ui);
-  font-size: var(--fs-body);
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--ink);
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line-strong);
-}
-.count + .month .month-title { margin-top: 16px; }
+.month + .month { margin-top: 72px; }
+/* Months are this page's section titles, in the same size and typeface as section titles elsewhere. */
+.month-title { font-size: var(--fs-h2); margin: 0 0 16px; }
+.count + .month { margin-top: 24px; }
+.list { border-top: 1px solid var(--line-strong); }
 
 .list { list-style: none; margin: 0; padding: 0; }
 .list li { border-bottom: 1px solid var(--line); }

@@ -127,7 +127,8 @@ async function share() {
 </template>
 
 <style scoped>
-.narrow { max-width: calc(760px + var(--gutter) * 2); }
+/* The reading column starts at the page's left edge, like every other page, and keeps an article's measure. */
+.narrow > * { max-width: 760px; }
 .back {
   display: inline-flex;
   align-items: center;
