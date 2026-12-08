@@ -66,8 +66,8 @@ const months = computed(() => {
 </template>
 
 <style scoped>
-/* One reading column, the same measure as an article. */
-.archive { max-width: calc(760px + var(--gutter) * 2); }
+/* One reading column, the same measure as an article, starting at the page's left edge like the header. */
+.archive > * { max-width: 760px; }
 .count { font-size: var(--fs-small); color: var(--ink-3); margin-bottom: 8px; }
 
 .month + .month { margin-top: 48px; }
