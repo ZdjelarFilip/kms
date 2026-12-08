@@ -81,14 +81,19 @@ function reset() {
     </section>
 
     <section id="ideja" class="section tinted">
-      <div class="wrap split">
-        <div>
-          <h2 class="h2">Kaj manjka v Mariboru?</h2>
-          <p class="sub">
-            Koncert, izlet, delavnica, dobrodelna akcija ali nekaj, česar še nihče ni naredil. Ideje pregleda
-            upravni odbor in se ti oglasi po e-pošti.
-          </p>
+      <!-- One column from top to bottom, like an article: title, what happens to an idea, then the form. -->
+      <div class="wrap idea">
+        <div class="section-head">
+          <div>
+            <h2>Kaj manjka v Mariboru?</h2>
+            <p>Koncert, izlet, delavnica, dobrodelna akcija ali nekaj, česar še nihče ni naredil.</p>
+          </div>
         </div>
+        <ol class="flow" aria-label="Kaj se zgodi z idejo">
+          <li><span class="flow-n num">1</span> Opišeš idejo</li>
+          <li><span class="flow-n num">2</span> Upravni odbor jo pregleda</li>
+          <li><span class="flow-n num">3</span> Oglasi se ti po e-pošti</li>
+        </ol>
 
         <div class="card form-card">
           <div v-if="state === 'done'" class="sent" role="status">
@@ -186,10 +191,14 @@ function reset() {
 .block .btn { justify-self: start; margin-top: 8px; white-space: normal; text-align: left; }
 
 .tinted { background: var(--raised); }
-.split { display: grid; gap: 32px; }
-@media (min-width: 960px) { .split { grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; } }
-.h2 { font-size: var(--fs-h2); letter-spacing: -0.03em; }
-.sub { color: var(--ink-2); margin-top: 16px; max-width: 30rem; font-size: var(--fs-body); }
+.idea > * { max-width: 760px; }
+.idea .section-head { margin-bottom: 24px; }
+.flow { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.flow li { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--ink); }
+.flow-n {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--red-soft); color: var(--red); font-size: var(--fs-ui); font-weight: 600;
+}
 
 .form-card { padding: 24px; border-radius: var(--r-panel); }
 @media (min-width: 700px) { .form-card { padding: 32px; } }
