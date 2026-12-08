@@ -81,9 +81,13 @@ function onTouchEnd(e) {
 </template>
 
 <style scoped>
+/* Pinned to the window edges instead of sized in vw/dvh: with "Večje besedilo" the page is zoomed by
+   1.15, which also scales vw and dvh, and the viewer used to run past the right and bottom edges. */
 .viewer {
-  width: 100vw;
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
   max-width: none;
   max-height: none;
   margin: 0;

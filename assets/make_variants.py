@@ -13,7 +13,7 @@ for jpg in sorted(src_dir.glob('*.jpg')):
         continue
     for w in (480, 960, 1440):
         dest = out / f'{jpg.stem}-{w}.webp'
-        subprocess.run(['convert', str(jpg), '-resize', f'{w}x>', '-strip', '-quality', '72', str(dest)], check=True)
+        subprocess.run(['convert', str(jpg), '-resize', f'{w}x>', '-strip', '-quality', '82', str(dest)], check=True)
         print(dest.relative_to(root), dest.stat().st_size // 1024, 'KB')
 
 # Story photos: 480 and 960 where smaller than the photo, plus the photo's own width.
@@ -25,7 +25,7 @@ for jpg in sorted((src_dir / 'stories').glob('*.jpg')):
     before += jpg.stat().st_size
     for w in sorted({x for x in (480, 960) if x < width} | {width}):
         dest = stories_out / f'{jpg.stem}-{w}.webp'
-        subprocess.run(['convert', str(jpg), '-resize', f'{w}x>', '-strip', '-quality', '72', str(dest)], check=True)
+        subprocess.run(['convert', str(jpg), '-resize', f'{w}x>', '-strip', '-quality', '82', str(dest)], check=True)
         if w == width:
             after += dest.stat().st_size
 print(f'stories: {before // 1024} KB as JPEG, {after // 1024} KB as full-size WebP')
