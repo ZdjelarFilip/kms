@@ -68,7 +68,7 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
       <h1>{{ entry.title }}</h1>
 
       <figure v-if="cover" class="cover">
-        <img v-zoom :src="img(cover.src)" :srcset="srcset(cover)" sizes="(min-width: 840px) 760px, calc(100vw - 32px)" :width="cover.w" :height="cover.h" :alt="entry.title" fetchpriority="high" />
+        <img v-zoom :src="img(cover.src)" :srcset="srcset(cover)" sizes="(min-width: 1260px) 1200px, (min-width: 840px) 95vw, calc(100vw - 32px)" :width="cover.w" :height="cover.h" :alt="entry.title" fetchpriority="high" />
       </figure>
 
       <div v-if="story" class="prose body">
@@ -90,7 +90,7 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
       </RouterLink>
 
       <div v-if="gallery.length" class="gallery">
-        <img v-for="ph in gallery" v-zoom :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 840px) 760px, calc(100vw - 32px)' : '(min-width: 840px) 374px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
+        <img v-for="ph in gallery" v-zoom :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 1260px) 1200px, calc(100vw - 32px)' : '(min-width: 900px) 400px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
       </div>
 
       <p v-if="story" class="source meta">
@@ -172,4 +172,12 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .pg-title { font-family: var(--font-display); font-size: var(--fs-title); font-weight: 500; }
 .pg:hover .pg-title { color: var(--red); }
 .internal-cta { margin-top: 28px; }
+
+/* Computers: across the full width, on the grid of Serije and Dogodek: the photo and the gallery
+   edge to edge, the text in the column that starts 288px in, kept to a reading length. */
+@media (min-width: 900px) {
+  .narrow > * { max-width: none; }
+  .body, .source, .internal-cta, .missing, .loading { margin-left: 288px; max-width: 65ch; }
+  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>
