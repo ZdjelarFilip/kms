@@ -111,7 +111,7 @@ const uses = [
 @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 64px; } }
 /* Both columns open with the same small label, so the card and the tickets start on one line
    and, being the same height, end on one line too. */
-.col { display: grid; grid-template-rows: auto 1fr; gap: 12px; align-content: start; }
+.col { display: grid; grid-template-rows: auto 1fr; gap: 20px; align-content: start; }
 .label { font-family: var(--font-ui); font-size: var(--fs-body); font-weight: 500; color: var(--ink-2); }
 .visit { display: flex; flex-direction: column; gap: 20px; }
 .addr { font-size: var(--fs-h3); line-height: 1.4; }
