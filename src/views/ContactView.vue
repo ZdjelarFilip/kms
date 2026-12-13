@@ -1,6 +1,6 @@
 <script setup>
 // Contact in the site's calm reading style: a sentence on how to reach us, the details as plain rows,
-// a short guide to who answers what, and the social and partner links as sentences.
+// a short guide to who answers what, and the social and partner links: all in the same rows.
 import PageHeader from '../components/PageHeader.vue'
 import AppIcon from '../components/AppIcon.vue'
 import OpenStatus from '../components/OpenStatus.vue'
@@ -74,16 +74,16 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 
         <div class="group">
         <h2 class="sub-title">Družbena omrežja in partnerji</h2>
-        <div class="sentences">
-        <p class="sentence">
-          Sledi nam na
-          <template v-for="(s, i) in socials" :key="s.id"><a :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a>{{ joined(socials.length, i) }}</template>.
-        </p>
-        <p id="partnerji" class="sentence">
-          Sodelujemo s partnerji
-          <template v-for="(p, i) in partners" :key="p.label"><a :href="p.url" target="_blank" rel="noopener">{{ p.label }}</a>{{ joined(partners.length, i) }}</template>.
-        </p>
-        </div>
+        <dl class="rows">
+          <div>
+            <dt>Sledi nam</dt>
+            <dd><template v-for="(s, i) in socials" :key="s.id"><a :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a>{{ joined(socials.length, i) }}</template></dd>
+          </div>
+          <div id="partnerji">
+            <dt>Partnerji</dt>
+            <dd><template v-for="(p, i) in partners" :key="p.label"><a :href="p.url" target="_blank" rel="noopener">{{ p.label }}</a>{{ joined(partners.length, i) }}</template></dd>
+          </div>
+        </dl>
         </div>
       </div>
     </section>
@@ -112,8 +112,8 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
   .rows dd:last-child:not(.act) { grid-column: auto; }
 }
 
-.rows a, .sentence a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.rows a:hover, .sentence a:hover { color: var(--red-hover); }
+.rows a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.rows a:hover { color: var(--red-hover); }
 .aside { display: block; font-size: var(--fs-small); color: var(--ink-3); }
 /* The office hours on one line, as tall as the other rows; the weekend, not listed, reads as closed.
    Each day keeps its time with it, so a narrow screen breaks the line only after the comma. */
@@ -123,8 +123,6 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 /* Three parts, each with its own title and plenty of space between them. */
 .sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: var(--block) 0 20px; }
 .first .sub-title { margin-top: calc(var(--section) - var(--head-gap)); } /* with the header's gap: one section gap, as on O nas and Članstvo */
-.sentence { margin: 0; color: var(--ink); line-height: 1.7; }
-.sentence + .sentence { margin-top: 10px; }
 @media (max-width: 639px) { .rows > div { padding: 18px 0; } }
 
 /* The office status as a label under the stand-first, not a small line of text. */
@@ -141,7 +139,6 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
   /* Inside the rows a 192px label column and a 48px gap: the text column starts 240px after the
      labels, a little left of the page's middle, and sits nearer its link on the right. */
   .rows > div { grid-template-columns: 192px minmax(0, 1fr) 11em; column-gap: 48px; }
-  .sentences { padding: 22px 0; }
 }
 
 .pill { padding: 8px 16px; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); }
