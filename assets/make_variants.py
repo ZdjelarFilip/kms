@@ -13,7 +13,9 @@ for jpg in sorted(src_dir.glob('*.jpg')):
         continue
     for w in (480, 960, 1440, 2048):
         dest = out / f'{jpg.stem}-{w}.webp'
-        subprocess.run(['convert', str(jpg), '-resize', f'{w}x>', '-strip', '-quality', '82', str(dest)], check=True)
+        # The home page hero is the largest paint on phones: its phone sizes are encoded lighter.
+        q = '68' if jpg.stem == 'publika' and w <= 960 else '82'
+        subprocess.run(['convert', str(jpg), '-resize', f'{w}x>', '-strip', '-quality', q, str(dest)], check=True)
         print(dest.relative_to(root), dest.stat().st_size // 1024, 'KB')
 
 # Story photos: 480 and 960 where smaller than the photo, plus the photo's own width.
