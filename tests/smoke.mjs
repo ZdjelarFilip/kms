@@ -152,7 +152,7 @@ await test('phone: no page is wider than the screen', async () => {
 })
 
 // Accessibility: no serious or critical axe violations on the main pages.
-for (const path of ['/', '/dogodki', '/dogodek/benjamin-king', '/dogodek/after-2026', '/projekti/medgeneracijska-pomoc/kviz', '/clanstvo', '/o-nas', '/sodeluj', '/pisarna', '/kontakt', '/novice']) {
+for (const path of ['/', '/dogodki', '/projekti', '/dogodek/benjamin-king', '/dogodek/after-2026', '/projekti/medgeneracijska-pomoc/kviz', '/clanstvo', '/o-nas', '/sodeluj', '/pisarna', '/kontakt', '/novice']) {
   await test(`axe ${path}`, async () => {
     await desktop.goto(`${base}${path}`, { waitUntil: 'networkidle' })
     await desktop.addScriptTag({ content: axeSource })

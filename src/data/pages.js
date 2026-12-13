@@ -10,7 +10,8 @@ export const DEFAULT_IMAGE = { src: '/img/og.jpg', w: 1200, h: 630, alt: 'KMŠ �
 
 export const staticPages = {
   '/': { title: 'KMŠ – Klub mariborskih študentov', ogTitle: 'Čuj, ti! V Mariboru si. – KMŠ', description: 'Klub dijakov in študentov iz UE Maribor in Pesnica: Ftrgatev, KMŠ ODER, koncerti v Pisarni na Vetrinjski 30 in članstvo na enem mestu.' },
-  '/dogodki': { title: 'Dogodki in projekti', description: 'Decembrski napovednik KMŠ, serije dogodkov od Ftrgatve do KMŠ ODRA in dolgoročni projekti kluba.' },
+  '/dogodki': { title: 'Dogodki', description: 'Decembrski napovednik KMŠ, pretekli dogodki s fotografijami in serije od Ftrgatve do KMŠ ODRA.' },
+  '/projekti': { title: 'Projekti', description: 'Projekti KMŠ: S KMŠ po svetu, Potuj s KMŠ: Naše tajne, Medgeneracijska (po)moč in Za medije, z zgodbami sodelujočih.' },
   '/novice': { title: 'Novice', description: 'Razpisi, vabila na skupščino in novice Kluba mariborskih študentov.' },
   '/o-nas': { title: 'O nas', description: 'Vrednote, upravni odbor, nadzorna komisija, častno razsodišče, sekcije in dokumenti KMŠ.' },
   '/clanstvo': { title: 'Članstvo', description: 'Kdo se lahko včlani v KMŠ, preverjanje pogojev, kako poteka včlanitev in kaj dobiš kot član. Spletna pristopnica.' },

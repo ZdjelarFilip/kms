@@ -13,7 +13,7 @@ const others = computed(() => projects.filter((x) => x.slug !== props.slug))
 <template>
   <article v-if="p" class="section detail">
     <div class="wrap">
-      <RouterLink to="/dogodki#projekti" class="back"><AppIcon name="arrow-left" :size="16" /> Vsi projekti</RouterLink>
+      <RouterLink to="/projekti" class="back"><AppIcon name="arrow-left" :size="16" /> Vsi projekti</RouterLink>
       <div class="split">
         <header>
           <h1>{{ p.title }}</h1>
@@ -66,7 +66,7 @@ const others = computed(() => projects.filter((x) => x.slug !== props.slug))
   <section v-else class="section">
     <div class="wrap">
       <h1>Tega projekta ni</h1>
-      <RouterLink to="/dogodki" class="btn btn-secondary">Dogodki in projekti</RouterLink>
+      <RouterLink to="/projekti" class="btn btn-secondary">Vsi projekti</RouterLink>
     </div>
   </section>
 </template>

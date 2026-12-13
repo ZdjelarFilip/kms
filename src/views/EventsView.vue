@@ -5,21 +5,13 @@ import TicketCard from '../components/TicketCard.vue'
 import AppIcon from '../components/AppIcon.vue'
 import { categories, upcoming, pastEvents, formatDate, toneFor, byWeek } from '../data/events.js'
 import { series, img, srcset } from '../data/series.js'
-import { projects } from '../data/projects.js'
 
 // Jump links under the page title, as on O nas.
 const anchors = [
   { hash: '#program', label: 'Program' },
   { hash: '#arhiv', label: 'Že bilo' },
   { hash: '#serije', label: 'Serije' },
-  { hash: '#projekti', label: 'Projekti' },
 ]
-// Story photos have WebP variants at 480 and 960 px plus their own width (image-variants workflow).
-const coverSrcset = (ph) => {
-  const stem = ph.src.replace(/^stories\//, '').replace(/\.jpg$/, '')
-  return [...new Set([480, 960].filter((w) => w < ph.w).concat(ph.w))]
-    .map((w) => `${import.meta.env.BASE_URL}img/w/stories/${stem}-${w}.webp ${w}w`).join(', ')
-}
 
 const active = ref('Vse')
 const all = upcoming()
@@ -126,36 +118,6 @@ const shownSeries = computed(() =>
       </div>
     </section>
 
-    <section id="projekti" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2>Projekti</h2>
-          </div>
-        </div>
-        <div class="projects">
-          <RouterLink v-for="p in projects" :key="p.slug" :to="`/projekti/${p.slug}`" class="card project">
-            <img
-              v-if="p.cover"
-              class="project-photo"
-              :src="img(p.cover.src)"
-              :srcset="coverSrcset(p.cover)"
-              sizes="(min-width: 800px) 560px, 100vw"
-              :width="p.cover.w"
-              :height="p.cover.h"
-              :alt="p.cover.alt"
-              :style="p.cover.pos ? { objectPosition: p.cover.pos } : null"
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="meta">{{ p.years }}</span>
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.lead }}</p>
-            <span class="link">Več o projektu <AppIcon name="arrow-right" :size="16" /></span>
-          </RouterLink>
-        </div>
-      </div>
-    </section>
   </div>
 </template>
 
@@ -254,18 +216,9 @@ const shownSeries = computed(() =>
 .series-card:hover .series-title { color: var(--red); }
 .series-lead { font-size: var(--fs-small); color: var(--ink-2); }
 
-.projects { display: grid; gap: 16px; }
-@media (min-width: 800px) { .projects { grid-template-columns: 1fr 1fr; } }
 .anchors { display: flex; flex-wrap: wrap; gap: 8px; }
 .anchor { display: inline-flex; align-items: center; text-decoration: none; }
 
-.project { display: grid; gap: 8px; align-content: start; text-decoration: none; color: var(--ink); transition: border-color var(--t-fast) var(--ease); }
-/* Each project opens with a photo from one of its posts, edge to edge at the top of the card. */
-.project-photo { display: block; width: calc(100% + 2 * var(--card-pad, 28px)); max-width: none; aspect-ratio: 16 / 9; height: auto; object-fit: cover; margin: calc(-1 * var(--card-pad, 28px)) calc(-1 * var(--card-pad, 28px)) 12px; border-radius: calc(var(--r-card) - 1px) calc(var(--r-card) - 1px) 0 0; }
-.project:hover { border-color: var(--line-strong); }
-.project:hover h3 { color: var(--red); }
-.project h3 { font-size: var(--fs-h3); }
-.project p { color: var(--ink-2); margin-bottom: 8px; }
 /* The dot on each filter is the colour of that category's tickets. */
 .chip { display: inline-flex; align-items: center; gap: 8px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }

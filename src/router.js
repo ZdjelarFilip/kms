@@ -4,9 +4,10 @@ import { metaFor, SITE } from './data/pages.js'
 
 const routes = [
   { path: '/', name: 'home', component: HomeView, meta: { title: 'Klub mariborskih študentov' } },
-  { path: '/dogodki', name: 'events', component: () => import('./views/EventsView.vue'), meta: { title: 'Dogodki in projekti' } },
+  { path: '/dogodki', name: 'events', component: () => import('./views/EventsView.vue'), meta: { title: 'Dogodki' } },
   { path: '/dogodek/:id', name: 'event', component: () => import('./views/EventView.vue'), props: true, meta: { title: 'Dogodki' } },
   { path: '/dogodki/:slug', name: 'series', component: () => import('./views/SeriesView.vue'), props: true, meta: { title: 'Dogodki' } },
+  { path: '/projekti', name: 'projects', component: () => import('./views/ProjectsView.vue'), meta: { title: 'Projekti' } },
   { path: '/projekti/medgeneracijska-pomoc/kviz', name: 'quiz', component: () => import('./views/QuizView.vue'), meta: { title: 'Kviz o staranju' } },
   { path: '/projekti/:slug/:post', name: 'story', component: () => import('./views/StoryView.vue'), props: true, meta: { title: 'Projekti' } },
   { path: '/projekti/:slug', name: 'project', component: () => import('./views/ProjectView.vue'), props: true, meta: { title: 'Projekti' } },

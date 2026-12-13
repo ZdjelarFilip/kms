@@ -119,7 +119,7 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
     <div class="wrap narrow">
       <h1>Te zgodbe ni</h1>
       <p class="lead missing">Morda je povezava napačna.</p>
-      <RouterLink :to="project ? `/projekti/${project.slug}` : '/dogodki#projekti'" class="btn btn-secondary">
+      <RouterLink :to="project ? `/projekti/${project.slug}` : '/projekti'" class="btn btn-secondary">
         {{ project ? project.title : 'Vsi projekti' }}
       </RouterLink>
     </div>

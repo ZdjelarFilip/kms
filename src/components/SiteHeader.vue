@@ -6,7 +6,8 @@ import KmsLogo from './KmsLogo.vue'
 import A11yMenu from './A11yMenu.vue'
 
 const links = [
-  { to: '/dogodki', label: 'Dogodki', also: ['/projekti'] },
+  { to: '/dogodki', label: 'Dogodki' },
+  { to: '/projekti', label: 'Projekti' },
   { to: '/novice', label: 'Novice' },
   { to: '/o-nas', label: 'O nas' },
   { to: '/sodeluj', label: 'Sodeluj' },
@@ -110,8 +111,11 @@ onBeforeUnmount(() => {
   font-weight: 500;
   color: var(--ink-2);
   text-decoration: none;
+  white-space: nowrap;
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
+/* Seven links: a little tighter on small laptops so they stay on one line beside the logo. */
+@media (max-width: 1179px) { .nav { gap: 0; } .nav-link { padding: 0 10px; } }
 .nav-link:hover { color: var(--ink); background: var(--raised); }
 .nav-link.on { color: var(--ink); background: var(--raised); }
 
