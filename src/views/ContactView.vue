@@ -114,7 +114,7 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 
 /* Three parts, each with its own title and plenty of space between them. */
 .sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: 80px 0 20px; }
-.sub-title.first { margin-top: 0; }
+.sub-title.first { margin-top: 32px; } /* + the header’s 48px = the same 80px as between parts */
 .sentence { margin: 0; color: var(--ink); line-height: 1.7; }
 .sentence + .sentence { margin-top: 10px; }
 @media (max-width: 639px) { .sub-title { margin-top: 64px; } .rows > div { padding: 18px 0; } }
