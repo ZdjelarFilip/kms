@@ -101,7 +101,9 @@ const year = new Date().getFullYear()
 @media (min-width: 900px) {
   .grid { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 48px; }
   .col.brand-col { grid-column: auto; display: grid; justify-content: start; align-content: start; gap: 6px; }
-  .brand-col .socials { margin-top: 20px; }
+  /* The three icons span the logo exactly: first under the start of the mark, last under the end of
+     »študentov«, so the row reads as part of the logo. */
+  .brand-col .socials { margin-top: 20px; justify-content: space-between; }
   .col.klub-col { grid-column: auto; grid-template-columns: auto; }
   .klub-col h3 { grid-column: auto; }
   .install-col { display: none; }
