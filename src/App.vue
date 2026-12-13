@@ -1,9 +1,17 @@
 <script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import BackToTop from './components/BackToTop.vue'
 import PhotoViewer from './components/PhotoViewer.vue'
 import OfflineNote from './components/OfflineNote.vue'
+
+// The fade between pages is for moving around the site. On the first page the content appears at
+// once: fading it in only delayed the largest paint (the hero photo) by about 0.6 s.
+const router = useRouter()
+const first = ref(true)
+router.isReady().then(() => requestAnimationFrame(() => requestAnimationFrame(() => { first.value = false })))
 
 // Move focus to the main content, not just the scroll position.
 function skipToMain() {
@@ -18,7 +26,7 @@ function skipToMain() {
   <SiteHeader />
   <main id="main" tabindex="-1">
     <RouterView v-slot="{ Component, route }">
-      <Transition name="page" mode="out-in">
+      <Transition :name="first ? 'none' : 'page'" mode="out-in">
         <component :is="Component" :key="route.path" />
       </Transition>
     </RouterView>
