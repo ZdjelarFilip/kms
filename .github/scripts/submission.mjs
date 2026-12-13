@@ -91,7 +91,7 @@ await page.getByRole('button', { name: 'Vse' }).first().click()
 await scrollBy(1100)
 await page.waitForTimeout(2000)
 
-await go('/dogodek/sophy', 'Vsak dogodek ima svojo stran; ob »Dodaj v koledar« se vstopnica preluknja')
+await go('/dogodek/blefiraj', 'Vsak dogodek ima svojo stran; ob »Dodaj v koledar« se vstopnica preluknja')
 await page.waitForTimeout(2000)
 await page.getByRole('button', { name: /Dodaj v koledar/ }).first().click()
 await page.waitForTimeout(3000)
@@ -100,6 +100,11 @@ await go('/dogodek/after-2026', 'Pretekli dogodki s fotografijami in podpisi fot
 await page.waitForTimeout(1500)
 await scrollBy(550)
 await page.waitForTimeout(2500)
+
+await go('/novice/razpis-volitve-organi-december-2026', 'Novice: datum, ki ga bralec išče, je na vrhu z odštevanjem')
+await page.waitForTimeout(2500)
+await scrollBy(450)
+await page.waitForTimeout(2000)
 
 await go('/clanstvo', 'Članstvo: pred pristopnico preveriš, ali izpolnjuješ pogoje')
 await page.locator('#pogoji').scrollIntoViewIfNeeded()
