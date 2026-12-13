@@ -46,7 +46,7 @@ export const projects = [
     slug: 'medgeneracijska-pomoc',
     title: 'Medgeneracijska (po)moč',
     years: '2021–2022',
-    cover: { src: 'stories/sodelovanje-z-up-ornikom-2.jpg', w: 1000, h: 1194, alt: 'Prostovoljke s paketki presenečenja za društvo UP-ornik' },
+    cover: { src: 'stories/sodelovanje-z-up-ornikom-2.jpg', w: 1000, h: 1194, alt: 'Prostovoljke s paketki presenečenja za društvo UP-ornik', pos: 'center 8%' },
     lead: 'Projekt, ki povezuje mlade in starejše v Mariboru.',
     body: [
       'Mladi so s starejšimi sodelovali v prostovoljnih aktivnostih, pisali pisma, igrali Božička in skupaj spoznavali terapevtskega psa. Projekt je podiral stereotipe o staranju, tudi s kvizom, ki ga lahko rešiš še danes.',

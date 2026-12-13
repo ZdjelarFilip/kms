@@ -144,6 +144,7 @@ const shownSeries = computed(() =>
               :width="p.cover.w"
               :height="p.cover.h"
               :alt="p.cover.alt"
+              :style="p.cover.pos ? { objectPosition: p.cover.pos } : null"
               loading="lazy"
               decoding="async"
             />
