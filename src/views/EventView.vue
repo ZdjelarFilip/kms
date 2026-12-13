@@ -8,6 +8,7 @@ import { findEvent, isPast, longDate, upcoming } from '../data/events.js'
 import { series, img, srcset } from '../data/series.js'
 import { contact } from '../data/site.js'
 import { downloadIcs } from '../lib/ics.js'
+import { keyInfo } from '../data/news.js'
 
 // »Dodaj v koledar« downloads the event and punches the ticket above, as on the Dogodki page.
 const heroTicket = ref(null)
@@ -23,11 +24,17 @@ const past = computed(() => event.value && isPast(event.value))
 const inSeries = computed(() => series.find((s) => s.slug === event.value?.series) || null)
 const others = computed(() => upcoming().filter((e) => e.id !== props.id).slice(0, 3))
 
-const when = computed(() => {
+// Date and time on one line: »Torek, 15. december 2026 ob 18.00« (or »od 17.00 do 20.00«).
+const whenLine = computed(() => {
   const e = event.value
-  if (!e || !e.time) return ''
-  return e.end ? `${e.time}–${e.end}` : e.time
+  if (!e) return ''
+  const day = longDate(e.date)
+  const date = day.charAt(0).toUpperCase() + day.slice(1)
+  if (!e.time) return date
+  return e.end ? `${date} od ${e.time} do ${e.end}` : `${date} ob ${e.time}`
 })
+// The same countdown as the news: Še 2 dni, Jutri, Danes, Končano.
+const countdown = computed(() => (event.value ? keyInfo({ key: { date: event.value.date } }) : null))
 
 const mapUrl = computed(() => {
   const place = event.value?.place || ''
@@ -65,29 +72,29 @@ async function share() {
         {{ event.photos?.length ? 'Ta dogodek je že mimo. Spodaj so fotografije in naslednji dogodki.' : 'Ta dogodek je že mimo. Spodaj so naslednji.' }}
       </p>
 
+      <!-- Quiet rows as on Kontakt and in the news: label | value | action, no icons. -->
       <dl class="facts">
         <div>
-          <dt><AppIcon name="calendar" :size="18" /> Kdaj</dt>
-          <dd><span class="cap">{{ longDate(event.date) }}</span><template v-if="when"><br /><span class="num">{{ when }}</span></template></dd>
+          <dt>Kdaj</dt>
+          <dd class="num">{{ whenLine }}</dd>
+          <dd class="act" :class="{ done: countdown?.past }">{{ countdown?.left }}</dd>
         </div>
         <div>
-          <dt><AppIcon name="map-pin" :size="18" /> Kje</dt>
-          <dd>
-            {{ event.place }}<br />
-            <a :href="mapUrl" target="_blank" rel="noopener" class="link">Zemljevid <AppIcon name="arrow-up-right" :size="14" /></a>
-          </dd>
+          <dt>Kje</dt>
+          <dd>{{ event.place }}</dd>
+          <dd class="act"><a :href="mapUrl" target="_blank" rel="noopener">Zemljevid <AppIcon name="arrow-up-right" :size="14" /></a></dd>
         </div>
         <div v-if="event.price">
-          <dt><AppIcon name="users" :size="18" /> {{ event.priceLabel || 'Vstopnina' }}</dt>
+          <dt>{{ event.priceLabel || 'Vstopnina' }}</dt>
           <dd>{{ event.price }}</dd>
         </div>
         <div v-if="event.news">
-          <dt><AppIcon name="file-text" :size="18" /> Več</dt>
-          <dd><RouterLink :to="event.news.to" class="link">{{ event.news.label }} <AppIcon name="arrow-right" :size="14" /></RouterLink></dd>
+          <dt>Več</dt>
+          <dd><RouterLink :to="event.news.to">{{ event.news.label }}</RouterLink></dd>
         </div>
         <div v-if="inSeries">
-          <dt><AppIcon name="music" :size="18" /> Serija</dt>
-          <dd><RouterLink :to="`/dogodki/${inSeries.slug}`" class="link">{{ inSeries.title }} <AppIcon name="arrow-right" :size="14" /></RouterLink></dd>
+          <dt>Serija</dt>
+          <dd><RouterLink :to="`/dogodki/${inSeries.slug}`">{{ inSeries.title }}</RouterLink></dd>
         </div>
       </dl>
 
@@ -115,8 +122,8 @@ async function share() {
         </button>
       </div>
       <p v-if="!past && !event.price" class="hint">
-        Cene in prijave objavimo na Instagramu
-        <a href="https://www.instagram.com/klubmariborskihstudentov/" target="_blank" rel="noopener" class="link">@klubmariborskihstudentov</a>.
+        Cene in prijave objavimo na
+        <a href="https://www.instagram.com/klubmariborskihstudentov/" target="_blank" rel="noopener">Instagramu</a>.
       </p>
 
       <section v-if="others.length" class="more" aria-labelledby="more-title">
@@ -170,26 +177,27 @@ async function share() {
 }
 .past-note :deep(svg) { flex: none; color: var(--ink-3); }
 
-.facts { display: grid; gap: 0; margin: 32px 0 0; border-top: 1px solid var(--line); }
-.facts > div {
-  display: grid;
-  grid-template-columns: 132px 1fr;
-  gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-}
-.facts dt { display: inline-flex; align-items: flex-start; gap: 8px; font-size: var(--fs-small); font-weight: 500; color: var(--ink-2); }
-.facts dt :deep(svg) { margin-top: 2px; flex: none; }
-.facts dd { margin: 0; font-size: var(--fs-body); line-height: 1.5; }
-.facts .link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: var(--fs-small); }
-.cap::first-letter { text-transform: uppercase; }
-/* Phones: label above value, so the value gets the full width. */
-@media (max-width: 599px) {
-  .facts > div { grid-template-columns: 1fr; gap: 4px; }
+/* Same rows as Kontakt: label | value | action, hairlines, no icons. A row without an action lets
+   its value run across both columns. */
+.facts { margin: 40px 0 0; border-top: 1px solid var(--line-strong); }
+.facts > div { display: grid; grid-template-columns: 10em minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--ink-3); }
+.facts dd { margin: 0; color: var(--ink); }
+.facts dd:last-child:not(.act) { grid-column: 2 / -1; }
+.act { font-size: var(--fs-small); white-space: nowrap; color: var(--red); font-weight: 600; }
+.act.done { color: var(--ink-3); font-weight: 400; }
+.act a { display: inline-flex; align-items: center; gap: 4px; font-weight: 400; }
+.facts a, .hint a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.facts a:hover, .hint a:hover { color: var(--red-hover); }
+/* Phones: label above value, the action under it. */
+@media (max-width: 639px) {
+  .facts > div { grid-template-columns: 1fr; gap: 4px; padding: 18px 0; }
+  .facts dd:last-child:not(.act) { grid-column: auto; }
 }
 
-.photos { margin-top: 48px; }
-.photos h2 { font-size: var(--fs-h3); margin-bottom: 16px; }
+.photos { margin-top: 64px; }
+/* Subtitles in the text's own typeface, as on Kontakt and in articles. */
+.photos h2, .more h2 { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin-bottom: 20px; }
 .photo-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
 .photo-grid img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-card); }
 .photo-grid.n1 img, .photo-grid.n3 img:first-child { grid-column: 1 / -1; }
@@ -198,8 +206,7 @@ async function share() {
 @media (max-width: 599px) { .actions .btn { flex: 1 1 100%; justify-content: center; } }
 .hint { margin-top: 16px; font-size: var(--fs-small); color: var(--ink-2); }
 
-.more { margin-top: 64px; }
-.more h2 { font-size: var(--fs-h3); margin-bottom: 16px; }
+.more { margin-top: 80px; }
 .more-list { display: grid; gap: 12px; }
 .missing { margin: 16px 0 24px; }
 </style>
