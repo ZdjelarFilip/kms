@@ -1,0 +1,28 @@
+name: Lighthouse on the live site (report in the log)
+
+# Manual. Runs Lighthouse (mobile) three times against a live address and prints each score,
+# so one slow runner does not decide the number. Nothing is committed.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Address to test'
+        required: true
+        default: 'https://kms-prenova.pages.dev/'
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save lighthouse@12
+      - name: Three runs
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          for i in 1 2 3; do
+            npx lighthouse "$URL" --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=/tmp/lh$i.json || true
+            node -e "const r=require('/tmp/lh$i.json'),a=r.audits,c=r.categories;console.log('RUN $i', JSON.stringify({perf:Math.round(c.performance.score*100),a11y:Math.round(c.accessibility.score*100),bp:Math.round(c['best-practices'].score*100),seo:Math.round(c.seo.score*100),fcp:a['first-contentful-paint'].displayValue,lcp:a['largest-contentful-paint'].displayValue,tbt:a['total-blocking-time'].displayValue,si:a['speed-index'].displayValue}))"
+          done
