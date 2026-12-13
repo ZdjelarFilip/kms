@@ -125,7 +125,7 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
 .linked .title { transition: opacity var(--t-fast) var(--ease); }
 /* On hover the ticket lifts: a soft shadow under it and a thin edge in its perforation colour. */
 @media (hover: hover) {
-  .lift:hover { filter: drop-shadow(0 12px 18px rgb(40 24 16 / 0.16)) drop-shadow(0 2px 4px rgb(40 24 16 / 0.10)); }
+  .lift:hover { filter: drop-shadow(0 12px 18px rgb(40 24 16 / 0.184)) drop-shadow(0 2px 4px rgb(40 24 16 / 0.115)); }
   .lift:hover .linked { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--perf); }
   .linked:hover .title-link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 }
