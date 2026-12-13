@@ -50,6 +50,10 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="actions">
+        <RouterLink to="/iskanje" class="search-btn" :class="{ on: route.path === '/iskanje' }">
+          <AppIcon name="search" :size="18" />
+          <span class="sr-only">Iskanje</span>
+        </RouterLink>
         <A11yMenu />
         <RouterLink to="/clanstvo" class="btn btn-primary btn-sm">Postani član</RouterLink>
         <button
@@ -71,6 +75,10 @@ onBeforeUnmount(() => {
           <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="sheet-link" :class="{ on: isActive(l) }">
             {{ l.label }}
             <AppIcon name="arrow-right" />
+          </RouterLink>
+          <RouterLink to="/iskanje" class="sheet-link">
+            Iskanje
+            <AppIcon name="search" />
           </RouterLink>
           <RouterLink to="/clanstvo" class="btn btn-primary sheet-cta">Postani član</RouterLink>
         </div>
@@ -116,6 +124,14 @@ onBeforeUnmount(() => {
 }
 /* Seven links: a little tighter on small laptops so they stay on one line beside the logo. */
 @media (max-width: 1179px) { .nav { gap: 0; } .nav-link { padding: 0 10px; } }
+/* Search: a round button like the accessibility one beside it; on phones it is in the menu. */
+.search-btn {
+  display: none; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line-strong); color: var(--ink); text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.search-btn:hover, .search-btn.on { background: var(--raised); }
+@media (min-width: 600px) { .search-btn { display: inline-grid; } }
 .nav-link:hover { color: var(--ink); background: var(--raised); }
 .nav-link.on { color: var(--ink); background: var(--raised); }
 

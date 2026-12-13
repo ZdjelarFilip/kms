@@ -17,6 +17,7 @@ const routes = [
   { path: '/clanstvo', name: 'membership', component: () => import('./views/MembershipView.vue'), meta: { title: 'Članstvo' } },
   { path: '/sodeluj', name: 'opportunities', component: () => import('./views/OpportunitiesView.vue'), meta: { title: 'Sodeluj' } },
   { path: '/pisarna', name: 'office', component: () => import('./views/OfficeView.vue'), meta: { title: 'Pisarna' } },
+  { path: '/iskanje', name: 'search', component: () => import('./views/SearchView.vue'), meta: { title: 'Iskanje' } },
   { path: '/kontakt', name: 'contact', component: () => import('./views/ContactView.vue'), meta: { title: 'Kontakt' } },
   { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('./views/NotFoundView.vue'), meta: { title: 'Stran ne obstaja' } },
 ]
