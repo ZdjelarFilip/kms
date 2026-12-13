@@ -281,9 +281,9 @@ textarea.input { min-height: 140px; resize: vertical; line-height: 1.5; }
 .check { display: flex; gap: 12px; align-items: flex-start; font-size: var(--fs-ui); color: var(--ink-2); }
 .check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--red); flex: none; }
 
-/* Page transition: one short fade and rise */
+/* Page transition: one short fade and rise. 200ms, so a click lands quickly (400ms felt sluggish). */
 
-.page-enter-active { transition: opacity var(--t-enter) var(--ease), transform var(--t-enter) var(--ease); }
+.page-enter-active { transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
 .page-enter-from { opacity: 0; transform: translateY(8px); }
 
 @media (prefers-reduced-motion: reduce) {

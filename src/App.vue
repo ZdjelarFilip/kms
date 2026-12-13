@@ -54,5 +54,7 @@ function skipToMain() {
   transition: transform var(--t-fast) var(--ease);
 }
 .skip:focus { transform: none; }
-main { outline: none; min-height: 60vh; }
+/* At least a screen tall: while a page's code is still loading (first visit, or between pages)
+   the footer stays below the fold instead of showing and then being pushed down. */
+main { outline: none; min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); }
 </style>
