@@ -148,7 +148,7 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; }
 
 .progress { display: grid; gap: 10px; }
 .bar { display: block; height: 4px; border-radius: var(--r-pill); background: var(--raised); overflow: hidden; }
-.bar > span { display: block; height: 100%; background: var(--red); transition: width var(--t-enter) var(--ease); }
+.bar > span { display: block; height: 100%; background: var(--red-fill); transition: width var(--t-enter) var(--ease); }
 
 .statement {
   margin-top: 28px;

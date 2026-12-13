@@ -130,7 +130,7 @@ onBeforeUnmount(() => {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
   transition: transform var(--t-fast) var(--ease);
 }
-.opt[aria-checked='true'] .switch { background: var(--red); }
+.opt[aria-checked='true'] .switch { background: var(--red-fill); }
 .opt[aria-checked='true'] .knob { transform: translateX(16px); }
 .reset {
   margin-top: 4px;

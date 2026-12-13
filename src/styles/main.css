@@ -17,6 +17,7 @@
   --red: #912e2e;
   --red-hover: #7a2626;
   --red-soft: #f3e4e0;
+  --red-fill: var(--red);            /* red behind white text: buttons, red tickets, active chips */
 
   /* Night band (stats, footer) */
   --night: #1d1a16;
@@ -115,7 +116,7 @@ h3, h4 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
 
 p { margin: 0; }
 
-::selection { background: var(--red); color: #fff; }
+::selection { background: var(--red-fill); color: #fff; }
 
 :focus-visible {
   outline: 2px solid var(--red);
@@ -192,7 +193,7 @@ p { margin: 0; }
 .btn:active { transform: scale(0.98); }
 .btn svg { flex: none; }
 
-.btn-primary { background: var(--red); color: #fff; }
+.btn-primary { background: var(--red-fill); color: #fff; }
 .btn-primary:hover { background: var(--red-hover); }
 
 .btn-secondary { background: transparent; border-color: var(--line-strong); color: var(--ink); }
@@ -242,7 +243,7 @@ p { margin: 0; }
 /* KMŠ colours on filters: a soft red on hover, the club red when chosen (as the KMŠ monograms and the main button). */
 .chip:hover { background: var(--red-soft); border-color: var(--red-soft); color: var(--red); }
 .chip[aria-pressed='true'],
-.chip.on { background: var(--red); border-color: var(--red); color: #fff; }
+.chip.on { background: var(--red-fill); border-color: var(--red-fill); color: #fff; }
 .chip[aria-pressed='true']:hover,
 .chip.on:hover { background: var(--red-hover); border-color: var(--red-hover); color: #fff; }
 
@@ -315,6 +316,29 @@ html.a11y-contrast .card,
 html.a11y-contrast .chip,
 html.a11y-contrast .btn-secondary,
 html.a11y-contrast .input { border-color: var(--line-strong); }
+
+/* Dark mode (accessibility menu): the same tokens, dark. Red text turns lighter to stay readable on
+   the dark ground; red fills behind white text keep a deep red. */
+html.a11y-dark {
+  color-scheme: dark;
+  --bg: #15120f;
+  --card: #1f1b17;
+  --raised: #29241e;
+  --ink: #efe9de;
+  --ink-2: #c9c0b2;
+  --ink-3: #a89f91;
+  --line: rgba(239, 233, 222, 0.1);
+  --line-strong: rgba(239, 233, 222, 0.2);
+  --red: #f08a7f;
+  --red-hover: #f6a69d;
+  --red-soft: #3b2320;
+  --red-fill: #a3332d;
+  --night: #0c0a08;
+  --night-ink: #efe9de;
+  --night-ink-2: #aaa398;
+}
+html.a11y-dark .btn-primary:hover, html.a11y-dark .chip.on:hover { background: #b8403a; border-color: #b8403a; }
+html.a11y-dark img { filter: brightness(0.92); }
 
 html.a11y-underline a { text-decoration: underline !important; text-underline-offset: 3px; }
 

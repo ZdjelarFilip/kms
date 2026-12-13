@@ -100,7 +100,7 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
 }
 
 .tone-paper { box-shadow: inset 0 0 0 1px var(--line); }
-.tone-red { --paper: var(--red); --fg: #fdfbf7; --fg-2: rgba(253, 251, 247, 0.78); --perf: rgba(253, 251, 247, 0.35); --stub-fg: #fdfbf7; }
+.tone-red { --paper: var(--red-fill); --fg: #fdfbf7; --fg-2: rgba(253, 251, 247, 0.78); --perf: rgba(253, 251, 247, 0.35); --stub-fg: #fdfbf7; }
 .tone-ink { --paper: var(--night); --fg: var(--night-ink); --fg-2: var(--night-ink-2); --perf: rgba(239, 233, 222, 0.25); --stub-fg: #e7b8ad; }
 
 .main { display: grid; align-content: start; gap: 8px; padding: 20px 20px 20px 24px; min-width: 0; }

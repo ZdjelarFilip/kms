@@ -9,6 +9,7 @@ export const OPTIONS = [
   { id: 'contrast', label: 'Visok kontrast' },
   { id: 'underline', label: 'Podčrtane povezave' },
   { id: 'still', label: 'Brez animacij' },
+  { id: 'dark', label: 'Temni način' },
 ]
 
 function load() {

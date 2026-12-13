@@ -107,6 +107,8 @@ h3 { font-size: var(--fs-h3); }
 
 .fields { display: grid; gap: 20px; }
 .field { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+/* A legend takes no part in the grid gap, so it keeps the same 8px below it by itself. */
+legend.label { padding: 0; margin-bottom: 8px; }
 .label { font-size: var(--fs-ui); font-weight: 600; padding: 0; }
 .input {
   min-height: 48px;

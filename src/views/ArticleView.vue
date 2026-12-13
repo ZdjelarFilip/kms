@@ -115,7 +115,7 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .key-text p { margin: 0; }
 .key-title { font-weight: 600; color: var(--red-hover); }
 .key-detail { margin-top: 2px; color: var(--ink-2); }
-.key-left { display: inline-block; margin-top: 10px; padding: 3px 12px; border-radius: var(--r-pill); background: var(--red); color: #fff; font-size: var(--fs-meta); font-weight: 600; }
+.key-left { display: inline-block; margin-top: 10px; padding: 3px 12px; border-radius: var(--r-pill); background: var(--red-fill); color: #fff; font-size: var(--fs-meta); font-weight: 600; }
 .key.past { background: var(--raised); }
 .key.past .key-date, .key.past .key-title { color: var(--ink-2); }
 .key.past .key-left { background: transparent; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
