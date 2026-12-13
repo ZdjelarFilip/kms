@@ -1,0 +1,5 @@
+ok standup-skupina 362679
+ok standup-oder 449974
+ok standup-armin 361047
+ok standup-rok 354132
+ok standup-dogodek 484726
