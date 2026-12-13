@@ -139,6 +139,9 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
   .group + .group { margin-top: -1px; }
   .group .sub-title, .first .sub-title { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; margin: 0; padding-top: 26px; } /* text on the line of the first row's label */
   .group .rows { border-top: 0; }
+  /* Inside the rows the same step again: a 240px label column and a 48px gap, so the text column
+     starts close to the middle of the page and sits nearer its link on the right. */
+  .rows > div { grid-template-columns: 240px minmax(0, 1fr) 11em; column-gap: 48px; }
   .sentences { padding: 22px 0; }
 }
 
