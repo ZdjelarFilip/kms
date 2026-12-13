@@ -2,10 +2,11 @@
 import { computed } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
 import TicketCard from '../components/TicketCard.vue'
+import NewsRow from '../components/NewsRow.vue'
 import OpenStatus from '../components/OpenStatus.vue'
 import JoinPanel from '../components/JoinPanel.vue'
 import { JOIN_URL, stats, contact } from '../data/site.js'
-import { upcoming, formatDate } from '../data/events.js'
+import { upcoming } from '../data/events.js'
 import { news } from '../data/news.js'
 import { series, img, srcset } from '../data/series.js'
 
@@ -154,23 +155,17 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
 
     <!-- News -->
     <section class="section">
-      <div class="wrap news-grid">
-        <div class="section-head news-head">
+      <div class="wrap">
+        <div class="section-head">
           <div>
             <h2>Novice</h2>
             <p>Razpisi, vabila na skupščino in novosti iz kluba</p>
           </div>
-          <RouterLink to="/novice" class="link">Vse novice <AppIcon name="arrow-right" :size="16" /></RouterLink>
+          <RouterLink to="/novice" class="link head-link">Vse novice <AppIcon name="arrow-right" :size="16" /></RouterLink>
         </div>
-        <ol class="news-list">
-          <li v-for="n in latest" :key="n.slug">
-            <RouterLink :to="`/novice/${n.slug}`" class="news-row">
-              <span class="meta num"><span class="cat">{{ n.category }}</span> · {{ formatDate(n.date) }}</span>
-              <span class="news-title">{{ n.title }}</span>
-              <AppIcon name="arrow-right" class="news-arrow" />
-            </RouterLink>
-          </li>
-        </ol>
+        <ul class="news-list">
+          <NewsRow v-for="n in latest" :key="n.slug" :post="n" />
+        </ul>
       </div>
     </section>
 
@@ -343,34 +338,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
   .pisarna-actions .btn { flex: 1 1 0; }
 }
 
-/* News */
-.news-grid { display: grid; gap: 8px; }
-@media (min-width: 960px) {
-  .news-grid { grid-template-columns: 1fr 2fr; gap: 64px; align-items: start; }
-  .news-head { flex-direction: column; align-items: start; }
-}
-.news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.news-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 16px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  color: var(--ink);
-}
-.news-row .meta { grid-column: 1; }
-.news-title {
-  grid-column: 1;
-  font-family: var(--font-display);
-  font-size: var(--fs-h3);
-  line-height: 1.25;
-  font-weight: 500;
-  transition: color var(--t-fast) var(--ease);
-}
-.news-arrow { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--ink-3); transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
-.news-row:hover .news-title { color: var(--red); }
-.news-row:hover .news-arrow { color: var(--red); transform: translateX(3px); }
+/* News: the same rows as the archive (NewsRow). */
+.news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
 
 .join-section { padding-top: 0; }
 </style>

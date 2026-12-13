@@ -4,11 +4,10 @@
 // and a countdown, so the archive shows at a glance what still applies.
 import { ref, computed } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
-import { news, newsCategories, keyInfo } from '../data/news.js'
+import { news, newsCategories } from '../data/news.js'
+import NewsRow from '../components/NewsRow.vue'
 
 const active = ref('Vse')
-const keys = new Map(news.map((n) => [n.slug, keyInfo(n)]))
-const keyOf = (n) => keys.get(n.slug)
 const shown = computed(() => (active.value === 'Vse' ? news : news.filter((n) => n.category === active.value)))
 
 const monthName = (iso) => {
@@ -51,19 +50,7 @@ const months = computed(() => {
         <section v-for="m in months" :key="m.key" class="month" :aria-labelledby="`m-${m.key}`">
           <h2 :id="`m-${m.key}`" class="month-title">{{ m.label }}</h2>
           <ul class="list">
-            <li v-for="n in m.items" :key="n.slug">
-              <RouterLink :to="`/novice/${n.slug}`" class="item" :class="{ past: keyOf(n)?.past }">
-                <time v-if="keyOf(n)" class="tile num" :datetime="keyOf(n).date">
-                  <span class="tile-day">{{ keyOf(n).day }}</span>
-                  <span class="tile-month">{{ keyOf(n).month }}</span>
-                  <span class="sr-only">{{ keyOf(n).title }}</span>
-                </time>
-                <span class="body">
-                  <span class="meta"><span class="cat">{{ n.category }}</span><template v-if="keyOf(n)"> · <span class="left">{{ keyOf(n).left }}</span></template></span>
-                  <span class="title">{{ n.title }}</span>
-                </span>
-              </RouterLink>
-            </li>
+            <NewsRow v-for="n in m.items" :key="n.slug" :post="n" />
           </ul>
         </section>
       </div>
@@ -83,20 +70,4 @@ const months = computed(() => {
 .list { border-top: 1px solid var(--line-strong); }
 
 .list { list-style: none; margin: 0; padding: 0; }
-.list li { border-bottom: 1px solid var(--line); }
-.item { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 20px; padding-block: 20px; text-decoration: none; color: var(--ink); }
-.body { display: grid; gap: 4px; }
-.meta { font-size: var(--fs-small); color: var(--ink-2); }
-.left { color: var(--ink); font-weight: 500; }
-.past .left { color: var(--ink-3); font-weight: 400; }
-.item .title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; transition: color var(--t-fast) var(--ease); }
-.item:hover .title { color: var(--red); }
-
-/* The key date: red while it is ahead, grey once it has passed. */
-.tile { display: grid; justify-items: center; align-content: center; height: 72px; border-radius: var(--r-card); background: var(--red-soft); color: var(--red); line-height: 1; }
-.tile-day { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; }
-.tile-month { margin-top: 4px; font-size: var(--fs-small); font-weight: 600; }
-.past .tile { background: var(--raised); color: var(--ink-3); }
-@media (max-width: 479px) { .item { grid-template-columns: 60px minmax(0, 1fr); gap: 16px; } .tile { height: 60px; } .tile-day { font-size: 1.35rem; } }
-.cat { color: var(--red); font-weight: 600; }
 </style>
