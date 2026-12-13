@@ -89,8 +89,8 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
         {{ internal.label }} <AppIcon name="arrow-right" />
       </RouterLink>
 
-      <div v-if="gallery.length" class="gallery">
-        <img v-for="ph in gallery" v-zoom :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 1260px) 1200px, calc(100vw - 32px)' : '(min-width: 900px) 400px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
+      <div v-if="gallery.length" class="gallery" :class="`n${gallery.length}`">
+        <img v-for="ph in gallery" v-zoom :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 1260px) 1200px, calc(100vw - 32px)' : gallery.length === 3 ? '(min-width: 900px) 400px, calc(50vw - 22px)' : '(min-width: 1260px) 600px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
       </div>
 
       <p v-if="story" class="source meta">
@@ -178,6 +178,8 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 @media (min-width: 900px) {
   .narrow > * { max-width: none; }
   .body, .source, .internal-cta, .missing, .loading { margin-left: 288px; max-width: 65ch; }
-  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* As many columns as photos, so a row is always full: two side by side, three in a row,
+     four as two pairs. */
+  .gallery.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 </style>
