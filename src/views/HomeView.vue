@@ -188,7 +188,14 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
 .hero { padding-block: 32px 0; }
 @media (min-width: 960px) { .hero { padding-block: 56px 0; } }
 .hero-grid { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 960px) { .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 56px; } }
+@media (min-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: stretch; }
+  /* The text column runs exactly as tall as the photo: badge and status on the photo's top edge,
+     the buttons on its bottom edge. If the text is the taller one, the photo grows to match. */
+  .hero-copy { align-content: space-between; }
+  .hero-visual { display: flex; }
+  .hero-photo { height: 100%; }
+}
 
 /* Hero rhythm: badge → title 32px, title → text 28px, text → buttons 36px (a bit tighter on phones). */
 .hero-copy { display: grid; gap: 24px; justify-items: start; }
