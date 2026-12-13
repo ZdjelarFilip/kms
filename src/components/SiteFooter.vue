@@ -59,7 +59,7 @@ const year = new Date().getFullYear()
       </div>
       <div class="bottom small">
         <p>© {{ year }} Klub mariborskih študentov</p>
-        <p>Prototip za natečaj CTRL+CREATE, izdelal Filip Zdjelar</p>
+        <p>Prototip za natečaj CTRL+CREATE</p>
       </div>
     </div>
   </footer>
