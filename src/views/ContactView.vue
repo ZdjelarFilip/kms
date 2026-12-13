@@ -52,8 +52,7 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
           <div id="ure">
             <dt>Uradne ure</dt>
             <dd>
-              <span v-for="h in hours" :key="h.label" class="line"><span class="day">{{ h.long }}</span> <span class="num">{{ h.open }}–{{ h.close }}</span></span>
-              <span class="line"><span class="day">Sobota in nedelja</span> zaprto</span>
+              <template v-for="(h, i) in hours" :key="h.label"><span class="part"><span class="day">{{ i ? h.long.toLowerCase() : h.long }}</span> <span class="num">{{ h.open }}–{{ h.close }}</span><template v-if="i < hours.length - 1">,</template></span>{{ ' ' }}</template>
             </dd>
           </div>
         </dl>
@@ -116,10 +115,10 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 .rows a, .sentence a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .rows a:hover, .sentence a:hover { color: var(--red-hover); }
 .aside { display: block; font-size: var(--fs-small); color: var(--ink-3); }
-.line { display: block; }
-.line + .line { margin-top: 10px; } /* the office hours read as three separate lines, not one block */
-.day { display: inline-block; min-width: 11em; color: var(--ink-2); }
-@media (max-width: 639px) { .day { min-width: 0; margin-right: 8px; } .line + .line { margin-top: 8px; } }
+/* The office hours on one line, as tall as the other rows; the weekend, not listed, reads as closed.
+   Each day keeps its time with it, so a narrow screen breaks the line only after the comma. */
+.part { white-space: nowrap; }
+.day { color: var(--ink-2); }
 
 /* Three parts, each with its own title and plenty of space between them. */
 .sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: var(--block) 0 20px; }
