@@ -38,6 +38,9 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
 </script>
 
 <template>
+  <!-- The wrapper carries the hover shadow: the ticket's notches are a mask, which would cut off
+       a shadow on the ticket itself, while a drop-shadow on the wrapper follows the notched shape. -->
+  <div class="ticket-wrap" :class="{ lift: to }">
   <article class="ticket" :class="[`tone-${toneFor(event.category)}`, { compact, brief, linked: to, punched }]">
     <div class="main">
       <span class="cat">{{ event.category }}</span>
@@ -65,9 +68,11 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
       <span class="mo">{{ d.month }}</span>
     </div>
   </article>
+  </div>
 </template>
 
 <style scoped>
+.ticket-wrap { display: grid; transition: filter var(--t-fast) var(--ease); }
 .ticket {
   --stub: 88px;
   --notch: 9px;
@@ -116,10 +121,12 @@ const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.even
 .title-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 0; }
 .title-link:focus-visible { outline: none; }
 .title-link:focus-visible::after { outline: 2px solid var(--fg); outline-offset: -5px; border-radius: var(--r-card); }
-.linked { cursor: pointer; transition: transform var(--t-fast) var(--ease); }
+.linked { cursor: pointer; transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
 .linked .title { transition: opacity var(--t-fast) var(--ease); }
+/* On hover the ticket lifts: a soft shadow under it and a thin edge in its perforation colour. */
 @media (hover: hover) {
-  .linked:hover { transform: translateY(-2px); }
+  .lift:hover { filter: drop-shadow(0 12px 18px rgb(40 24 16 / 0.16)) drop-shadow(0 2px 4px rgb(40 24 16 / 0.10)); }
+  .lift:hover .linked { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--perf); }
   .linked:hover .title-link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 }
 .linked:active { transform: scale(0.99); }
