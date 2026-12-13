@@ -28,7 +28,7 @@ const router = createRouter({
     if (to.hash) {
       // An anchor on another page (Članstvo → /sodeluj#aktivist): the new page is lazy-loaded and
       // only mounts after the old one has faded out, so wait until its target is in the page and no
-      // page is leaving, then jump there. On the same page, glide. The offset keeps the target clear
+      // page is leaving, then jump there while the new page is still fading in. On the same page, glide. The offset keeps the target clear
       // of the sticky header. If the target never turns up, open the page at the top.
       const samePage = from.path === to.path
       const sel = '#' + CSS.escape(decodeURIComponent(to.hash.slice(1)))
@@ -36,7 +36,7 @@ const router = createRouter({
       return new Promise((resolve) => {
         const start = Date.now()
         const check = () => {
-          const ready = document.querySelector(sel) && !document.querySelector('.page-leave-active, .page-enter-from')
+          const ready = document.querySelector(sel) && !document.querySelector('.page-leave-active')
           if (ready) resolve({ el: sel, top: header + 16, behavior: samePage ? 'smooth' : 'auto' })
           else if (Date.now() - start > 4000) resolve({ top: 0 })
           else setTimeout(check, 40)
