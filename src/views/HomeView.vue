@@ -86,7 +86,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
       <ul class="strip" role="list">
         <li v-for="s in strip" :key="s.slug">
           <RouterLink :to="`/dogodki/${s.slug}`" class="strip-card">
-            <img :src="img(s.image.src)" :srcset="srcset(s.image.src)" sizes="(min-width: 900px) 560px, min(156vw, 600px)" :width="s.image.w" :height="s.image.h" :alt="s.image.alt" loading="lazy" decoding="async" />
+            <img :src="img(s.image.src)" :srcset="srcset(s.image.src)" sizes="(min-width: 900px) 560px, min(117vw, 450px)" :width="s.image.w" :height="s.image.h" :alt="s.image.alt" loading="lazy" decoding="async" />
             <span class="strip-cap">
               <span class="strip-cat">{{ s.category }}</span>
               <span class="strip-title">{{ s.title }}</span>
@@ -126,6 +126,32 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
       </div>
     </section>
 
+    <!-- Get involved: the brief's "priložnosti za mlade" on the home page -->
+    <section class="section involve-section" aria-labelledby="involve-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="involve-title">Program lahko delaš tudi ti</h2>
+            <p>Dogodke in projekte kluba pripravljajo aktivisti. Pridruži se jim ali pa pošlji svojo idejo.</p>
+          </div>
+        </div>
+        <div class="involve">
+          <RouterLink :to="{ path: '/sodeluj', hash: '#aktivist' }" class="card involve-card">
+            <span class="involve-icon" aria-hidden="true"><AppIcon name="users" :size="22" /></span>
+            <h3>Postani aktivist</h3>
+            <p>Organizacija dogodkov, fotografija, video, marketing ali splet. Dobiš izkušnje, reference in ekipo.</p>
+            <span class="link">Kako se pridružiš <AppIcon name="arrow-right" :size="16" /></span>
+          </RouterLink>
+          <RouterLink :to="{ path: '/sodeluj', hash: '#ideja' }" class="card involve-card">
+            <span class="involve-icon" aria-hidden="true"><AppIcon name="lightbulb" :size="22" /></span>
+            <h3>Predlagaj idejo</h3>
+            <p>Kaj manjka v Mariboru? Idejo pregleda upravni odbor in se ti oglasi po e-pošti.</p>
+            <span class="link">Opiši idejo <AppIcon name="arrow-right" :size="16" /></span>
+          </RouterLink>
+        </div>
+      </div>
+    </section>
+
     <!-- News -->
     <section class="section">
       <div class="wrap news-grid">
@@ -139,7 +165,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
         <ol class="news-list">
           <li v-for="n in latest" :key="n.slug">
             <RouterLink :to="`/novice/${n.slug}`" class="news-row">
-              <span class="meta num">{{ formatDate(n.date) }} · {{ n.category }}</span>
+              <span class="meta num"><span class="cat">{{ n.category }}</span> · {{ formatDate(n.date) }}</span>
               <span class="news-title">{{ n.title }}</span>
               <AppIcon name="arrow-right" class="news-arrow" />
             </RouterLink>
@@ -200,7 +226,9 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
 @media (min-width: 600px) and (max-width: 959px) { .hero-photo { aspect-ratio: 16 / 9; } }
 @media (min-width: 960px) { .hero-photo { aspect-ratio: 5 / 4; } }
 
-/* Strip */
+/* Strip. On a phone a card is min(78vw, 300px) wide and 4:3 tall, so a 3:2 photo is drawn about
+   600 px wide and only its middle half shows; sizes asks for three quarters of that, which keeps the
+   visible part sharp without sending a 2048 px file to every phone. */
 .strip {
   list-style: none;
   margin: 0;
@@ -281,6 +309,17 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
 
 /* Pisarna */
 .pisarna { background: var(--raised); }
+
+/* Get involved: two link cards, icon in a red-soft circle, the same hover as the project cards. */
+.involve { display: grid; gap: 16px; }
+@media (min-width: 800px) { .involve { grid-template-columns: 1fr 1fr; } }
+.involve-card { display: grid; gap: 10px; align-content: start; justify-items: start; text-decoration: none; color: var(--ink); transition: border-color var(--t-fast) var(--ease); }
+.involve-card:hover { border-color: var(--line-strong); }
+.involve-card:hover h3 { color: var(--red); }
+.involve-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--red-soft); color: var(--red); margin-bottom: 6px; }
+.involve-card h3 { font-size: var(--fs-h3); }
+.involve-card p { color: var(--ink-2); margin: 0 0 6px; }
+.cat { color: var(--red); font-weight: 600; }
 .pisarna-grid { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 960px) { .pisarna-grid { grid-template-columns: 1.2fr 1fr; gap: 64px; } }
 .pisarna-photos { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 280px; gap: 12px; }

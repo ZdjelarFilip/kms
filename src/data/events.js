@@ -4,7 +4,7 @@
 import { photos as ph } from './series.js'
 
 // Filtri: samo vrste, ki jih program ali arhiv res imata.
-export const categories = ['Vse', 'Glasba', 'Zabava', 'Kultura', 'Dobrodelnost']
+export const categories = ['Vse', 'Glasba', 'Zabava', 'Kultura', 'Dobrodelnost', 'Klub']
 
 // Barva vstopnice pove vrsto dogodka: glasba je večerna (črna), zabava rdeča,
 // kultura in dobrodelnost bela. Isto pravilo kažejo pike na filtrih.
@@ -58,6 +58,13 @@ export const events = [
   {
     id: 'dzem-session', title: 'Džem session vol. 3', date: '2026-12-18', time: '20.00', place: PISARNA, category: 'Glasba', series: 'koncerti-v-pisarni',
     text: 'Odprt oder za vse, ki bi špilali, džemali ali peli. Na prejšnjem so inštrumente priskrbeli v Pisarni. Lahko prideš tudi samo poslušat.',
+  },
+  // Datum, ura in kraj iz razpisa za volitve (sklep upravnega odbora, novica 5. 12. 2026).
+  {
+    id: 'skupscina-december-2026', title: '4. redna skupščina KMŠ', date: '2026-12-19', time: '16.00', place: 'Vetrinjska ulica 30', category: 'Klub',
+    text: 'Skupščino sestavljajo vsi redni člani kluba. Na tej volijo člane upravnega odbora in nadzorne komisije ter dva člana častnega razsodišča.',
+    price: 'Za vse redne člane kluba.',
+    news: { to: '/novice/razpis-volitve-organi-december-2026', label: 'Razpis za volitve' },
   },
   {
     id: 'blefiraj', title: 'Blefiraj za dnar', date: '2026-12-22', time: '17.00', end: '20.00', place: PISARNA, category: 'Zabava',

@@ -74,6 +74,10 @@ async function share() {
           <dt><AppIcon name="users" :size="18" /> Vstopnina</dt>
           <dd>{{ event.price }}</dd>
         </div>
+        <div v-if="event.news">
+          <dt><AppIcon name="file-text" :size="18" /> Več</dt>
+          <dd><RouterLink :to="event.news.to" class="link">{{ event.news.label }} <AppIcon name="arrow-right" :size="14" /></RouterLink></dd>
+        </div>
         <div v-if="inSeries">
           <dt><AppIcon name="music" :size="18" /> Serija</dt>
           <dd><RouterLink :to="`/dogodki/${inSeries.slug}`" class="link">{{ inSeries.title }} <AppIcon name="arrow-right" :size="14" /></RouterLink></dd>

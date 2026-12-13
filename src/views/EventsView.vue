@@ -7,6 +7,20 @@ import { categories, upcoming, pastEvents, formatDate, toneFor, byWeek } from '.
 import { series, img, srcset } from '../data/series.js'
 import { projects } from '../data/projects.js'
 
+// Jump links under the page title, as on O nas.
+const anchors = [
+  { hash: '#program', label: 'Program' },
+  { hash: '#arhiv', label: 'Že bilo' },
+  { hash: '#serije', label: 'Serije' },
+  { hash: '#projekti', label: 'Projekti' },
+]
+// Story photos have WebP variants at 480 and 960 px plus their own width (image-variants workflow).
+const coverSrcset = (ph) => {
+  const stem = ph.src.replace(/^stories\//, '').replace(/\.jpg$/, '')
+  return [...new Set([480, 960].filter((w) => w < ph.w).concat(ph.w))]
+    .map((w) => `${import.meta.env.BASE_URL}img/w/stories/${stem}-${w}.webp ${w}w`).join(', ')
+}
+
 const active = ref('Vse')
 const all = upcoming()
 
@@ -28,9 +42,13 @@ const shownSeries = computed(() =>
     <PageHeader
       title="Kaj se dogaja v klubu"
       lead="Koncerti, kvizi, stand-up in delavnice v Pisarni na Vetrinjski 30, na Štuku in na Lentu."
-    />
+    >
+      <nav class="anchors" aria-label="Na tej strani">
+        <RouterLink v-for="a in anchors" :key="a.hash" :to="{ hash: a.hash }" class="chip anchor">{{ a.label }}</RouterLink>
+      </nav>
+    </PageHeader>
 
-    <section class="section">
+    <section id="program" class="section">
       <div class="wrap">
         <div class="toolbar">
           <h2 class="h">December v klubu</h2>
@@ -65,7 +83,7 @@ const shownSeries = computed(() =>
       </div>
     </section>
 
-    <section v-if="shownPast.length" class="section past-section">
+    <section v-if="shownPast.length" id="arhiv" class="section past-section">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -86,7 +104,7 @@ const shownSeries = computed(() =>
       </div>
     </section>
 
-    <section class="section tinted">
+    <section id="serije" class="section tinted">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -117,6 +135,18 @@ const shownSeries = computed(() =>
         </div>
         <div class="projects">
           <RouterLink v-for="p in projects" :key="p.slug" :to="`/projekti/${p.slug}`" class="card project">
+            <img
+              v-if="p.cover"
+              class="project-photo"
+              :src="img(p.cover.src)"
+              :srcset="coverSrcset(p.cover)"
+              sizes="(min-width: 800px) 560px, 100vw"
+              :width="p.cover.w"
+              :height="p.cover.h"
+              :alt="p.cover.alt"
+              loading="lazy"
+              decoding="async"
+            />
             <span class="meta">{{ p.years }}</span>
             <h3>{{ p.title }}</h3>
             <p>{{ p.lead }}</p>
@@ -225,7 +255,12 @@ const shownSeries = computed(() =>
 
 .projects { display: grid; gap: 16px; }
 @media (min-width: 800px) { .projects { grid-template-columns: 1fr 1fr; } }
+.anchors { display: flex; flex-wrap: wrap; gap: 8px; }
+.anchor { display: inline-flex; align-items: center; text-decoration: none; }
+
 .project { display: grid; gap: 8px; align-content: start; text-decoration: none; color: var(--ink); transition: border-color var(--t-fast) var(--ease); }
+/* Each project opens with a photo from one of its posts, edge to edge at the top of the card. */
+.project-photo { display: block; width: calc(100% + 2 * var(--card-pad, 28px)); max-width: none; aspect-ratio: 16 / 9; height: auto; object-fit: cover; margin: calc(-1 * var(--card-pad, 28px)) calc(-1 * var(--card-pad, 28px)) 12px; border-radius: calc(var(--r-card) - 1px) calc(var(--r-card) - 1px) 0 0; }
 .project:hover { border-color: var(--line-strong); }
 .project:hover h3 { color: var(--red); }
 .project h3 { font-size: var(--fs-h3); }

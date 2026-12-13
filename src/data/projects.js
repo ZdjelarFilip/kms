@@ -1,11 +1,13 @@
 // Dolgoročni projekti KMŠ. Vsebina povzeta po klub-kms.si/novice (dec. 2026).
 // `post` je slug izvirne objave; besedilo in fotografije so v stories.json (assets/fetch_stories.py).
+// `cover` je fotografija iz ene od objav projekta za kartico na strani Dogodki.
 
 export const projects = [
   {
     slug: 's-kms-po-svetu',
     title: 'S KMŠ po svetu',
     years: '2020–2021',
+    cover: { src: 'stories/s-kms-po-svetu-porto-1.jpg', w: 1400, h: 1050, alt: 'Razgled na rdeče strehe Porta' },
     lead: 'Člani na izmenjavah in potovanjih pišejo, kako je živeti in študirati drugje.',
     body: [
       'Člani KMŠ so delili izkušnje z izmenjav in bivanja v tujini: kako je študirati in živeti v drugem mestu.',
@@ -26,6 +28,7 @@ export const projects = [
     slug: 'nase-tajne',
     title: 'Potuj s KMŠ: Naše tajne',
     years: '2019',
+    cover: { src: 'stories/nase-tajne-otok-krf-2.jpg', w: 1000, h: 662, alt: 'Turkizen zaliv in plaža na Krfu' },
     lead: 'Skriti kotički, ki jih priporočajo naši člani.',
     body: ['Poletna serija priporočil za potovanja. Kam iti in kaj videti, iz prve roke.'],
     entriesTitle: 'Destinacije',
@@ -43,6 +46,7 @@ export const projects = [
     slug: 'medgeneracijska-pomoc',
     title: 'Medgeneracijska (po)moč',
     years: '2021–2022',
+    cover: { src: 'stories/sodelovanje-z-up-ornikom-2.jpg', w: 1000, h: 1194, alt: 'Prostovoljke s paketki presenečenja za društvo UP-ornik' },
     lead: 'Projekt, ki povezuje mlade in starejše v Mariboru.',
     body: [
       'Mladi so s starejšimi sodelovali v prostovoljnih aktivnostih, pisali pisma, igrali Božička in skupaj spoznavali terapevtskega psa. Projekt je podiral stereotipe o staranju, tudi s kvizom, ki ga lahko rešiš še danes.',
@@ -64,6 +68,7 @@ export const projects = [
     slug: 'za-medije',
     title: 'Za medije',
     years: 'Arhiv',
+    cover: { src: 'stories/kms-oder-se-seli-na-postno-2.jpg', w: 1000, h: 667, alt: 'Skupina nastopa na KMŠ ODRU na Poštni ulici' },
     lead: 'Sporočila za javnost in kontakt za novinarje.',
     body: ['Za izjave, fotografije in informacije o dogodkih piši na info@klub-kms.si ali pokliči predsednika kluba.'],
     entriesTitle: 'Sporočila za javnost',
