@@ -27,7 +27,7 @@ const facts = computed(() => (article.value?.facts || []).filter((f) => f.label 
       <h1>{{ article.title }}</h1>
 
       <!-- Computers: the text on the left at a reading measure, the key date and facts in a column on
-           the right that stays in view. Phones keep the order lead, key date, facts, text. -->
+           the right. Phones keep the order lead, key date, facts, text. -->
       <div class="layout">
       <p v-if="article.lead" class="intro" v-html="linked(article.lead)"></p>
 
@@ -140,13 +140,13 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .docs li { min-height: 44px; display: flex; align-items: center; }
 .missing { margin: 16px 0 24px; }
 
-/* Computers: two columns. The side column spans the text's rows and stays in view while it scrolls;
+/* Computers: two columns. The side column spans the text's rows and scrolls with the page;
    the last row takes up any height the side column adds, so the text keeps its own rhythm. */
 @media (min-width: 1024px) {
   .narrow > .layout { max-width: none; }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto auto 1fr; column-gap: 64px; align-items: start; }
   .layout > :not(.side) { grid-column: 1; }
-  .side { grid-column: 2; grid-row: 1 / 4; position: sticky; top: calc(var(--header-h) + 24px); }
+  .side { grid-column: 2; grid-row: 1 / 4; }
   .side .key { margin-top: 0; padding: 22px 24px; gap: 20px; }
   .side .facts { margin-top: 28px; }
   .side .facts > div { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }

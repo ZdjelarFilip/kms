@@ -325,7 +325,13 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
 .involve-card p { color: var(--ink-2); margin: 0 0 6px; }
 .cat { color: var(--red); font-weight: 600; }
 .pisarna-grid { display: grid; gap: 32px; align-items: center; }
-@media (min-width: 960px) { .pisarna-grid { grid-template-columns: 1.2fr 1fr; gap: 64px; } }
+@media (min-width: 960px) {
+  .pisarna-grid { grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: stretch; }
+  /* As in the hero: the text runs as tall as the photos, the title on their top edge and the
+     buttons on their bottom edge. */
+  .pisarna-copy { grid-template-rows: auto auto auto 1fr; }
+  .pisarna-actions { align-self: end; }
+}
 .pisarna-photos { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 280px; gap: 12px; }
 @media (min-width: 960px) { .pisarna-photos { grid-template-rows: 400px; } }
 .pisarna-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-card); }
