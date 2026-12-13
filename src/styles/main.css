@@ -144,7 +144,7 @@ p { margin: 0; }
 .section.detail { padding-top: var(--page-top); }
 /* Their back link keeps a 44 px touch target but is pulled up, so its text starts on the same line
    as a page title's first letters on every other page. */
-.section.detail .back { display: flex; width: fit-content; min-height: 44px; margin-top: -24px; }
+.section.detail .back { display: flex; width: fit-content; min-height: 44px; margin-top: -18px; }
 /* Right after a page title the gap is already the heading gap (PageHeader), so no second padding on top. */
 .page-header + .section { padding-top: 0; }
 /* ...unless that section opens with a title of its own: then the usual gap between sections, counted from the header. */
