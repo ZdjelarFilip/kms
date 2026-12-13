@@ -93,7 +93,7 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
       </RouterLink>
 
       <div v-if="gallery.length" class="gallery" :class="`n${gallery.length}`">
-        <img v-for="ph in gallery" v-zoom :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 1024px) 360px, (min-width: 840px) 760px, calc(100vw - 32px)' : '(min-width: 1024px) 180px, (min-width: 840px) 374px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
+        <img v-for="ph in gallery" v-zoom :key="ph.src" :style="gallery.length === 1 && ph.w ? { aspectRatio: `${ph.w} / ${ph.h}` } : null" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 1024px) 360px, (min-width: 840px) 760px, calc(100vw - 32px)' : '(min-width: 1024px) 180px, (min-width: 840px) 374px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
       </div>
 
       <p v-if="story" class="source meta">
