@@ -81,7 +81,7 @@ function reset() {
     </section>
 
     <section id="ideja" class="section tinted">
-      <!-- One column from top to bottom, like an article: title, what happens to an idea, then the form. -->
+      <!-- Title, what happens to an idea, then the form; on computers the form sits beside them. -->
       <div class="wrap idea">
         <div class="section-head">
           <div>
@@ -210,6 +210,19 @@ function reset() {
 
 .form-card { padding: 24px; border-radius: var(--r-panel); }
 @media (min-width: 700px) { .form-card { padding: 32px; } }
+
+/* Computers: the title, the lead and the three steps on the left, one under another; the form on
+   the right, beside them from the title down. The form takes the wider column so its fields keep
+   a comfortable width for writing. */
+@media (min-width: 1024px) {
+  .idea { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: 64px; align-items: start; }
+  .idea > * { max-width: none; }
+  .idea .section-head, .idea .flow { grid-column: 1; }
+  .idea .form-card { grid-column: 2; grid-row: 1 / 3; }
+  .flow { display: grid; gap: 16px; margin-bottom: 0; }
+  .flow li { white-space: normal; }
+  .flow li:not(:last-child)::after { content: none; }
+}
 .form { display: grid; gap: 20px; }
 .row2 { display: grid; gap: 20px; }
 @media (min-width: 700px) { .row2 { grid-template-columns: 1fr 1fr; } }
