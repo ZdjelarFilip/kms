@@ -22,8 +22,8 @@ Stran je narejena za telefone: namestiš jo na domači zaslon, program se odpre 
 
 ## Dostop in gradivo
 
-- Stran: https://kms-prenova.pages.dev – prijava ni potrebna
-- Video (63 s) in primerjava prej/potem: veja `submission` v repozitoriju (`walkthrough.mp4`, `prej-potem-racunalnik.jpg`, `prej-potem-telefon.jpg`)
-- Lighthouse (mobilno, 3. 12. 2026): zmogljivost 93, dostopnost 100, dobre prakse 100, SEO 100
+- Stran: https://kms-prenova.pages.dev – prijava ni potrebna, deluje na računalniku in telefonu
+- Video sprehoda po strani in primerjava prej/potem (računalnik, telefon): priloženo k prijavi
+- Lighthouse (mobilno, objavljena stran, 13. 12. 2026): dostopnost 100, dobre prakse 100, SEO 100, zmogljivost 84–93 (razlika med meritvami)
 
 Vse fotografije, logotip in vsebine so z obstoječe strani in družbenih omrežij KMŠ in Pisarne, kot dovoljuje brief; fotografi so podpisani pod fotografijami ali na njih. Decembrski program je s plakata »Kaj se dogaja v decembru?« (Instagram KMŠ, 1. 12. 2026).
