@@ -67,8 +67,11 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
       <p class="meta num">{{ formatDate(entry.date) }} · {{ project.entriesTitle }}</p>
       <h1>{{ entry.title }}</h1>
 
+      <!-- Computers: the text on the left, the photos in a column on the right, as a news article's
+           key date and facts. Phones: photo, text, then the other photos. -->
+      <div class="layout">
       <figure v-if="cover" class="cover">
-        <img v-zoom :src="img(cover.src)" :srcset="srcset(cover)" sizes="(min-width: 1260px) 1200px, (min-width: 840px) 95vw, calc(100vw - 32px)" :width="cover.w" :height="cover.h" :alt="entry.title" fetchpriority="high" />
+        <img v-zoom :src="img(cover.src)" :srcset="srcset(cover)" sizes="(min-width: 1024px) 360px, (min-width: 840px) 760px, calc(100vw - 32px)" :width="cover.w" :height="cover.h" :alt="entry.title" fetchpriority="high" />
       </figure>
 
       <div v-if="story" class="prose body">
@@ -90,12 +93,13 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
       </RouterLink>
 
       <div v-if="gallery.length" class="gallery" :class="`n${gallery.length}`">
-        <img v-for="ph in gallery" v-zoom :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 1260px) 1200px, calc(100vw - 32px)' : gallery.length === 3 ? '(min-width: 900px) 400px, calc(50vw - 22px)' : '(min-width: 1260px) 600px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
+        <img v-for="ph in gallery" v-zoom :key="ph.src" :src="img(ph.src)" :srcset="srcset(ph)" :sizes="gallery.length === 1 ? '(min-width: 1024px) 360px, (min-width: 840px) 760px, calc(100vw - 32px)' : '(min-width: 1024px) 180px, (min-width: 840px) 374px, calc(50vw - 22px)'" :width="ph.w" :height="ph.h" alt="" loading="lazy" decoding="async" />
       </div>
 
       <p v-if="story" class="source meta">
         Prvič objavljeno na klub-kms.si, {{ formatDate(story.date) }}.
       </p>
+      </div>
 
       <nav class="pager" aria-label="Druge zgodbe">
         <RouterLink v-if="prev" :to="`/projekti/${project.slug}/${prev.post}`" class="pg prev">
@@ -173,13 +177,17 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .pg:hover .pg-title { color: var(--red); }
 .internal-cta { margin-top: 28px; }
 
-/* Computers: the photo and the gallery edge to edge; the text from the same left edge as the title
-   and the photo, kept to a reading length (no label column here, so no indent). */
-@media (min-width: 900px) {
-  .narrow > * { max-width: none; }
-  .body, .source, .internal-cta, .missing, .loading { max-width: 70ch; }
-  /* As many columns as photos, so a row is always full: two side by side, three in a row,
-     four as two pairs. */
-  .gallery.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Computers: two columns as on a news article. The text keeps a reading length on the left; the
+   cover photo and the other photos sit in a 360px column on the right, the others in a grid of two. */
+@media (min-width: 1024px) {
+  .narrow > .layout, .narrow > .pager { max-width: none; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto auto 1fr; column-gap: 64px; align-items: start; }
+  .layout > * { grid-column: 1; }
+  .layout > .body, .layout > .missing, .layout > .loading { grid-row: 1 / 4; }
+  .layout > .cover { grid-column: 2; grid-row: 1; margin: 0; }
+  .layout > .gallery { grid-column: 2; grid-row: 2; margin-top: 8px; gap: 8px; grid-template-columns: 1fr 1fr; }
+  .cover img { max-height: none; }
+  .gallery.n3 img:first-child { grid-column: 1 / -1; }
+  .gallery img:only-child { max-height: none; }
 }
 </style>
