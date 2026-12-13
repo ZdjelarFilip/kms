@@ -121,7 +121,7 @@ const year = new Date().getFullYear()
 .phone-only { margin-top: 8px; }
 .more { display: inline-flex; align-items: center; gap: 4px; }
 @media (min-width: 900px) { .phone-only { display: none; } }
-@media (max-width: 899px) { .desk-only { display: none; } }
+@media (max-width: 899px) { .hours.desk-only { display: none; } }
 
 .hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 16px; margin: 8px 0 0; }
 .hours abbr { text-decoration: none; }
