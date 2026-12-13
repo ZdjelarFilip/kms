@@ -25,8 +25,13 @@ const facts = computed(() => (article.value?.facts || []).filter((f) => f.label 
         <span class="cat">{{ article.category }}</span> · {{ formatDate(article.date) }}<template v-if="article.author"> · {{ article.author }}</template>
       </p>
       <h1>{{ article.title }}</h1>
+
+      <!-- Computers: the text on the left at a reading measure, the key date and facts in a column on
+           the right that stays in view. Phones keep the order lead, key date, facts, text. -->
+      <div class="layout">
       <p v-if="article.lead" class="intro" v-html="linked(article.lead)"></p>
 
+      <div v-if="keyDate || facts.length" class="side">
       <div v-if="keyDate" class="key" :class="{ past: keyDate.past }">
         <time class="key-date" :datetime="keyDate.date"><span class="key-day">{{ keyDate.day }}</span><span class="key-month">{{ keyDate.month }}</span></time>
         <div class="key-text">
@@ -43,6 +48,7 @@ const facts = computed(() => (article.value?.facts || []).filter((f) => f.label 
           <dd>{{ f.value }}</dd>
         </div>
       </dl>
+      </div>
 
       <div v-if="article.body?.length" class="body">
         <template v-for="(b, i) in article.body" :key="i">
@@ -59,6 +65,7 @@ const facts = computed(() => (article.value?.facts || []).filter((f) => f.label 
           <a :href="l.url" target="_blank" rel="noopener" class="link"><AppIcon name="file-text" :size="16" /> {{ l.label }}</a>
         </li>
       </ul>
+      </div>
 
       <aside class="more" aria-labelledby="more-title">
         <h2 id="more-title">Več novic</h2>
@@ -132,6 +139,20 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .docs { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 8px; }
 .docs li { min-height: 44px; display: flex; align-items: center; }
 .missing { margin: 16px 0 24px; }
+
+/* Computers: two columns. The side column spans the text's rows and stays in view while it scrolls;
+   the last row takes up any height the side column adds, so the text keeps its own rhythm. */
+@media (min-width: 1024px) {
+  .narrow > .layout { max-width: none; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto auto 1fr; column-gap: 64px; align-items: start; }
+  .layout > :not(.side) { grid-column: 1; }
+  .side { grid-column: 2; grid-row: 1 / 4; position: sticky; top: calc(var(--header-h) + 24px); }
+  .side .key { margin-top: 0; padding: 22px 24px; gap: 20px; }
+  .side .facts { margin-top: 28px; }
+  .side .facts > div { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
+  .side .facts dt { font-size: var(--fs-small); }
+  .intro + .side + .body { margin-top: 40px; }
+}
 
 .more { margin-top: var(--block); padding-top: 40px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .more h2 { font-size: var(--fs-h3); margin-bottom: 12px; }
