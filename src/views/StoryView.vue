@@ -173,11 +173,11 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .pg:hover .pg-title { color: var(--red); }
 .internal-cta { margin-top: 28px; }
 
-/* Computers: across the full width, on the grid of Serije and Dogodek: the photo and the gallery
-   edge to edge, the text in the column that starts 288px in, kept to a reading length. */
+/* Computers: the photo and the gallery edge to edge; the text from the same left edge as the title
+   and the photo, kept to a reading length (no label column here, so no indent). */
 @media (min-width: 900px) {
   .narrow > * { max-width: none; }
-  .body, .source, .internal-cta, .missing, .loading { margin-left: 288px; max-width: 65ch; }
+  .body, .source, .internal-cta, .missing, .loading { max-width: 70ch; }
   /* As many columns as photos, so a row is always full: two side by side, three in a row,
      four as two pairs. */
   .gallery.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
