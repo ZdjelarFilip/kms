@@ -20,7 +20,7 @@ defineProps({
         Izpolni pristopnico
         <AppIcon name="arrow-up-right" />
       </a>
-      <RouterLink to="/clanstvo" class="link">Kaj dobim kot član <AppIcon name="arrow-right" :size="16" /></RouterLink>
+      <RouterLink to="/clanstvo" class="btn btn-secondary">Kaj dobim kot član <AppIcon name="arrow-right" :size="18" /></RouterLink>
     </div>
   </section>
 </template>
@@ -38,5 +38,6 @@ defineProps({
 }
 h2 { font-size: var(--fs-h2); max-width: 16ch; }
 p { margin-top: 16px; color: var(--ink-2); max-width: 36rem; }
-.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.cta .btn-secondary:hover { background: var(--card); } /* the panel is already the raised tone */
 </style>
