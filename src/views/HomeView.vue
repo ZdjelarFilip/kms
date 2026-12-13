@@ -206,6 +206,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
 /* One button for the one thing to do (join); going somewhere else is a link with an arrow,
    as »Vsi dogodki →« under the section titles. */
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 8px; }
+/* A link beside a button takes the button's type size, so the pair reads as one line. */
+.hero-actions .link, .pisarna-actions .link { font-size: var(--fs-small); }
 .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); }
 .badge {
   display: inline-flex;
