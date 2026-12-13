@@ -40,7 +40,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
               Postani član
               <AppIcon name="arrow-up-right" />
             </a>
-            <RouterLink to="/dogodki" class="btn btn-secondary">Kaj se dogaja</RouterLink>
+            <RouterLink to="/dogodki" class="link">Kaj se dogaja <AppIcon name="arrow-right" :size="16" /></RouterLink>
           </div>
         </div>
 
@@ -120,8 +120,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
           <p>Čez dan prostor za učenje in delo, zvečer kvizi, delavnice in koncerti ob petkih. Pozimi kuhančki, za nežnejše vroča čokolada.</p>
           <OpenStatus />
           <div class="pisarna-actions">
-            <RouterLink to="/pisarna" class="btn btn-secondary">Več o Pisarni</RouterLink>
-            <a :href="contact.mapUrl" target="_blank" rel="noopener" class="btn btn-secondary"><AppIcon name="map-pin" :size="18" /> Zemljevid</a>
+            <RouterLink to="/pisarna" class="link">Več o Pisarni <AppIcon name="arrow-right" :size="16" /></RouterLink>
+            <a :href="contact.mapUrl" target="_blank" rel="noopener" class="link">Zemljevid <AppIcon name="arrow-up-right" :size="16" /></a>
           </div>
         </div>
       </div>
@@ -203,7 +203,9 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+/* One button for the one thing to do (join); going somewhere else is a link with an arrow,
+   as »Vsi dogodki →« under the section titles. */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 8px; }
 .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); }
 .badge {
   display: inline-flex;
@@ -338,11 +340,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
 .pisarna-copy { display: grid; gap: 16px; justify-items: start; }
 .pisarna-copy h2 { font-size: var(--fs-h2); }
 .pisarna-copy p { color: var(--ink-2); max-width: 32rem; }
-.pisarna-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-@media (max-width: 599px) {
-  .pisarna-actions { justify-self: stretch; }
-  .pisarna-actions .btn { flex: 1 1 0; }
-}
+.pisarna-actions { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 8px; }
 
 /* News: the same rows as the archive (NewsRow). */
 .news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
