@@ -176,3 +176,15 @@ export const newsCategories = ['Vse', ...new Set(news.map((n) => n.category))]
 export function findArticle(slug) {
   return news.find((n) => n.slug === slug)
 }
+
+// The key date of a post as the page shows it: day, short month and a countdown
+// (Še 6 dni, Jutri, Danes) or Končano once it has passed. Used by the archive and the article.
+const MONTHS_SHORT = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec']
+export function keyInfo(post, now = new Date()) {
+  const k = post?.key
+  if (!k) return null
+  const [y, m, d] = k.date.split('-').map(Number)
+  const days = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000)
+  const left = days < 0 ? 'Končano' : days === 0 ? 'Danes' : days === 1 ? 'Jutri' : days === 2 ? 'Še 2 dneva' : `Še ${days} dni`
+  return { ...k, day: `${d}.`, month: MONTHS_SHORT[m - 1], left, past: days < 0 }
+}

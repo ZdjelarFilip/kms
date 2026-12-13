@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
-import { findArticle, news } from '../data/news.js'
+import { findArticle, news, keyInfo } from '../data/news.js'
 import { formatDate } from '../data/events.js'
 
 const props = defineProps({ slug: { type: String, required: true } })
@@ -13,16 +13,7 @@ const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>'
 const linked = (t) => esc(t).replace(/[\w.+-]+@[\w-]+\.[\w.]+[a-z]/gi, (m) => `<a href="mailto:${m}">${m}</a>`)
 
 // The one date a reader comes for (a deadline, the vote) in a red card, with a countdown.
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec']
-const keyDate = computed(() => {
-  const k = article.value?.key
-  if (!k) return null
-  const [y, m, d] = k.date.split('-').map(Number)
-  const now = new Date()
-  const days = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000)
-  const left = days < 0 ? 'Končano' : days === 0 ? 'Danes' : days === 1 ? 'Jutri' : days === 2 ? 'Še 2 dneva' : `Še ${days} dni`
-  return { ...k, day: `${d}.`, month: MONTHS[m - 1], left, past: days < 0 }
-})
+const keyDate = computed(() => keyInfo(article.value))
 const facts = computed(() => (article.value?.facts || []).filter((f) => f.label !== article.value?.key?.label))
 </script>
 

@@ -1,13 +1,14 @@
 <script setup>
-// All posts in one column of equal rows, newest first, grouped under month headings,
-// so the page reads as one archive rather than a highlight plus "the rest".
+// All posts in one column of equal rows, newest first, grouped under month headings.
+// Each row leads with the post's key date as a tile (red while it is ahead, grey once past)
+// and a countdown, so the archive shows at a glance what still applies.
 import { ref, computed } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
-import AppIcon from '../components/AppIcon.vue'
-import { news, newsCategories } from '../data/news.js'
-import { formatDate } from '../data/events.js'
+import { news, newsCategories, keyInfo } from '../data/news.js'
 
 const active = ref('Vse')
+const keys = new Map(news.map((n) => [n.slug, keyInfo(n)]))
+const keyOf = (n) => keys.get(n.slug)
 const shown = computed(() => (active.value === 'Vse' ? news : news.filter((n) => n.category === active.value)))
 
 const monthName = (iso) => {
@@ -51,11 +52,16 @@ const months = computed(() => {
           <h2 :id="`m-${m.key}`" class="month-title">{{ m.label }}</h2>
           <ul class="list">
             <li v-for="n in m.items" :key="n.slug">
-              <RouterLink :to="`/novice/${n.slug}`" class="item">
-                <span class="meta num"><span class="cat">{{ n.category }}</span> · {{ formatDate(n.date) }}</span>
-                <span class="title">{{ n.title }}</span>
-                <span class="excerpt">{{ n.excerpt }}</span>
-                <span class="more">Preberi <AppIcon name="arrow-right" :size="16" /></span>
+              <RouterLink :to="`/novice/${n.slug}`" class="item" :class="{ past: keyOf(n)?.past }">
+                <time v-if="keyOf(n)" class="tile num" :datetime="keyOf(n).date">
+                  <span class="tile-day">{{ keyOf(n).day }}</span>
+                  <span class="tile-month">{{ keyOf(n).month }}</span>
+                  <span class="sr-only">{{ keyOf(n).title }}</span>
+                </time>
+                <span class="body">
+                  <span class="meta"><span class="cat">{{ n.category }}</span><template v-if="keyOf(n)"> · <span class="left">{{ keyOf(n).left }}</span></template></span>
+                  <span class="title">{{ n.title }}</span>
+                </span>
               </RouterLink>
             </li>
           </ul>
@@ -78,12 +84,19 @@ const months = computed(() => {
 
 .list { list-style: none; margin: 0; padding: 0; }
 .list li { border-bottom: 1px solid var(--line); }
-.item { display: grid; gap: 6px; padding-block: 24px; text-decoration: none; color: var(--ink); }
+.item { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 20px; padding-block: 20px; text-decoration: none; color: var(--ink); }
+.body { display: grid; gap: 4px; }
+.meta { font-size: var(--fs-small); color: var(--ink-2); }
+.left { color: var(--ink); font-weight: 500; }
+.past .left { color: var(--ink-3); font-weight: 400; }
 .item .title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; transition: color var(--t-fast) var(--ease); }
-.item .excerpt { color: var(--ink-2); max-width: 38em; }
-.item .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: var(--fs-ui); font-weight: 500; }
-.item .more :deep(svg) { color: var(--red); transition: transform var(--t-fast) var(--ease); }
 .item:hover .title { color: var(--red); }
-.item:hover .more :deep(svg) { transform: translateX(2px); }
+
+/* The key date: red while it is ahead, grey once it has passed. */
+.tile { display: grid; justify-items: center; align-content: center; height: 72px; border-radius: var(--r-card); background: var(--red-soft); color: var(--red); line-height: 1; }
+.tile-day { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; }
+.tile-month { margin-top: 4px; font-size: var(--fs-small); font-weight: 600; }
+.past .tile { background: var(--raised); color: var(--ink-3); }
+@media (max-width: 479px) { .item { grid-template-columns: 60px minmax(0, 1fr); gap: 16px; } .tile { height: 60px; } .tile-day { font-size: 1.35rem; } }
 .cat { color: var(--red); font-weight: 600; }
 </style>
