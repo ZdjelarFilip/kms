@@ -60,7 +60,7 @@ async function share() {
 </script>
 
 <template>
-  <article v-if="event" class="section">
+  <article v-if="event" class="section detail">
     <div class="wrap narrow">
       <RouterLink to="/dogodki" class="back"><AppIcon name="arrow-left" :size="16" /> Vsi dogodki</RouterLink>
 
@@ -195,7 +195,7 @@ async function share() {
   .facts dd:last-child:not(.act) { grid-column: auto; }
 }
 
-.photos { margin-top: 64px; }
+.photos { margin-top: var(--block); }
 /* Subtitles in the text's own typeface, as on Kontakt and in articles. */
 .photos h2, .more h2 { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin-bottom: 20px; }
 .photo-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
@@ -206,7 +206,7 @@ async function share() {
 @media (max-width: 599px) { .actions .btn { flex: 1 1 100%; justify-content: center; } }
 .hint { margin-top: 16px; font-size: var(--fs-small); color: var(--ink-2); }
 
-.more { margin-top: 80px; }
+.more { margin-top: var(--block); }
 .more-list { display: grid; gap: 12px; }
 .missing { margin: 16px 0 24px; }
 </style>

@@ -76,7 +76,7 @@ const months = computed(() => {
 .archive > * { max-width: 760px; }
 .count { font-size: var(--fs-small); color: var(--ink-3); margin-bottom: 8px; }
 
-.month + .month { margin-top: 72px; }
+.month + .month { margin-top: var(--block); }
 /* Months are this page's section titles, in the same size and typeface as section titles elsewhere. */
 .month-title { font-size: var(--fs-h2); margin: 0 0 16px; }
 .count + .month { margin-top: 24px; }

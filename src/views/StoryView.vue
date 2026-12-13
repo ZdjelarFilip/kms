@@ -61,7 +61,7 @@ const next = computed(() => (index.value >= 0 && index.value < project.value.ent
 </script>
 
 <template>
-  <article v-if="entry" class="section" data-gallery>
+  <article v-if="entry" class="section detail" data-gallery>
     <div class="wrap narrow">
       <RouterLink :to="`/projekti/${project.slug}`" class="back"><AppIcon name="arrow-left" :size="16" /> {{ project.title }}</RouterLink>
       <p class="meta num">{{ formatDate(entry.date) }} · {{ project.entriesTitle }}</p>
@@ -148,7 +148,7 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .body ul { padding-left: 1.2em; }
 .body blockquote { margin: 24px 0; padding-left: 20px; border-left: 3px solid var(--red); color: var(--ink-2); font-style: italic; }
 
-.gallery { display: grid; gap: 12px; margin-top: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery { display: grid; gap: 12px; margin-top: var(--block); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
 .gallery img:only-child { grid-column: 1 / -1; aspect-ratio: auto; }
 
@@ -163,7 +163,7 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  margin-top: 56px;
+  margin-top: var(--block);
   padding-top: 24px;
   border-top: 1px solid var(--line);
 }

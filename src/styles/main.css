@@ -52,8 +52,11 @@
   --r-panel: 24px;
   --r-pill: 999px;
 
-  /* Rhythm */
+  /* Rhythm: --section between sections, --block between blocks inside a section,
+     --page-top from the menu to the first line of a page (page title or back link). */
   --section: 64px;
+  --block: 64px;
+  --page-top: 56px;
   --head-gap: 40px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -69,7 +72,7 @@
   :root { --gutter: 32px; }
 }
 @media (min-width: 900px) {
-  :root { --section: 112px; --head-gap: 48px; }
+  :root { --section: 112px; --block: 80px; --page-top: 96px; --head-gap: 48px; }
 }
 
 *,
@@ -137,6 +140,8 @@ p { margin: 0; }
 }
 
 .section { padding-block: var(--section); }
+/* Pages without a page title (article, event, project, story, quiz) start where titled pages do. */
+.section.detail { padding-top: var(--page-top); }
 /* Right after a page title the gap is already the heading gap (PageHeader), so no second padding on top. */
 .page-header + .section { padding-top: 0; }
 /* ...unless that section opens with a title of its own: then the usual gap between sections, counted from the header. */

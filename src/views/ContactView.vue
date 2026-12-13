@@ -113,11 +113,11 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 @media (max-width: 639px) { .day { min-width: 0; margin-right: 8px; } }
 
 /* Three parts, each with its own title and plenty of space between them. */
-.sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: 80px 0 20px; }
-.sub-title.first { margin-top: 32px; } /* + the header’s 48px = the same 80px as between parts */
+.sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: var(--block) 0 20px; }
+.sub-title.first { margin-top: calc(var(--section) - var(--head-gap)); } /* with the header's gap: one section gap, as on O nas and Članstvo */
 .sentence { margin: 0; color: var(--ink); line-height: 1.7; }
 .sentence + .sentence { margin-top: 10px; }
-@media (max-width: 639px) { .sub-title { margin-top: 64px; } .rows > div { padding: 18px 0; } }
+@media (max-width: 639px) { .rows > div { padding: 18px 0; } }
 
 /* The office status as a label under the stand-first, not a small line of text. */
 .pill { padding: 8px 16px; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); }

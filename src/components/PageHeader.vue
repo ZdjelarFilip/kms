@@ -19,8 +19,7 @@ defineProps({
 <style scoped>
 /* The page title works like a section heading: its content starts one heading gap below it,
    the same distance as under every section title on the site (the next section drops its top padding). */
-.page-header { padding-block: 56px var(--head-gap); }
-@media (min-width: 900px) { .page-header { padding-block: 96px var(--head-gap); } }
+.page-header { padding-block: var(--page-top) var(--head-gap); }
 h1 { font-size: var(--fs-h1); max-width: 18ch; }
 .lead { margin-top: 20px; }
 .extra { margin-top: 28px; }

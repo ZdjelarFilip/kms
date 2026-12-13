@@ -52,7 +52,7 @@ const verdict = computed(() => {
 </script>
 
 <template>
-  <section class="section quiz-page">
+  <section class="section detail quiz-page">
     <div class="wrap narrow">
       <RouterLink to="/projekti/medgeneracijska-pomoc" class="back"><AppIcon name="arrow-left" :size="16" /> Medgeneracijska (po)moč</RouterLink>
 

@@ -162,7 +162,7 @@ h1 { font-size: var(--fs-hero); letter-spacing: -0.03em; line-height: 1; }
 .body li { margin-bottom: 0.35em; }
 .body li::marker { color: var(--ink-3); }
 
-.dates { margin-top: 48px; }
+.dates { margin-top: var(--block); }
 .list-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin-bottom: 12px; }
 .date-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
 .date-list li { border-bottom: 1px solid var(--line); }
@@ -175,7 +175,7 @@ h1 { font-size: var(--fs-hero); letter-spacing: -0.03em; line-height: 1; }
 .ig { margin-top: 32px; color: var(--ink-2); }
 .ig a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-.gallery { display: grid; gap: 12px; margin-top: 80px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.gallery { display: grid; gap: 12px; margin-top: var(--block); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .gallery img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-card); }
 
 .tinted { background: var(--raised); }

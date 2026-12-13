@@ -18,7 +18,7 @@ const facts = computed(() => (article.value?.facts || []).filter((f) => f.label 
 </script>
 
 <template>
-  <article v-if="article" class="section">
+  <article v-if="article" class="section detail">
     <div class="wrap narrow">
       <RouterLink to="/novice" class="back"><AppIcon name="arrow-left" :size="16" /> Vse novice</RouterLink>
       <p class="meta num">
@@ -133,7 +133,7 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .docs li { min-height: 44px; display: flex; align-items: center; }
 .missing { margin: 16px 0 24px; }
 
-.more { margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.more { margin-top: var(--block); padding-top: 40px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 .more h2 { font-size: var(--fs-h3); margin-bottom: 12px; }
 .more-row {
   display: grid;

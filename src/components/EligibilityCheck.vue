@@ -93,7 +93,7 @@ const result = computed(() => {
 .check {
   display: grid;
   gap: 20px;
-  margin-top: 64px;
+  margin-top: var(--block);
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
 @media (min-width: 900px) {

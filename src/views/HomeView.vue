@@ -316,6 +316,8 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
 
 /* Pisarna */
 .pisarna { background: var(--raised); }
+/* Same background as the news below: one section gap between them, not two. */
+.involve-section { padding-bottom: 0; }
 
 /* Get involved: two link cards, icon in a red-soft circle, the same hover as the project cards. */
 .involve { display: grid; gap: 16px; }

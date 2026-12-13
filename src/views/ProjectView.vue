@@ -11,7 +11,7 @@ const others = computed(() => projects.filter((x) => x.slug !== props.slug))
 </script>
 
 <template>
-  <article v-if="p" class="section">
+  <article v-if="p" class="section detail">
     <div class="wrap">
       <RouterLink to="/dogodki#projekti" class="back"><AppIcon name="arrow-left" :size="16" /> Vsi projekti</RouterLink>
       <div class="split">
@@ -109,7 +109,7 @@ a.entry:hover .e-arrow { transform: translateX(3px); color: var(--red); }
 .e-end { display: inline-flex; align-items: center; gap: 10px; flex: none; }
 .e-arrow { color: var(--ink-3); align-self: center; transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .entries .meta { flex: none; }
-.others { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+.others { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--block); padding-top: 24px; border-top: 1px solid var(--line); }
 .others .meta { margin-right: 8px; }
 .other { display: inline-flex; align-items: center; text-decoration: none; }
 </style>

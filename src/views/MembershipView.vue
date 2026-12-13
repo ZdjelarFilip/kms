@@ -207,7 +207,7 @@ const openFaq = ref(0)
 .hl p { color: var(--ink-2); }
 .hl .link { margin-top: 4px; width: fit-content; }
 /* The four further benefits sit apart from the photo cards above and the discounts below. */
-.benefits { list-style: none; margin: 72px 0 0; padding: 0; display: grid; gap: 0 48px; border-top: 1px solid var(--line-strong); }
+.benefits { list-style: none; margin: var(--block) 0 0; padding: 0; display: grid; gap: 0 48px; border-top: 1px solid var(--line-strong); }
 @media (min-width: 800px) { .benefits { grid-template-columns: 1fr 1fr; } }
 .benefits li {
   display: grid;
@@ -216,8 +216,7 @@ const openFaq = ref(0)
   border-bottom: 1px solid var(--line-strong);
 }
 /* Partner discounts: a quiet two-column list under the benefits, same rules and rhythm. */
-.partners { margin-top: 88px; }
-@media (max-width: 799px) { .benefits { margin-top: 56px; } .partners { margin-top: 64px; } }
+.partners { margin-top: var(--block); }
 .partners-title { font-size: var(--fs-h3); margin-bottom: 16px; }
 .partner-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
 .partner-list li {
