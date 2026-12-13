@@ -87,10 +87,10 @@ const others = computed(() => projects.filter((x) => x.slug !== props.slug))
 .split { display: grid; gap: 48px; }
 @media (min-width: 960px) { .split { grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: start; } }
 h1 { font-size: var(--fs-h1); }
-.years { margin: 12px 0 20px; font-size: var(--fs-small); }
+.years { margin: 12px 0 20px; }
 .body { margin-top: 24px; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; width: fit-content; }
-.list-title { font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); margin-bottom: 8px; }
+.list-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; color: var(--ink); margin-bottom: 12px; } /* as on Serije */
 .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .entries li { border-bottom: 1px solid var(--line); }
 .entry {

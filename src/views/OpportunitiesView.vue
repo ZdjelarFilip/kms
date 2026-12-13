@@ -186,7 +186,7 @@ function reset() {
 .block { display: grid; gap: 16px; align-content: start; padding: 32px; border-radius: var(--r-panel); }
 .areas { font-size: var(--fs-small); color: var(--ink-2); line-height: 1.6; padding-top: 16px; border-top: 1px solid var(--line); }
 .areas-label { display: block; font-size: var(--fs-meta); font-weight: 500; color: var(--ink-3); margin-bottom: 4px; }
-.block h2 { font-size: var(--fs-h3); }
+.block h2 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.01em; } /* as the same cards on the home page */
 .block p { color: var(--ink-2); }
 .block .btn { justify-self: start; margin-top: 8px; white-space: normal; text-align: left; }
 

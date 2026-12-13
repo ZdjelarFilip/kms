@@ -223,7 +223,7 @@ const shownSeries = computed(() =>
   padding: 1px 8px;
   border-radius: 999px;
   background: var(--raised);
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: var(--fs-meta);
   font-weight: 500;
   color: var(--ink-2);

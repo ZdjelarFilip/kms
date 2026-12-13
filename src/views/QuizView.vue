@@ -120,6 +120,8 @@ const verdict = computed(() => {
 </template>
 
 <style scoped>
+/* Title in the size of an article or story title. */
+h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; }
 .narrow { max-width: calc(760px + var(--gutter) * 2); }
 .back {
   display: inline-flex;

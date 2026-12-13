@@ -141,7 +141,7 @@ const dated = (e) => longDate(e.date).replace(/^\p{L}+, /u, '')
   text-decoration: none;
 }
 .back:hover { color: #fdfbf7; }
-.cat { font-size: var(--fs-ui); font-weight: 500; color: rgba(255, 255, 255, 0.8); }
+.cat { font-size: var(--fs-meta); font-weight: 500; color: rgba(255, 255, 255, 0.8); }
 h1 { font-size: var(--fs-hero); letter-spacing: -0.03em; line-height: 1; }
 .lead-l { font-size: var(--fs-lead); max-width: 36rem; color: rgba(253, 251, 247, 0.88); }
 

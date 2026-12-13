@@ -155,7 +155,8 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 }
 
 .more { margin-top: var(--block); padding-top: 40px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
-.more h2 { font-size: var(--fs-h3); margin-bottom: 12px; }
+/* Same subtitle as »Še prihaja« on an event and the parts of Kontakt. */
+.more h2 { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin-bottom: 12px; }
 .more-row {
   display: grid;
   gap: 2px;
@@ -164,5 +165,6 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
   color: var(--ink);
   font-weight: 500;
 }
+.more-row .meta { font-weight: 400; }
 .more-row:hover span:last-child { color: var(--red); }
 </style>

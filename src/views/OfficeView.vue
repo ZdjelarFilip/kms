@@ -112,7 +112,7 @@ const uses = [
 /* Both columns open with the same small label, so the card and the tickets start on one line
    and, being the same height, end on one line too. */
 .col { display: grid; grid-template-rows: auto 1fr; gap: 20px; align-content: start; }
-.label { font-family: var(--font-ui); font-size: var(--fs-body); font-weight: 500; color: var(--ink-2); }
+.label { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; color: var(--ink); } /* as the parts of Kontakt */
 .visit { display: flex; flex-direction: column; gap: 20px; }
 .addr { font-size: var(--fs-h3); line-height: 1.4; }
 .hours { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; margin: 0; }

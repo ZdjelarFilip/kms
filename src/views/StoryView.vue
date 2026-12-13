@@ -144,7 +144,7 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 .cover img { aspect-ratio: auto; max-height: 70vh; object-fit: cover; }
 
 .body { max-width: none; }
-.body h2 { font-size: var(--fs-h3); margin: 40px 0 12px; }
+.body h2 { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; color: var(--ink); margin: 40px 0 12px; } /* as the subheadings in news */
 .body ul { padding-left: 1.2em; }
 .body blockquote { margin: 24px 0; padding-left: 20px; border-left: 3px solid var(--red); color: var(--ink-2); font-style: italic; }
 
