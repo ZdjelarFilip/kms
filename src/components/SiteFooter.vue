@@ -122,6 +122,9 @@ const year = new Date().getFullYear()
 .more { display: inline-flex; align-items: center; gap: 4px; }
 @media (min-width: 900px) { .phone-only { display: none; } }
 @media (max-width: 899px) { .hours.desk-only { display: none; } }
+/* Desktop: the hours skip one line after the address, so Pon–čet and Pet sit on the same lines as
+   Klubski dokumenti and Partnerji in the Klub column (one line = 1.6em + the column's 6px gap). */
+@media (min-width: 900px) { .hours.desk-only { margin-top: calc(1.6em + 6px); } }
 
 .hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 16px; margin: 8px 0 0; }
 .hours abbr { text-decoration: none; }
