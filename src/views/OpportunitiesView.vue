@@ -212,10 +212,9 @@ function reset() {
 @media (min-width: 700px) { .form-card { padding: 32px; } }
 
 /* Computers: the title, the lead and the three steps on the left, one under another; the form on
-   the right, beside them from the title down. The form takes the wider column so its fields keep
-   a comfortable width for writing. */
+   the right, beside them from the title down, on the same two columns as the cards above. */
 @media (min-width: 1024px) {
-  .idea { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: 64px; align-items: start; }
+  .idea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 24px; align-items: start; } /* the columns of the two cards above, so the form starts where Študentska svetovalnica does */
   .idea > * { max-width: none; }
   .idea .section-head, .idea .flow { grid-column: 1; }
   .idea .form-card { grid-column: 2; grid-row: 1 / 3; }
