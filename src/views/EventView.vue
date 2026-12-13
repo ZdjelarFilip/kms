@@ -106,7 +106,7 @@ async function share() {
             :key="p.src"
             v-zoom
             :src="img(p.src)" :srcset="srcset(p.src)"
-            :sizes="event.photos.length === 1 || (event.photos.length === 3 && i === 0) ? '(min-width: 840px) 760px, 100vw' : '(min-width: 840px) 374px, 50vw'"
+            :sizes="event.photos.length === 1 ? '(min-width: 1260px) 1200px, 100vw' : `(min-width: 900px) min(34vw, 400px), ${event.photos.length === 3 && i === 0 ? '100vw' : '50vw'}`"
             :width="p.w" :height="p.h" :alt="p.alt" loading="lazy" decoding="async"
           />
         </div>
@@ -145,7 +145,8 @@ async function share() {
 </template>
 
 <style scoped>
-/* The reading column starts at the page's left edge, like every other page, and keeps an article's measure. */
+/* Phones and tablets: one column at an article's measure. From 900px the page uses its full width
+   (see the end of this block). */
 .narrow > * { max-width: 760px; }
 .back {
   display: inline-flex;
@@ -208,5 +209,18 @@ async function share() {
 
 .more { margin-top: var(--block); }
 .more-list { display: grid; gap: 12px; }
+@media (min-width: 800px) { .more-list { grid-template-columns: 1fr 1fr; gap: 16px; } }
+
+/* Computers: the whole page across the page width. The ticket runs edge to edge with its text kept
+   to a reading length; the facts are rows with the label in a 240px column, as the titles on Novice
+   and Kontakt; three photos sit in one row; »Še prihaja« in two columns as on Dogodki. */
+@media (min-width: 900px) {
+  .narrow > * { max-width: none; }
+  .hero-ticket :deep(.text) { max-width: 65ch; }
+  .facts > div { grid-template-columns: 240px minmax(0, 1fr) auto; column-gap: 48px; }
+  .photo-grid.n3 { grid-template-columns: repeat(3, 1fr); }
+  .photo-grid.n3 img:first-child { grid-column: auto; }
+  .photo-grid.n1 img { aspect-ratio: 21 / 9; }
+}
 .missing { margin: 16px 0 24px; }
 </style>
