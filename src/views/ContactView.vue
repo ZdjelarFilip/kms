@@ -1,6 +1,6 @@
 <script setup>
 // Contact in the site's calm reading style: a sentence on how to reach us, the details as plain rows,
-// a short guide to who answers what, and the social and partner links: all in the same rows.
+// a short guide to who answers what, the social networks and the partners: all label | text | link.
 import PageHeader from '../components/PageHeader.vue'
 import AppIcon from '../components/AppIcon.vue'
 import OpenStatus from '../components/OpenStatus.vue'
@@ -13,8 +13,20 @@ const who = [
   { topic: 'Mediji in vse ostalo', text: 'Piši na splošni naslov kluba.', mail: contact.email },
 ]
 
-// "Instagram, Facebook in YouTube": a list read as a sentence.
-const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
+// Every row is label | text | link: the text says what it is, the link on the right where it goes.
+// Names as the pages themselves give them (checked 13. 12. 2026).
+const url = (list, key, val) => list.find((x) => x[key] === val)?.url
+const socialRows = [
+  { label: 'Instagram', text: '@klubmariborskihstudentov', url: url(socials, 'id', 'instagram'), link: 'instagram.com' },
+  { label: 'Facebook', text: 'KMŠ – Klub mariborskih študentov', url: url(socials, 'id', 'facebook'), link: 'facebook.com' },
+  { label: 'YouTube', text: 'KMŠ – Klub mariborskih študentov', url: url(socials, 'id', 'youtube'), link: 'youtube.com' },
+]
+const partnerRows = [
+  { label: 'Zveza ŠKIS', text: 'Zveza študentskih klubov Slovenije', url: url(partners, 'label', 'Zveza ŠKIS'), link: 'skis-zveza.si' },
+  { label: 'ŠOS', text: 'Študentska organizacija Slovenije', url: url(partners, 'label', 'ŠOS'), link: 'studentska-org.si' },
+  { label: 'Mjob', text: 'Študentski servis', url: url(partners, 'label', 'mjob.si'), link: 'mjob.si' },
+  { label: 'Zveza ŠKVS', text: 'Zveza študentskih klubov vzhodne Slovenije', url: url(partners, 'label', 'Zveza ŠKVS'), link: 'facebook.com' },
+]
 </script>
 
 <template>
@@ -33,14 +45,13 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
         <dl class="rows" aria-label="Kontaktni podatki">
           <div>
             <dt>E-pošta</dt>
-            <dd><a :href="`mailto:${contact.email}`">{{ contact.email }}</a></dd>
+            <dd>Splošni naslov kluba</dd>
+            <dd class="act"><a :href="`mailto:${contact.email}`">{{ contact.email }}</a></dd>
           </div>
           <div>
             <dt>Telefon</dt>
-            <dd>
-              <a :href="contact.phoneHref" class="num">{{ contact.phone }}</a>
-              <span class="aside">{{ contact.phonePerson }}</span>
-            </dd>
+            <dd>{{ contact.phonePerson }}</dd>
+            <dd class="act"><a :href="contact.phoneHref" class="num">{{ contact.phone }}</a></dd>
           </div>
           <div>
             <dt>Naslov</dt>
@@ -54,6 +65,7 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
             <dd>
               <template v-for="(h, i) in hours" :key="h.label"><span class="part"><span class="day">{{ i ? h.long.toLowerCase() : h.long }}</span> <span class="num">{{ h.open }}–{{ h.close }}</span><template v-if="i < hours.length - 1">,</template></span>{{ ' ' }}</template>
             </dd>
+            <dd class="act"><RouterLink to="/pisarna">O Pisarni <AppIcon name="arrow-right" :size="14" /></RouterLink></dd>
           </div>
         </dl>
         </div>
@@ -73,15 +85,23 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
         </div>
 
         <div class="group">
-        <h2 class="sub-title">Družbena omrežja in partnerji</h2>
+        <h2 class="sub-title">Družbena omrežja</h2>
         <dl class="rows">
-          <div>
-            <dt>Sledi nam</dt>
-            <dd><template v-for="(s, i) in socials" :key="s.id"><a :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a>{{ joined(socials.length, i) }}</template></dd>
+          <div v-for="r in socialRows" :key="r.label">
+            <dt>{{ r.label }}</dt>
+            <dd>{{ r.text }}</dd>
+            <dd class="act"><a :href="r.url" target="_blank" rel="noopener">{{ r.link }} <AppIcon name="arrow-up-right" :size="14" /></a></dd>
           </div>
-          <div id="partnerji">
-            <dt>Partnerji</dt>
-            <dd><template v-for="(p, i) in partners" :key="p.label"><a :href="p.url" target="_blank" rel="noopener">{{ p.label }}</a>{{ joined(partners.length, i) }}</template></dd>
+        </dl>
+        </div>
+
+        <div id="partnerji" class="group">
+        <h2 class="sub-title">Partnerji</h2>
+        <dl class="rows">
+          <div v-for="r in partnerRows" :key="r.label">
+            <dt>{{ r.label }}</dt>
+            <dd>{{ r.text }}</dd>
+            <dd class="act"><a :href="r.url" target="_blank" rel="noopener">{{ r.link }} <AppIcon name="arrow-up-right" :size="14" /></a></dd>
           </div>
         </dl>
         </div>
