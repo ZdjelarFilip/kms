@@ -39,6 +39,7 @@ const result = computed(() => {
       <p>Dve vprašanji, preden odpreš pristopnico.</p>
     </div>
 
+    <div class="panel">
     <div class="fields">
       <label class="field">
         <span class="label">Občina stalnega prebivališča</span>
@@ -82,23 +83,25 @@ const result = computed(() => {
         <RouterLink to="/dogodki" class="link">Dogodki <AppIcon name="arrow-right" :size="16" /></RouterLink>
       </div>
     </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
+/* Same grid as the three steps above: the question sits under step 1 at the page edge, the form
+   (a white card) spans steps 2 and 3. No panel of its own, so nothing is indented. */
 .check {
   display: grid;
-  gap: 24px;
-  margin-top: 40px;
-  padding: 28px 24px;
-  border-radius: var(--r-panel);
-  background: var(--raised);
+  gap: 20px;
+  margin-top: 64px;
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
 @media (min-width: 900px) {
-  .check { grid-template-columns: 1fr 1.6fr; gap: 24px 48px; padding: 40px; }
-  .result { grid-column: 2; }
+  .check { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .panel { grid-column: 2 / span 2; }
 }
+.panel { display: grid; gap: 24px; padding: 28px; border-radius: var(--r-card); background: var(--card); }
+@media (max-width: 479px) { .panel { padding: 20px; } }
 h3 { font-size: var(--fs-h3); }
 .intro p { margin-top: 8px; color: var(--ink-2); }
 
@@ -138,7 +141,7 @@ h3 { font-size: var(--fs-h3); }
   justify-items: start;
   padding: 20px;
   border-radius: var(--r-card);
-  background: var(--card);
+  background: var(--raised);
   border-left: 4px solid var(--ok);
 }
 .answer.no { border-left-color: var(--ink-3); }
