@@ -202,10 +202,12 @@ const openFaq = ref(0)
 @media (min-width: 900px) { .highlights { grid-template-columns: repeat(3, 1fr); } }
 .hl { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .hl img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-.hl-body { display: grid; gap: 8px; align-content: start; padding: 20px 22px 24px; }
+/* The link sits at the foot of every card, so the three links share one line, with at least
+   24px above it in the card with the most text. */
+.hl-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px; }
 .hl h3 { font-size: var(--fs-h3); }
 .hl p { color: var(--ink-2); }
-.hl .link { margin-top: 4px; width: fit-content; }
+.hl .link { margin-top: auto; padding-top: 16px; width: fit-content; }
 /* The four further benefits sit apart from the photo cards above and the discounts below. */
 .benefits { list-style: none; margin: var(--block) 0 0; padding: 0; display: grid; gap: 0 48px; border-top: 1px solid var(--line-strong); }
 @media (min-width: 800px) { .benefits { grid-template-columns: 1fr 1fr; } }
