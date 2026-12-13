@@ -28,7 +28,8 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 
     <section class="section">
       <div class="wrap column">
-        <h2 class="sub-title first">Kje in kdaj</h2>
+        <div class="group first">
+        <h2 class="sub-title">Kje in kdaj</h2>
         <dl class="rows" aria-label="Kontaktni podatki">
           <div>
             <dt>E-pošta</dt>
@@ -56,7 +57,9 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
             </dd>
           </div>
         </dl>
+        </div>
 
+        <div class="group">
         <h2 class="sub-title">Komu pisati</h2>
         <dl class="rows">
           <div v-for="w in who" :key="w.topic">
@@ -68,8 +71,11 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
             </dd>
           </div>
         </dl>
+        </div>
 
+        <div class="group">
         <h2 class="sub-title">Družbena omrežja in partnerji</h2>
+        <div class="sentences">
         <p class="sentence">
           Sledi nam na
           <template v-for="(s, i) in socials" :key="s.id"><a :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a>{{ joined(socials.length, i) }}</template>.
@@ -78,6 +84,8 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
           Sodelujemo s partnerji
           <template v-for="(p, i) in partners" :key="p.label"><a :href="p.url" target="_blank" rel="noopener">{{ p.label }}</a>{{ joined(partners.length, i) }}</template>.
         </p>
+        </div>
+        </div>
       </div>
     </section>
   </div>
@@ -115,11 +123,24 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 
 /* Three parts, each with its own title and plenty of space between them. */
 .sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: var(--block) 0 20px; }
-.sub-title.first { margin-top: calc(var(--section) - var(--head-gap)); } /* with the header's gap: one section gap, as on O nas and Članstvo */
+.first .sub-title { margin-top: calc(var(--section) - var(--head-gap)); } /* with the header's gap: one section gap, as on O nas and Članstvo */
 .sentence { margin: 0; color: var(--ink); line-height: 1.7; }
 .sentence + .sentence { margin-top: 10px; }
 @media (max-width: 639px) { .rows > div { padding: 18px 0; } }
 
 /* The office status as a label under the stand-first, not a small line of text. */
+/* Computers: as on Novice, each part's title in a 240px column on the left and its rows across
+   the rest of the page. The parts follow one another as one table with a full-width line
+   between them, and each title stays in view while its rows scroll past. */
+@media (min-width: 900px) {
+  .column > * { max-width: none; }
+  .group { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 48px; border-top: 1px solid var(--line-strong); }
+  .group.first { margin-top: calc(var(--section) - var(--head-gap)); }
+  .group + .group { margin-top: -1px; }
+  .group .sub-title, .first .sub-title { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; margin: 0; padding-top: 20px; }
+  .group .rows { border-top: 0; }
+  .sentences { padding: 22px 0; }
+}
+
 .pill { padding: 8px 16px; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); }
 </style>
