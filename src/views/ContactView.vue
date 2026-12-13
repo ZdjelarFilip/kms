@@ -23,11 +23,12 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
       title="Piši, pokliči ali pridi v Pisarno"
       lead="Najhitreje nas ujameš v Pisarni na Vetrinjski 30 med uradnimi urami. Kadar te ni v bližini, piši ali pokliči."
     >
-      <OpenStatus />
+      <OpenStatus class="pill" />
     </PageHeader>
 
     <section class="section">
       <div class="wrap column">
+        <h2 class="sub-title first">Kje in kdaj</h2>
         <dl class="rows" aria-label="Kontaktni podatki">
           <div>
             <dt>E-pošta</dt>
@@ -68,6 +69,7 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
           </div>
         </dl>
 
+        <h2 class="sub-title">Družbena omrežja in partnerji</h2>
         <p class="sentence">
           Sledi nam na
           <template v-for="(s, i) in socials" :key="s.id"><a :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a>{{ joined(socials.length, i) }}</template>.
@@ -92,7 +94,7 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
    so each starts at the same place and no text has to wrap around a link. A row without an
    action lets its text run across both columns. */
 .rows { margin: 0; border-top: 1px solid var(--line-strong); }
-.rows > div { display: grid; grid-template-columns: 10em minmax(0, 1fr) 11em; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rows > div { display: grid; grid-template-columns: 10em minmax(0, 1fr) 11em; gap: 16px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .rows dt { color: var(--ink-3); }
 .rows dd { margin: 0; color: var(--ink); }
 .rows dd:last-child:not(.act) { grid-column: 2 / -1; }
@@ -110,7 +112,13 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 .day { display: inline-block; min-width: 11em; color: var(--ink-2); }
 @media (max-width: 639px) { .day { min-width: 0; margin-right: 8px; } }
 
-.sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: 56px 0 16px; }
-.sentence { margin-top: 24px; color: var(--ink); }
-.sentence + .sentence { margin-top: 8px; }
+/* Three parts, each with its own title and plenty of space between them. */
+.sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: 80px 0 20px; }
+.sub-title.first { margin-top: 0; }
+.sentence { margin: 0; color: var(--ink); line-height: 1.7; }
+.sentence + .sentence { margin-top: 10px; }
+@media (max-width: 639px) { .sub-title { margin-top: 64px; } .rows > div { padding: 18px 0; } }
+
+/* The office status as a label under the stand-first, not a small line of text. */
+.pill { padding: 8px 16px; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); }
 </style>
