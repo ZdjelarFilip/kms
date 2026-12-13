@@ -70,13 +70,13 @@ const months = computed(() => {
 
 /* Computers: the month in a narrow column on the left, its posts across the rest of the page,
    like the label | value rows on Kontakt. Months follow one another as one table, each opening
-   with a full-width line, and the name stays in view while its posts scroll past. */
+   with a full-width line. */
 @media (min-width: 900px) {
   .archive > * { max-width: none; }
   .month { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 48px; border-top: 1px solid var(--line-strong); }
   .month + .month { margin-top: -1px; }
   .month-title {
-    position: sticky; top: calc(var(--header-h) + 24px); align-self: start;
+    align-self: start;
     margin: 0; padding-top: 20px;
     font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0;
   }

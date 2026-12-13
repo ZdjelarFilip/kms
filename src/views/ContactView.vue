@@ -148,13 +148,13 @@ const partnerRows = [
 /* The office status as a label under the stand-first, not a small line of text. */
 /* Computers: as on Novice, each part's title in a 240px column on the left and its rows across
    the rest of the page. The parts follow one another as one table with a full-width line
-   between them, and each title stays in view while its rows scroll past. */
+   between them,. */
 @media (min-width: 900px) {
   .column > * { max-width: none; }
   .group { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 48px; border-top: 1px solid var(--line-strong); }
   .group.first { margin-top: calc(var(--section) - var(--head-gap)); }
   .group + .group { margin-top: -1px; }
-  .group .sub-title, .first .sub-title { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; margin: 0; padding-top: 26px; } /* text on the line of the first row's label */
+  .group .sub-title, .first .sub-title { align-self: start; margin: 0; padding-top: 26px; } /* text on the line of the first row's label */
   .group .rows { border-top: 0; }
   /* Inside the rows a 192px label column and a 48px gap: the text column starts 240px after the
      labels, a little left of the page's middle, and sits nearer its link on the right. */
