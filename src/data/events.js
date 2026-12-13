@@ -19,7 +19,7 @@ export const events = [
   {
     id: 'kvackanje', title: 'Praznično kvačkanje', date: '2026-12-02', time: '17.00', end: '20.00', place: PISARNA, category: 'Kultura', series: 'kms-kreativa',
     text: 'Delavnica kvačkanja okraskov za smrečico z Julijo iz Zwirka Studia, diplomirano oblikovalko tekstilij in oblačil. Nastale so bele omele.',
-    price: 'Vstopnina 5 €, plačilo v Pisarni. Mesta so omejena.',
+    price: '5 €, plačilo v Pisarni. Mesta so omejena.',
     photos: [ph.kvackanje1, ph.kvackanje2, ph.kvackanje3], post: 'https://www.instagram.com/p/DgiUQp4CKZj/',
   },
   {

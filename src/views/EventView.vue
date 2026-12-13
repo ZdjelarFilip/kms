@@ -184,9 +184,9 @@ async function share() {
 .facts dt { color: var(--ink-3); }
 .facts dd { margin: 0; color: var(--ink); }
 .facts dd:last-child:not(.act) { grid-column: 2 / -1; }
-.act { font-size: var(--fs-small); white-space: nowrap; color: var(--red); font-weight: 600; }
-.act.done { color: var(--ink-3); font-weight: 400; }
-.act a { display: inline-flex; align-items: center; gap: 4px; font-weight: 400; }
+.facts .act { font-size: var(--fs-small); white-space: nowrap; color: var(--red); font-weight: 600; }
+.facts .act.done { color: var(--ink-3); font-weight: 400; }
+.facts .act a { display: inline-flex; align-items: center; gap: 4px; font-weight: 400; }
 .facts a, .hint a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .facts a:hover, .hint a:hover { color: var(--red-hover); }
 /* Phones: label above value, the action under it. */

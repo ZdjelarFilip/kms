@@ -6,8 +6,9 @@ import { hours } from '../data/site.js'
 // compact: short wording that inherits the surrounding text style (footer column).
 const props = defineProps({ compact: Boolean })
 
-// »Zaprto do ponedeljka ob 7.00«: day names in the genitive.
-const DAY_UNTIL = ['', 'ponedeljka', 'torka', 'srede', 'četrtka', 'petka', 'sobote', 'nedelje']
+// »Zaprto, odpremo v ponedeljek ob 7.00«: day names in the accusative after »v«.
+const DAY_ON = ['', 'ponedeljek', 'torek', 'sredo', 'četrtek', 'petek', 'soboto', 'nedeljo']
+const closed = (when, time) => (props.compact ? `Zaprta, odpre ${when}ob ${time}` : `Zaprto, odpremo ${when}ob ${time}`)
 const now = ref(new Date())
 let timer
 
@@ -43,14 +44,13 @@ const status = computed(() => {
     return { open: true, text: props.compact ? `Odprta do ${today.close}` : `Pisarna je odprta do ${today.close}` }
   }
   if (today && minutes < toMinutes(today.open)) {
-    return { open: false, text: `${props.compact ? 'Zaprta' : 'Zaprto'} do ${today.open}` }
+    return { open: false, text: closed('', today.open) }
   }
   for (let i = 1; i <= 7; i++) {
     const next = ((day - 1 + i) % 7) + 1
     const slot = slotFor(next)
     if (slot) {
-      const until = i === 1 ? 'jutri' : DAY_UNTIL[next]
-      return { open: false, text: `${props.compact ? 'Zaprta' : 'Zaprto'} do ${until} ob ${slot.open}` }
+      return { open: false, text: closed(i === 1 ? 'jutri ' : `v ${DAY_ON[next]} `, slot.open) }
     }
   }
   return { open: false, text: 'Zaprto' }
