@@ -12,7 +12,7 @@ import OfflineNote from './components/OfflineNote.vue'
 const router = useRouter()
 const first = ref(true)
 // A timer, not requestAnimationFrame: a page opened in a background tab gets no animation frames.
-router.isReady().then(() => setTimeout(() => { first.value = false }, 100))
+if (!import.meta.env.SSR) router.isReady().then(() => setTimeout(() => { first.value = false }, 100))
 
 // Move focus to the main content, not just the scroll position.
 function skipToMain() {

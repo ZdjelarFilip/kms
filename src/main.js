@@ -1,6 +1,6 @@
-import { createApp } from 'vue'
+import { createApp, createSSRApp } from 'vue'
 import App from './App.vue'
-import router from './router.js'
+import { createAppRouter } from './router.js'
 // Fonts are served from this site (Fontsource), not from Google: no third-party request, faster first paint.
 import '@fontsource-variable/bricolage-grotesque/standard.css'
 import '@fontsource/instrument-sans/400.css'
@@ -17,7 +17,12 @@ if (window.location.hash.startsWith('#/')) {
   window.history.replaceState(null, '', window.location.hash.slice(1))
 }
 
-createApp(App).use(router).directive('zoom', zoom).mount('#app')
+// Pages are rendered to HTML at build time (src/entry-server.js): take that HTML over instead of
+// drawing the page again. A page without it (development) is drawn from scratch.
+const el = document.getElementById('app')
+const router = createAppRouter()
+const app = (el.hasChildNodes() ? createSSRApp : createApp)(App).use(router).directive('zoom', zoom)
+router.isReady().then(() => app.mount(el))
 
 // Links that open a new tab say so to screen readers (the ↗ arrow says it to everyone else).
 const markNewTabLinks = () =>

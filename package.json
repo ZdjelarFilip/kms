@@ -6,7 +6,7 @@
   "description": "Prenova spletne strani Kluba mariborskih študentov (natečaj CTRL+CREATE)",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.js --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "node tests/smoke.mjs"
   },

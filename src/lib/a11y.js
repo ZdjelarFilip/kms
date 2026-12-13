@@ -13,6 +13,7 @@ export const OPTIONS = [
 ]
 
 function load() {
+  if (typeof localStorage === 'undefined') return {}
   try {
     return JSON.parse(localStorage.getItem(KEY) || '{}')
   } catch {

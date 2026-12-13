@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, createMemoryHistory } from 'vue-router'
 import HomeView from './views/HomeView.vue'
 import { metaFor, SITE } from './data/pages.js'
 
@@ -22,8 +22,11 @@ const routes = [
   { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('./views/NotFoundView.vue'), meta: { title: 'Stran ne obstaja' } },
 ]
 
+// One router per app: in the browser with the address bar, at build time (src/entry-server.js,
+// every page rendered to HTML) in memory.
+export function createAppRouter() {
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: import.meta.env.SSR ? createMemoryHistory(import.meta.env.BASE_URL) : createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior(to, from, saved) {
     if (saved) return saved
@@ -52,10 +55,11 @@ const router = createRouter({
 
 // Tab title, description and canonical address from the same table the prerendered pages use.
 router.afterEach((to) => {
+  if (import.meta.env.SSR) return
   const m = metaFor(to.path)
   document.title = m ? m.title : `${to.meta.title} – KMŠ`
   if (m) document.querySelector('meta[name="description"]')?.setAttribute('content', m.description)
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${SITE}${to.path}`)
 })
-
-export default router
+return router
+}

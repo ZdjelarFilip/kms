@@ -6,6 +6,10 @@ import { createHash } from 'node:crypto'
 import { dirname, join } from 'node:path'
 import { metaFor, allPaths, SITE } from '../src/data/pages.js'
 
+// The app rendered to HTML per page (src/entry-server.js, built to dist-ssr by `npm run build`):
+// the content is visible before the JavaScript has loaded, and the browser takes it over.
+const ssr = existsSync('dist-ssr/entry-server.js') ? await import(new URL('../dist-ssr/entry-server.js', import.meta.url)) : null
+
 const dist = 'dist'
 const shell = readFileSync(join(dist, 'index.html'), 'utf8')
 const stories = JSON.parse(readFileSync('src/data/stories.json', 'utf8'))
@@ -22,6 +26,7 @@ const setMeta = (html, attr, key, value) => {
 const paths = [...new Set(allPaths())]
 let written = 0
 for (const path of paths) {
+  const appHtml = ssr ? await ssr.render(path) : ''
   const m = metaFor(path, { stories, ogImages })
   if (!m) throw new Error(`No page data for ${path}`)
   const url = `${SITE}${path === '/' ? '/' : path}`
@@ -38,6 +43,7 @@ for (const path of paths) {
   html = setMeta(html, 'property', 'og:image:alt', m.image.alt)
   if (m.jsonLd) html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(m.jsonLd).replace(/</g, '\\u003c')}</script>\n  </head>`)
 
+  if (ssr) html = html.replace('<div id="app"></div>', () => `<div id="app">${appHtml}</div>`)
   // /dogodki -> dist/dogodki.html, served at /dogodki (no trailing slash) on Cloudflare Pages.
   const file = path === '/' ? join(dist, 'index.html') : join(dist, `${path}.html`)
   mkdirSync(dirname(file), { recursive: true })
