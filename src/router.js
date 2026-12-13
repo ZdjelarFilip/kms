@@ -25,10 +25,23 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, saved) {
     if (saved) return saved
-    // Wait for the page transition and lazy view before scrolling to an anchor.
     if (to.hash) {
+      // An anchor on another page (Članstvo → /sodeluj#aktivist): the new page is lazy-loaded and
+      // only mounts after the old one has faded out, so wait until its target is in the page and no
+      // page is leaving, then jump there. On the same page, glide. The offset keeps the target clear
+      // of the sticky header. If the target never turns up, open the page at the top.
+      const samePage = from.path === to.path
+      const sel = '#' + CSS.escape(decodeURIComponent(to.hash.slice(1)))
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64
       return new Promise((resolve) => {
-        setTimeout(() => resolve({ el: to.hash, behavior: 'smooth' }), from.path === to.path ? 0 : 450)
+        const start = Date.now()
+        const check = () => {
+          const ready = document.querySelector(sel) && !document.querySelector('.page-leave-active, .page-enter-from')
+          if (ready) resolve({ el: sel, top: header + 16, behavior: samePage ? 'smooth' : 'auto' })
+          else if (Date.now() - start > 4000) resolve({ top: 0 })
+          else setTimeout(check, 40)
+        }
+        check()
       })
     }
     return { top: 0 }
