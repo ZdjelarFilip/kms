@@ -35,7 +35,7 @@ const dated = (e) => longDate(e.date).replace(/^\p{L}+, /u, '')
     </header>
 
     <section class="section">
-      <!-- One column, like a news article: quiet fact rows, the text, then dates and archive posts. -->
+      <!-- Quiet fact rows, the text, then dates and archive posts; full width on computers. -->
       <div class="wrap column">
         <dl class="facts" aria-label="Ključni podatki">
           <div v-for="f in item.facts" :key="f.label">
@@ -177,6 +177,17 @@ h1 { font-size: var(--fs-hero); letter-spacing: -0.03em; line-height: 1; }
 
 .gallery { display: grid; gap: 12px; margin-top: var(--block); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .gallery img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-card); }
+
+/* Computers: the page across its full width on the same grid as Dogodek, Novice and Kontakt:
+   labels and dates in a 240px column, and the values, the text and the event titles in one
+   column 48px to its right, the text kept to a reading length. */
+@media (min-width: 900px) {
+  .column > * { max-width: none; }
+  .facts > div { grid-template-columns: 240px minmax(0, 1fr); column-gap: 48px; padding: 22px 0; }
+  .body { margin-left: 288px; max-width: 65ch; }
+  .date-row { grid-template-columns: 240px minmax(0, 1fr); column-gap: 48px; padding: 18px 0; }
+  .ig { margin-left: 288px; }
+}
 
 .tinted { background: var(--raised); }
 .h2 { margin-bottom: 32px; }
