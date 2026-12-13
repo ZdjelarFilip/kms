@@ -109,8 +109,9 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 .rows a:hover, .sentence a:hover { color: var(--red-hover); }
 .aside { display: block; font-size: var(--fs-small); color: var(--ink-3); }
 .line { display: block; }
+.line + .line { margin-top: 10px; } /* the office hours read as three separate lines, not one block */
 .day { display: inline-block; min-width: 11em; color: var(--ink-2); }
-@media (max-width: 639px) { .day { min-width: 0; margin-right: 8px; } }
+@media (max-width: 639px) { .day { min-width: 0; margin-right: 8px; } .line + .line { margin-top: 8px; } }
 
 /* Three parts, each with its own title and plenty of space between them. */
 .sub-title { font-family: var(--font-ui); font-size: 1.25rem; font-weight: 600; letter-spacing: 0; margin: var(--block) 0 20px; }
