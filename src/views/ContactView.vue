@@ -146,19 +146,21 @@ const partnerRows = [
 @media (max-width: 639px) { .rows > div { padding: 18px 0; } }
 
 /* The office status as a label under the stand-first, not a small line of text. */
-/* Computers: as on Novice, each part's title in a 240px column on the left and its rows across
-   the rest of the page. The parts follow one another as one table with a full-width line
-   between them,. */
+/* From 900px the page uses its full width and the rows get their three columns: a 192px label
+   column and 48px gaps, so the text column sits a little left of the middle, near its link. */
 @media (min-width: 900px) {
   .column > * { max-width: none; }
+  .rows > div { grid-template-columns: 192px minmax(0, 1fr) 11em; column-gap: 48px; }
+}
+/* From 1200px, as on Novice: each part's title in a 240px column on the left and its rows across
+   the rest of the page, the parts one table with a full-width line between them. Narrower, the
+   titles stay above their rows, so the text column keeps room. */
+@media (min-width: 1200px) {
   .group { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 48px; border-top: 1px solid var(--line-strong); }
   .group.first { margin-top: calc(var(--section) - var(--head-gap)); }
   .group + .group { margin-top: -1px; }
   .group .sub-title, .first .sub-title { align-self: start; margin: 0; padding-top: 26px; } /* text on the line of the first row's label */
   .group .rows { border-top: 0; }
-  /* Inside the rows a 192px label column and a 48px gap: the text column starts 240px after the
-     labels, a little left of the page's middle, and sits nearer its link on the right. */
-  .rows > div { grid-template-columns: 192px minmax(0, 1fr) 11em; column-gap: 48px; }
 }
 
 .pill { padding: 8px 16px; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); }
