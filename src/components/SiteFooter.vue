@@ -3,6 +3,7 @@ import AppIcon from './AppIcon.vue'
 import KmsLogo from './KmsLogo.vue'
 import InstallApp from './InstallApp.vue'
 import NewsletterForm from './NewsletterForm.vue'
+import OpenStatus from './OpenStatus.vue'
 import { contact, hours, socials } from '../data/site.js'
 
 const year = new Date().getFullYear()
@@ -31,8 +32,9 @@ const year = new Date().getFullYear()
         </div>
         <div class="col">
           <h3>Pisarna</h3>
-          <p>{{ contact.street }}<br />{{ contact.city }}</p>
-          <dl class="hours">
+          <p class="addr"><span>{{ contact.street }}</span><span>{{ contact.city }}</span></p>
+          <OpenStatus compact class="phone-only" />
+          <dl class="hours desk-only">
             <template v-for="h in hours" :key="h.label">
               <dt><abbr :title="h.long">{{ h.short }}</abbr></dt>
               <dd class="num">{{ h.open }}–{{ h.close }}</dd>
@@ -43,6 +45,7 @@ const year = new Date().getFullYear()
           <h3>Kontakt</h3>
           <a :href="`mailto:${contact.email}`" class="flink">{{ contact.email }}</a>
           <a :href="contact.phoneHref" class="flink num">{{ contact.phone }}</a>
+          <RouterLink :to="{ path: '/kontakt', hash: '#ure' }" class="flink more phone-only">Vse uradne ure <AppIcon name="arrow-right" :size="14" /></RouterLink>
         </div>
         <div class="col klub-col">
           <h3>Klub</h3>
@@ -111,6 +114,14 @@ const year = new Date().getFullYear()
 
 .flink { color: var(--night-ink-2); text-decoration: none; transition: color var(--t-fast) var(--ease); width: fit-content; }
 .flink:hover { color: var(--night-ink); }
+
+/* Address lines keep the column's 6px rhythm, so on a phone the status line under the address
+   and "Vse uradne ure" under the phone number sit on the same line. */
+.addr { display: grid; gap: 6px; }
+.phone-only { margin-top: 8px; }
+.more { display: inline-flex; align-items: center; gap: 4px; }
+@media (min-width: 900px) { .phone-only { display: none; } }
+@media (max-width: 899px) { .desk-only { display: none; } }
 
 .hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 16px; margin: 8px 0 0; }
 .hours abbr { text-decoration: none; }

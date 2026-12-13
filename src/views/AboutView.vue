@@ -200,13 +200,17 @@ span.avatar {
 .docs-btn { margin-top: 24px; }
 
 .sections { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+/* Phones: every row the same, section on top and its lead below. Wider screens: one line,
+   section left and lead right. (Letting rows wrap on their own put some names left, some right.) */
 .sections li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 16px;
+  display: grid;
+  gap: 2px;
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .sections li { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; }
+  .name-s { text-align: right; }
 }
 .role-s { color: var(--ink-2); }
 .name-s { font-weight: 500; }

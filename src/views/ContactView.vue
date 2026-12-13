@@ -47,7 +47,7 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
               <a :href="contact.mapUrl" target="_blank" rel="noopener">Zemljevid <AppIcon name="arrow-up-right" :size="14" /></a>
             </dd>
           </div>
-          <div>
+          <div id="ure">
             <dt>Uradne ure</dt>
             <dd>
               <span v-for="h in hours" :key="h.label" class="line"><span class="day">{{ h.long }}</span> <span class="num">{{ h.open }}–{{ h.close }}</span></span>
@@ -82,6 +82,9 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
 </template>
 
 <style scoped>
+/* Anchors from the footer land below the sticky header. */
+#ure, #partnerji { scroll-margin-top: calc(var(--header-h) + 16px); }
+
 /* One column at an article's measure, starting at the page's left edge. */
 .column > * { max-width: 760px; }
 
