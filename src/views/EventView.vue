@@ -71,7 +71,7 @@ async function share() {
           </dd>
         </div>
         <div v-if="event.price">
-          <dt><AppIcon name="users" :size="18" /> Vstopnina</dt>
+          <dt><AppIcon name="users" :size="18" /> {{ event.priceLabel || 'Vstopnina' }}</dt>
           <dd>{{ event.price }}</dd>
         </div>
         <div v-if="event.news">

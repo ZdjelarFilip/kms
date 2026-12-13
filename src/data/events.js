@@ -63,7 +63,7 @@ export const events = [
   {
     id: 'skupscina-december-2026', title: '4. redna skupščina KMŠ', date: '2026-12-19', time: '16.00', place: 'Vetrinjska ulica 30', category: 'Klub',
     text: 'Skupščino sestavljajo vsi redni člani kluba. Na tej volijo člane upravnega odbora in nadzorne komisije ter dva člana častnega razsodišča.',
-    price: 'Za vse redne člane kluba.',
+    price: 'Za vse redne člane kluba.', priceLabel: 'Udeležba',
     news: { to: '/novice/razpis-volitve-organi-december-2026', label: 'Razpis za volitve' },
   },
   {
