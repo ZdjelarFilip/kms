@@ -23,12 +23,17 @@ const d = computed(() => dateParts(props.event.date))
 // and the button says it is done. The .ics file downloads at the same moment.
 const punched = ref(false)
 let punchTimer
-function addToCalendar() {
-  downloadIcs(props.event)
+function punch() {
   punched.value = true
   clearTimeout(punchTimer)
   punchTimer = setTimeout(() => { punched.value = false }, 2600)
 }
+function addToCalendar() {
+  downloadIcs(props.event)
+  punch()
+}
+// The event page has its own »Dodaj v koledar« button under the ticket; it punches this ticket too.
+defineExpose({ punch })
 const to = computed(() => (props.link && props.event.id ? `/dogodek/${props.event.id}` : null))
 </script>
 

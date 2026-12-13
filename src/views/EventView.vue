@@ -9,6 +9,13 @@ import { series, img, srcset } from '../data/series.js'
 import { contact } from '../data/site.js'
 import { downloadIcs } from '../lib/ics.js'
 
+// »Dodaj v koledar« downloads the event and punches the ticket above, as on the Dogodki page.
+const heroTicket = ref(null)
+function addToCalendar() {
+  downloadIcs(event.value)
+  heroTicket.value?.punch()
+}
+
 const props = defineProps({ id: { type: String, required: true } })
 
 const event = computed(() => findEvent(props.id))
@@ -51,7 +58,7 @@ async function share() {
       <RouterLink to="/dogodki" class="back"><AppIcon name="arrow-left" :size="16" /> Vsi dogodki</RouterLink>
 
       <!-- The price stands in the facts below, so the ticket leaves it out. -->
-      <TicketCard :event="{ ...event, price: null }" title-tag="h1" :link="false" class="hero-ticket" />
+      <TicketCard ref="heroTicket" :event="{ ...event, price: null }" title-tag="h1" :link="false" class="hero-ticket" />
 
       <p v-if="past" class="past-note">
         <AppIcon name="calendar" :size="18" />
@@ -100,7 +107,7 @@ async function share() {
       </section>
 
       <div v-if="!past" class="actions">
-        <button type="button" class="btn btn-primary" @click="downloadIcs(event)">
+        <button type="button" class="btn btn-primary" @click="addToCalendar">
           <AppIcon name="calendar" /> Dodaj v koledar
         </button>
         <button type="button" class="btn btn-secondary" @click="share">
