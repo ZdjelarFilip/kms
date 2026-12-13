@@ -137,7 +137,7 @@ const joined = (n, i) => (i === n - 1 ? '' : i === n - 2 ? ' in ' : ', ')
   .group { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 48px; border-top: 1px solid var(--line-strong); }
   .group.first { margin-top: calc(var(--section) - var(--head-gap)); }
   .group + .group { margin-top: -1px; }
-  .group .sub-title, .first .sub-title { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; margin: 0; padding-top: 20px; }
+  .group .sub-title, .first .sub-title { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; margin: 0; padding-top: 26px; } /* text on the line of the first row's label */
   .group .rows { border-top: 0; }
   .sentences { padding: 22px 0; }
 }
