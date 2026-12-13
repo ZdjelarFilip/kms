@@ -11,7 +11,8 @@ import OfflineNote from './components/OfflineNote.vue'
 // once: fading it in only delayed the largest paint (the hero photo) by about 0.6 s.
 const router = useRouter()
 const first = ref(true)
-router.isReady().then(() => requestAnimationFrame(() => requestAnimationFrame(() => { first.value = false })))
+// A timer, not requestAnimationFrame: a page opened in a background tab gets no animation frames.
+router.isReady().then(() => setTimeout(() => { first.value = false }, 100))
 
 // Move focus to the main content, not just the scroll position.
 function skipToMain() {
