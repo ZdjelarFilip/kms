@@ -33,7 +33,6 @@ const year = new Date().getFullYear()
         <div class="col">
           <h3>Pisarna</h3>
           <p class="addr"><span>{{ contact.street }}</span><span>{{ contact.city }}</span></p>
-          <OpenStatus compact class="phone-only" />
           <dl class="hours desk-only">
             <template v-for="h in hours" :key="h.label">
               <dt><abbr :title="h.long">{{ h.short }}</abbr></dt>
@@ -45,7 +44,12 @@ const year = new Date().getFullYear()
           <h3>Kontakt</h3>
           <a :href="`mailto:${contact.email}`" class="flink">{{ contact.email }}</a>
           <a :href="contact.phoneHref" class="flink num">{{ contact.phone }}</a>
-          <RouterLink :to="{ path: '/kontakt', hash: '#ure' }" class="flink more phone-only">Vse uradne ure <AppIcon name="arrow-right" :size="14" /></RouterLink>
+        </div>
+        <!-- Phones: the office status and the link to all hours share one line under both columns,
+             so neither has to wrap in a half-width column. -->
+        <div class="foot-status phone-only">
+          <OpenStatus compact />
+          <RouterLink :to="{ path: '/kontakt', hash: '#ure' }" class="flink more">Vse uradne ure <AppIcon name="arrow-right" :size="14" /></RouterLink>
         </div>
         <div class="col klub-col">
           <h3>Klub</h3>
@@ -117,10 +121,9 @@ const year = new Date().getFullYear()
 .flink { color: var(--night-ink-2); text-decoration: none; transition: color var(--t-fast) var(--ease); width: fit-content; }
 .flink:hover { color: var(--night-ink); }
 
-/* Address lines keep the column's 6px rhythm, so on a phone the status line under the address
-   and "Vse uradne ure" under the phone number sit on the same line. */
+/* Address lines keep the column's 6px rhythm. */
 .addr { display: grid; gap: 6px; }
-.phone-only { margin-top: 8px; }
+.foot-status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-top: -18px; font-size: var(--fs-small); line-height: 1.6; color: var(--night-ink-2); }
 .more { display: inline-flex; align-items: center; gap: 4px; }
 @media (min-width: 900px) { .phone-only { display: none; } }
 @media (max-width: 899px) { .hours.desk-only { display: none; } }
