@@ -150,7 +150,7 @@ h1 { font-size: var(--fs-h2); letter-spacing: -0.03em; line-height: 1.06; margin
 
 .gallery { display: grid; gap: 12px; margin-top: var(--block); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
-.gallery img:only-child { grid-column: 1 / -1; aspect-ratio: auto; }
+.gallery img:only-child { grid-column: 1 / -1; aspect-ratio: auto; max-height: 70vh; object-fit: cover; } /* as tall as the cover photo at most */
 
 .source { margin-top: 32px; }
 .missing { margin: 0 0 24px; display: grid; gap: 12px; }
