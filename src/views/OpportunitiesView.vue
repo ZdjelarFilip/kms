@@ -212,8 +212,9 @@ function reset() {
 @media (min-width: 700px) { .form-card { padding: 32px; } }
 
 /* Computers: the title, the lead and the three steps on the left, one under another; the form on
-   the right, beside them from the title down, on the same two columns as the cards above. */
-@media (min-width: 1024px) {
+   the right, beside them from the title down, on the same two columns as the cards above.
+   From 1100px, where the form's column is wide enough for the five kinds of idea on one line. */
+@media (min-width: 1100px) {
   .idea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 24px; align-items: start; } /* the columns of the two cards above, so the form starts where Študentska svetovalnica does */
   .idea > * { max-width: none; }
   .idea .section-head, .idea .flow { grid-column: 1; }
@@ -234,7 +235,7 @@ function reset() {
 /* The five kinds of idea on one line whenever the form is wide enough for them: they share the
    width, each a little tighter. On a narrow phone they wrap as before. */
 .topics { container-type: inline-size; }
-@container (min-width: 420px) {
+@container (min-width: 456px) {
   .topics .chip-row { flex-wrap: nowrap; gap: 6px; }
   .topic { flex: 1 1 auto; min-width: 0; }
   .topic .chip { width: 100%; justify-content: center; padding: 0 10px; white-space: nowrap; }
