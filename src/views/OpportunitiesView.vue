@@ -231,6 +231,14 @@ function reset() {
 .topics legend { font-size: var(--fs-ui); font-weight: 500; margin-bottom: 8px; padding: 0; }
 .topic { cursor: pointer; }
 .topic .chip { display: inline-flex; align-items: center; }
+/* The five kinds of idea on one line whenever the form is wide enough for them: they share the
+   width, each a little tighter. On a narrow phone they wrap as before. */
+.topics { container-type: inline-size; }
+@container (min-width: 420px) {
+  .topics .chip-row { flex-wrap: nowrap; gap: 6px; }
+  .topic { flex: 1 1 auto; min-width: 0; }
+  .topic .chip { width: 100%; justify-content: center; padding: 0 10px; white-space: nowrap; }
+}
 .topic input:focus-visible + .chip { outline: 2px solid var(--red); outline-offset: 2px; }
 
 .submit { justify-self: start; }
