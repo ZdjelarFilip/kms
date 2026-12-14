@@ -6,10 +6,12 @@ import KmsLogo from './KmsLogo.vue'
 import A11yMenu from './A11yMenu.vue'
 
 const links = [
+  // In the order of the brief: the club, its events, projects and news, then (after Članstvo, the
+  // red button) taking part, the office and contact.
+  { to: '/o-nas', label: 'O nas' },
   { to: '/dogodki', label: 'Dogodki' },
   { to: '/projekti', label: 'Projekti' },
   { to: '/novice', label: 'Novice' },
-  { to: '/o-nas', label: 'O nas' },
   { to: '/sodeluj', label: 'Sodeluj' },
   { to: '/pisarna', label: 'Pisarna' },
   { to: '/kontakt', label: 'Kontakt' },
