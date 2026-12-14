@@ -55,8 +55,8 @@ const year = new Date().getFullYear()
           <h3>Klub</h3>
           <RouterLink to="/clanstvo" class="flink">Članstvo</RouterLink>
           <RouterLink to="/projekti" class="flink">Projekti</RouterLink>
-          <RouterLink to="/o-nas" class="flink">Organi društva</RouterLink>
-          <RouterLink to="/sodeluj" class="flink">Predlagaj idejo</RouterLink>
+          <RouterLink to="/o-nas#struktura" class="flink">Organi društva</RouterLink>
+          <RouterLink to="/sodeluj#ideja" class="flink">Predlagaj idejo</RouterLink>
           <RouterLink :to="{ path: '/o-nas', hash: '#dokumenti' }" class="flink">Klubski dokumenti</RouterLink>
           <RouterLink :to="{ path: '/kontakt', hash: '#partnerji' }" class="flink">Partnerji</RouterLink>
         </div>

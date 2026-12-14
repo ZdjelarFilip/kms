@@ -29,7 +29,19 @@ const router = createRouter({
   history: import.meta.env.SSR ? createMemoryHistory(import.meta.env.BASE_URL) : createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior(to, from, saved) {
-    if (saved) return saved
+    if (saved) {
+      // Back or forward: the old page fades out first, so wait for the returning page to be in place
+      // and tall enough before going back to where the reader was.
+      return new Promise((resolve) => {
+        const start = Date.now()
+        const check = () => {
+          const tall = document.documentElement.scrollHeight >= saved.top + innerHeight - 1
+          if ((!document.querySelector('.page-leave-active') && tall) || Date.now() - start > 2000) resolve(saved)
+          else setTimeout(check, 40)
+        }
+        check()
+      })
+    }
     if (to.hash) {
       // An anchor on another page (Članstvo → /sodeluj#aktivist): the new page is lazy-loaded and
       // only mounts after the old one has faded out, so wait until its target is in the page and no

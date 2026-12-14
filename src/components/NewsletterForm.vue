@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, nextTick } from 'vue'
 import AppIcon from './AppIcon.vue'
 import { submitForm } from '../lib/forms.js'
 import { contact } from '../data/site.js'
@@ -10,6 +10,7 @@ const email = ref('')
 const consent = ref(false)
 const trap = ref('')
 const errors = ref({})
+const formEl = ref(null)
 const state = ref('idle') // idle | sending | done | failed
 const demo = ref(false)
 const id = `nl-${Math.random().toString(36).slice(2, 8)}`
@@ -19,7 +20,12 @@ async function submit() {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) e.email = 'Vpiši veljaven e-naslov'
   if (!consent.value) e.consent = 'Za prijavo potrebujemo tvoje soglasje'
   errors.value = e
-  if (Object.keys(e).length) return
+  if (Object.keys(e).length) {
+    // Take the reader to the first field that needs fixing; its message is read out with it.
+    await nextTick()
+    formEl.value?.querySelector('[aria-invalid="true"]')?.focus()
+    return
+  }
 
   state.value = 'sending'
   try {
@@ -42,7 +48,7 @@ async function submit() {
       <AppIcon name="check" />
       <p>Prijava je uspela. Novice ti pošljemo na <strong>{{ email }}</strong></p>
     </div>
-    <form v-else novalidate @submit.prevent="submit">
+    <form v-else ref="formEl" novalidate @submit.prevent="submit">
       <div class="row">
         <label :for="`${id}-email`" class="sr-only">E-naslov</label>
         <input

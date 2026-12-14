@@ -48,7 +48,7 @@ const benefits = [
   { title: 'Izkušnje za življenjepis', text: 'Kot aktivist delaš na pravih projektih: organizacija, fotografija, video, marketing, PR.', to: '/sodeluj#aktivist' },
   { title: 'Študentska svetovalnica', text: 'Pomoč pri prepisu, pavziranju, podaljšanju statusa in drugih vprašanjih o študiju.', to: '/sodeluj#svetovalnica' },
   { title: 'Tvoja ideja v programu', text: 'Predlagaš dogodek ali projekt, upravni odbor ga pregleda in pomaga pri izvedbi.', to: '/sodeluj#ideja' },
-  { title: 'Glas v klubu', text: 'Kot redni član glasuješ na skupščini in lahko kandidiraš v organe kluba.', to: '/o-nas' },
+  { title: 'Glas v klubu', text: 'Kot redni član glasuješ na skupščini in lahko kandidiraš v organe kluba.', to: '/o-nas#struktura' },
 ]
 
 const steps = [
@@ -178,7 +178,7 @@ const openFaq = ref(0)
 <style scoped>
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .check-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-small); color: var(--ink-2); }
-.b-link { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
+.b-link { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; padding-block: 4px; margin-block: -4px; }
 .b-link :deep(svg) { color: var(--ink-3); transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .b-link:hover { color: var(--red); }
 .b-link:hover :deep(svg) { color: var(--red); transform: translateX(3px); }

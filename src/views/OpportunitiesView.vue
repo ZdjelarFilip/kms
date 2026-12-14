@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, nextTick, reactive } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import AppIcon from '../components/AppIcon.vue'
 import { contact } from '../data/site.js'
@@ -13,6 +13,7 @@ const topics = ['Dogodek', 'Projekt', 'Izboljšava kluba', 'Partnerstvo', 'Drugo
 const form = reactive({ name: '', email: '', topic: 'Dogodek', idea: '', member: false })
 const trap = ref('')
 const errors = ref({})
+const formEl = ref(null)
 const state = ref('idle') // idle | sending | done | failed
 const demo = ref(false)
 
@@ -21,7 +22,12 @@ async function submit() {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) e.email = 'Vpiši veljaven e-naslov, da ti lahko odgovorimo'
   if (form.idea.trim().length < 20) e.idea = 'Opiši idejo v vsaj nekaj stavkih (najmanj 20 znakov)'
   errors.value = e
-  if (Object.keys(e).length) return
+  if (Object.keys(e).length) {
+    // Take the reader to the first field that needs fixing; its message is read out with it.
+    await nextTick()
+    formEl.value?.querySelector('[aria-invalid="true"]')?.focus()
+    return
+  }
 
   state.value = 'sending'
   try {
@@ -112,7 +118,7 @@ function reset() {
             <button type="button" class="btn btn-secondary" @click="reset">Oddaj še eno idejo</button>
           </div>
 
-          <form v-else novalidate class="form" @submit.prevent="submit">
+          <form v-else ref="formEl" novalidate class="form" @submit.prevent="submit">
             <div class="row2">
               <div class="field">
                 <label for="idea-name">Ime <span class="opt">(neobvezno)</span></label>

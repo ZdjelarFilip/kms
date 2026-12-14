@@ -81,7 +81,7 @@ const strip = ['kms-oder', 'ftrgatev', 'koncerti-v-pisarni', 'jazz-veceri', 'sta
             <h2 id="strip-title">Kaj delamo</h2>
             <p>Osem serij, ki se vračajo vsako leto</p>
           </div>
-          <RouterLink to="/dogodki" class="link head-link">Vse serije <AppIcon name="arrow-right" :size="16" /></RouterLink>
+          <RouterLink to="/dogodki#serije" class="link head-link">Vse serije <AppIcon name="arrow-right" :size="16" /></RouterLink>
         </div>
       </div>
       <ul class="strip" role="list">

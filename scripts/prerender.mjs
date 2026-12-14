@@ -51,6 +51,18 @@ for (const path of paths) {
   written++
 }
 
+// Any address without a page: Cloudflare Pages answers with 404.html and the status 404, so search
+// engines drop dead links and the browser shows the not-found page without a flash of the home page.
+{
+  const appHtml = ssr ? await ssr.render('/ta-stran-ne-obstaja') : ''
+  let html = shell
+    .replace(/<title>[^<]*<\/title>/, `<title>Stran ne obstaja · KMŠ</title>`)
+    .replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, '')
+    .replace('</head>', '<meta name="robots" content="noindex" />\n  </head>')
+  if (ssr) html = html.replace('<div id="app"></div>', () => `<div id="app">${appHtml}</div>`)
+  writeFileSync(join(dist, '404.html'), html)
+}
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((p) => `  <url><loc>${SITE}${encodeURI(p)}</loc></url>`).join('\n')}
