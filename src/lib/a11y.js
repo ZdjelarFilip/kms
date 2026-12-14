@@ -12,6 +12,20 @@ export const OPTIONS = [
   { id: 'dark', label: 'Temni način' },
 ]
 
+// In the menu the colours are one choice (light, dark or high contrast, never two at once);
+// the other options are switches.
+export const THEMES = [
+  { id: 'light', label: 'Svetlo' },
+  { id: 'dark', label: 'Temno' },
+  { id: 'contrast', label: 'Kontrast' },
+]
+export const SWITCHES = OPTIONS.filter((o) => !['dark', 'contrast'].includes(o.id))
+export const theme = () => (prefs.contrast ? 'contrast' : prefs.dark ? 'dark' : 'light')
+export function setTheme(id) {
+  prefs.dark = id === 'dark'
+  prefs.contrast = id === 'contrast'
+}
+
 function load() {
   if (typeof localStorage === 'undefined') return {}
   try {

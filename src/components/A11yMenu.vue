@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import AppIcon from './AppIcon.vue'
-import { OPTIONS, prefs, reset } from '../lib/a11y.js'
+import { SWITCHES, THEMES, prefs, theme, setTheme, reset } from '../lib/a11y.js'
 
 const open = ref(false)
 const root = ref(null)
@@ -35,13 +35,24 @@ onBeforeUnmount(() => {
       @click="open = !open"
     >
       <AppIcon name="accessibility" :size="20" />
-      <span class="sr-only">Nastavitve dostopnosti</span>
+      <span class="sr-only">Prikaz in dostopnost</span>
     </button>
     <Transition name="pop">
-      <div v-if="open" id="a11y-panel" class="panel" role="group" aria-label="Nastavitve dostopnosti">
-        <p class="title">Dostopnost</p>
+      <div v-if="open" id="a11y-panel" class="panel" role="group" aria-label="Prikaz in dostopnost">
+        <p class="title">Prikaz in dostopnost</p>
+        <div class="themes" role="radiogroup" aria-label="Barve">
+          <button
+            v-for="t in THEMES"
+            :key="t.id"
+            type="button"
+            role="radio"
+            class="theme"
+            :aria-checked="theme() === t.id"
+            @click="setTheme(t.id)"
+          >{{ t.label }}</button>
+        </div>
         <button
-          v-for="o in OPTIONS"
+          v-for="o in SWITCHES"
           :key="o.id"
           type="button"
           role="switch"
@@ -93,6 +104,15 @@ onBeforeUnmount(() => {
 @media (max-width: 599px) {
   .panel { position: fixed; top: calc(var(--header-h) + 8px); left: 16px; right: 16px; width: auto; }
 }
+/* Colours: one of three, as a segmented control above the switches. */
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 4px 4px 8px; border-radius: var(--r-pill); background: var(--raised); }
+.theme {
+  min-height: 36px; border: 0; border-radius: var(--r-pill); background: transparent;
+  font: inherit; font-size: var(--fs-ui); font-weight: 500; color: var(--ink-2); cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.theme:hover { color: var(--ink); }
+.theme[aria-checked='true'] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
 .title { font-size: var(--fs-meta); font-weight: 500; color: var(--ink-3); padding: 8px 10px 4px; }
 .opt {
   display: flex;
