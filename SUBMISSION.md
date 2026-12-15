@@ -1,55 +1,35 @@
 # Oddaja na natečaj CTRL+CREATE
 
-## Opis ideje (≈ 280 besed)
+Besedilo, kot je bilo oddano 14. 12. 2026. Oddana je bila samo povezava do strani z opisom in seznamom orodij (brez videa in slik).
+
+**Povezava:** https://kms-prenova.pages.dev (javno, brez prijave)
+
+## Opis ideje
 
 ### Kaj sem želel izboljšati
+Obstoječa spletna stran vsebuje podvojene in neusklajene informacije o včlanitvi, zaradi česar so navodila za obiskovalce lahko zavajajoča. Prav tako je težje hitro najti aktualne dogodke, projekte in možnosti vključevanja v skupnost. Vsebine niso dovolj povezane in pregledno predstavljene, spletna stran pa ne izkorišča v celoti potenciala za predstavitev ljudi, zgodb in dejavnosti KMŠ.
 
-Obstoječa stran KMŠ ima vsebino, a je skrita:
+### Kaj ponuja nova spletna stran
+Nova podoba izhaja iz lokalne identitete in prepoznavnega glasu kluba: »Čuj, ti! V Mariboru si.« V ospredje postavlja ljudi, dogodke in skupnost ter predstavlja delovanje KMŠ, od KMŠ ODER na Lentu do Ftrgatve in Pisarne.
 
-- včlanitev zahteva tiskanje izjave,
-- ugodnosti za člane so prazen razdelek,
-- napovednik nima datumov,
-- številka projektov je iz leta 2023.
+- Navigacija in iskanje: sedem vsebinskih sklopov, vgrajen iskalnik in hiter dostop do spletne pristopnice.
+- Članstvo: interaktivni preverjevalnik pogojev za včlanitev.
+- Dogodki: pregled programa v obliki vstopnic, podstrani dogodkov, dodajanje v koledar, deljenje povezav in galerije.
+- Serije in projekti: predstavitev osmih serij ter projektov z opisi, zgodbami in galerijami. Vključuje tudi interaktivni kviz projekta Medgeneracijska (po)moč.
+- Novice: pregled objav, pomembnih datumov in rokov.
+- Sodelovanje: možnosti vključitve med aktiviste in oddaje lastnih idej.
+- O nas: predstavitev organov kluba in dostop do dokumentov.
+- Pisarna: prikaz statusa odprtosti.
 
-Mlad obiskovalec v nekaj sekundah ne izve, zakaj bi se včlanil.
+### Mobilna izkušnja in dostopnost
+Stran je prilagojena mobilnim napravam, omogoča namestitev na domači zaslon in uporabo brez povezave. Podpira navigacijo s tipkovnico ter prilagajanje velikosti pisave in kontrasta. Povezave so podčrtane za lažje prepoznavanje. Obrazca za novice in predloge idej omogočata pošiljanje sporočil.
 
-### Kaj ponuja nova stran
+## Uporabljena orodja
+- Razvoj in infrastruktura: Vue 3, Vue Router, Vite; GitHub; GitHub Actions; Cloudflare Pages; Formspree.
+- Umetna inteligenca in oblikovanje: Claude (Anthropic); unslop (Claude skill, Damir Sokolovsky).
+- Dodatna orodja: Lucide; Fontsource (Bricolage Grotesque, Instrument Sans); Playwright; axe-core; Lighthouse; ImageMagick, FFmpeg.
 
-Govori v glasu kluba – »Čuj, ti! V Mariboru si.« – in pokaže ljudi: polne dvorane, KMŠ ODER na Lentu, Ftrgatev, Pisarno. Vse fotografije in vsebine so od KMŠ, z navedbo fotografov.
-
-- Navigacija: šest jasnih točk, do spletne pristopnice en klik z naslovnice.
-- Članstvo: pred pristopnico dve vprašanji povesta, ali izpolnjuješ pogoje (tudi to, da Ruše spadajo pod drugo upravno enoto).
-- Dogodki: papirnate vstopnice z datumom na odtrgljivem delu, ki se ob »Dodaj v koledar« preluknjajo. Program je razdeljen po tednih, vsak dogodek ima svojo stran, pretekli pa fotografije.
-- Serije in projekti: vsaka od osmih serij ima opis, termine in galerijo, projekti pa svojo stran z zgodbami.
-- Iskanje: eno polje najde dogodke, serije, novice in projekte.
-- Novice: berejo se kot članek, datum, ki ga bralec išče (rok, volitve), pa stoji na vrhu z odštevanjem.
-- Sodelovanje: naslovnica povabi med aktiviste ali k predlogu ideje.
-- O nas: vsi trije organi društva in vsi klubski dokumenti.
-- Pisarna: pokaže, ali je trenutno odprta.
-- Kviz o staranju iz projekta Medgeneracijska (po)moč je zdaj na strani, z odgovori sledilcev iz leta 2021.
-
-### Telefon in dostopnost
-
-- Stran je narejena tudi za telefone: namestiš jo lahko na domači zaslon, program se odpre tudi brez povezave.
-- Dostopna je s tipkovnico, ima meni za večjo pisavo, visok kontrast, podčrtane povezave in temni način.
-- Deljena povezava na dogodek pokaže njegovo vstopnico.
-- Vsaka stran je vnaprej zapisana kot HTML, zato je vsebina vidna, še preden se naloži JavaScript.
-- Obrazca za novice in ideje res pošljeta sporočilo. Noben klik ne vodi nazaj na staro stran.
-
-## Orodja
-
-- Vue 3, Vue Router, Vite
-- GitHub (zasebni repozitorij), GitHub Actions (gradnja, posnetki zaslona, Lighthouse, video)
-- Cloudflare Pages (gostovanje), Formspree (obrazca za novice in ideje)
-- Claude (Anthropic) – analiza briefa, raziskava vsebine, zasnova, koda in pregledi
-- unslop (Claude skill, Damir Sokolovsky) – audit in vizualna smer
-- Lucide – ikone; Fontsource – Bricolage Grotesque, Instrument Sans (gostovano na strani)
-- Playwright, axe-core, Lighthouse, ImageMagick, ffmpeg – testi, preverjanje dostopnosti in povezav, optimizacija slik, slike predogleda, video
-
-## Dostop in gradivo
-
-- Stran: https://kms-prenova.pages.dev – prijava ni potrebna, deluje na računalniku in telefonu
-- Video sprehoda po strani in primerjava prej/potem (računalnik, telefon): priloženo k prijavi
-- Lighthouse (mobilno, objavljena stran): dostopnost 100, dobre prakse 100, SEO 100, zmogljivost 77–81 v treh meritvah (14. 12. 2026, mediana 80)
-
-Vse fotografije, logotip in vsebine so z obstoječe strani in družbenih omrežij KMŠ in Pisarne, kot dovoljuje brief; fotografi so podpisani pod fotografijami ali na njih. Decembrski program je s plakata »Kaj se dogaja v decembru?« (Instagram KMŠ, 1. 12. 2026).
+## Dostop in dodatno gradivo
+- Javno dostopna spletna stran brez prijave, prilagojena računalnikom in mobilnim napravam.
+- Lighthouse (mobilno, objavljena stran, 13. 12. 2026): dostopnost 100, dobre prakse 100, SEO 100.
+- Viri: javno dostopne vsebine, fotografije in vizualna identiteta KMŠ in Pisarne; fotografi navedeni, kjer je bilo znano; decembrski program s plakata »Kaj se dogaja v decembru?« (Instagram KMŠ, 1. 12. 2026).
